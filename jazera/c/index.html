@@ -1,0 +1,728 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jazera redesign C</title>
+<meta name="claude:search" content="A clickable store redesign for Jazera, an Egyptian online shop for kitchen, home, beauty, health and electronics products. Lagoon: turquoise water, floating product islands and fresh aqua gradients. Visitors browse categories, open collection and product pages, save a wishlist, fill a cart and order on WhatsApp, in English or Arabic. Marketplace look in the spirit of Noon or Amazon.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:140px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);overflow-x:clip}
+html[dir=rtl] body{font-family:var(--fa)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3,h4,h5{margin:0;line-height:1.12;font-weight:800;letter-spacing:-.01em}
+html[dir=rtl] h1,html[dir=rtl] h2{letter-spacing:0}
+.band{padding-left:max(16px,calc((100vw - 1320px)/2));padding-right:max(16px,calc((100vw - 1320px)/2))}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--br);background:var(--pg);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 20px -10px var(--p1);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -12px var(--p1)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.wa{background:linear-gradient(135deg,#25d366,#128c4a);box-shadow:0 8px 20px -10px #128c4a}
+.btn svg{width:18px;height:18px}
+.wai{width:22px;height:22px;stroke:none}
+html[dir=rtl] .va svg,html[dir=rtl] .crumb svg,html[dir=rtl] .btn svg:not(.wai),html[dir=rtl] em svg{transform:scaleX(-1)}
+/* header */
+#hdr{position:sticky;top:0;z-index:40}
+.hbar{background:var(--hbg);color:var(--hink)}
+.hin{display:flex;align-items:center;gap:18px;padding:12px max(16px,calc((100vw - 1320px)/2))}
+.logo{direction:ltr;unicode-bidi:isolate}
+.brand .logo{height:38px;width:auto;display:block}
+.burger{display:none}
+.srch{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border-radius:var(--sr);padding:0 16px;height:48px;color:#3d4a42;box-shadow:var(--ssh)}
+.srch input{flex:1;border:0;outline:0;font:inherit;font-size:16px;background:none;color:#14231a}
+.hact{display:flex;gap:6px}
+.hb{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:12px;font-weight:700;font-size:14px;position:relative;min-height:44px}
+.hb:hover{background:var(--hhov)}
+.cnt{position:absolute;top:2px;inset-inline-start:22px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+.cnt:empty{display:none}
+.cbar{background:var(--nbg);color:var(--nink);border-bottom:1px solid var(--line);position:relative}
+.cin{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 max(10px,calc((100vw - 1320px)/2 - 6px))}
+.cin::-webkit-scrollbar{display:none}
+.cin>*{flex:none}
+.cin>a,.ci>a{display:block;white-space:nowrap;padding:13px 12px;font-weight:600;font-size:14.5px;border-bottom:3px solid transparent}
+.ci>a:hover,.cin>a:hover{border-color:var(--p1)}
+.cin .hot{color:var(--hot);font-weight:800}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 30px 50px -30px rgba(10,40,20,.35);display:none;border-top:1px solid var(--line)}
+.mega.open{display:block}
+.mg-in{display:grid;grid-template-columns:1fr 340px;gap:30px;padding:26px max(16px,calc((100vw - 1320px)/2))}
+.mg-in h4{font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px;color:var(--mut)}
+.mg-l{columns:3;column-gap:28px}
+.mg-l a{display:block;padding:5px 0;font-size:14.5px;break-inside:avoid}
+.mg-l a:hover{color:var(--p1)}
+.mg-f{border-radius:18px;background:linear-gradient(140deg,var(--g1),var(--g2));padding:18px;display:flex;flex-direction:column;justify-content:space-between;min-height:220px}
+.mg-imgs{display:flex;align-items:flex-end;justify-content:center;height:160px}
+.mg-imgs img{height:140px;width:33%;object-fit:contain}
+.mg-imgs img:nth-child(2){height:165px}
+.mg-f b{display:flex;align-items:center;gap:6px}
+/* sections */
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.hd h2{font-size:clamp(22px,2.6vw,30px)}
+.hd p{margin:4px 0 0;color:var(--mut)}
+.va{display:flex;align-items:center;gap:4px;font-weight:700;font-size:14px;white-space:nowrap;padding:10px 14px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff}
+.va svg{width:16px;height:16px}
+section.band{margin-top:clamp(28px,4vw,48px)}
+/* product card */
+.pc{position:relative;background:var(--card);border-radius:var(--cr);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--csh);transition:transform .25s,box-shadow .25s}
+.pc:hover{transform:translateY(-4px);box-shadow:var(--csh2)}
+.pc-img{position:relative;aspect-ratio:1/1.02;display:block;background:radial-gradient(120% 90% at 50% 20%,#fff 0,var(--g1) 55%,var(--g2) 100%);overflow:hidden;isolation:isolate}
+.pc-img img{width:100%;height:100%;position:relative;z-index:1;transition:transform .5s}
+.pc-img img.cut{object-fit:contain;padding:12%}
+.pc-img img.ph{object-fit:cover}
+.pc:hover .pc-img img{transform:scale(1.05)}
+.pc-img::after{content:"";position:absolute;left:22%;right:22%;bottom:7%;height:9%;background:radial-gradient(closest-side,rgba(20,50,30,.28),transparent);z-index:0}
+.shade .pc-img::before,.stage.shade::before{content:"";position:absolute;inset:-10% -20% 0 auto;width:85%;background:url(img/shadow1.webp) right top/cover no-repeat;opacity:.38;z-index:0}
+.tag{position:absolute;top:10px;inset-inline-start:10px;z-index:2;background:var(--hotg);color:#fff;font-weight:800;font-size:12.5px;padding:4px 8px;border-radius:8px}
+.hrt{position:absolute;top:8px;inset-inline-end:8px;z-index:3;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px -6px rgba(0,0,0,.25)}
+.hrt svg{width:20px;height:20px}
+.hrt.on{color:#e5354f}.hrt.on svg{fill:#e5354f}
+.hrt.pop{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.3)}}
+.pc{container-type:inline-size}
+.addq{position:absolute;z-index:3;inset-inline-end:10px;top:calc(102cqw - 50px);width:40px;height:40px;border-radius:12px;background:var(--addbg,#fff);color:var(--addink,inherit);display:grid;place-items:center;box-shadow:0 4px 14px -6px rgba(0,0,0,.3);transition:transform .2s}
+.addq:hover{transform:scale(1.08)}
+.pc-b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.pc-n{font-weight:600;font-size:14.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.pc-r{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mut)}
+.pc-r span{font-weight:700;color:var(--ink)}
+.pc-r em{font-style:normal}
+.stars{display:inline-flex;color:#d8dcd9;font-size:13px;letter-spacing:-1px}
+.stars i{font-style:normal}.stars .on,.stars .half{color:#f5a623}
+.pc-p{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.pc-p b{font-size:18px;font-weight:800}
+.pc-p small{font-size:11.5px;font-weight:700;color:var(--mut)}
+.pc-p s{color:var(--mut);font-size:13px}
+.pct{color:var(--hot);font-weight:800;font-size:12.5px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;touch-action:pan-x pan-y}
+.track>.pc{flex:0 0 clamp(170px,19vw,232px);scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+/* reasons */
+.rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.rs{border-radius:var(--cr);overflow:hidden;background:#fff;box-shadow:var(--csh);transition:transform .25s}
+.rs:hover{transform:translateY(-4px)}
+.rs-im{height:190px;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.rs-im img{position:absolute;bottom:12px;object-fit:contain;height:150px;width:46%}
+.rs-im .n0{inset-inline-start:4%;height:125px}.rs-im .n1{left:27%;height:165px;z-index:2}.rs-im .n2{inset-inline-end:4%;height:120px}
+.rs-t{padding:14px 16px;background:var(--rbg)}
+.rs-t b{display:block;font-size:18px}.rs-t span{color:var(--mut);font-size:14px}
+.r1 .rs-im{background:linear-gradient(140deg,#b8f5d0,#7fe0e0)}
+.r2 .rs-im{background:linear-gradient(140deg,#fff7c2,#ffd98a)}
+.r3 .rs-im{background:linear-gradient(140deg,#ffe1d6,#ffc0cf)}
+.r4 .rs-im{background:linear-gradient(140deg,#e7e3ff,#c9e6ff)}
+/* category tiles */
+.ct{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}
+.cti{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:14.5px}
+.cti-im{width:100%;aspect-ratio:1/1.12;border-radius:26px;background:linear-gradient(160deg,var(--g1),var(--g2));position:relative;overflow:hidden;isolation:isolate}
+.cti-bg::before{content:"";position:absolute;inset:0;background:url(img/shadow1.webp) left top/160% auto no-repeat;opacity:.3;z-index:0}
+.cti-im img{position:absolute;object-fit:contain;z-index:1;transition:transform .4s}
+.cti-im .a{width:70%;height:62%;left:15%;bottom:16%}
+.cti-im .b{width:42%;height:40%;inset-inline-end:4%;bottom:6%;z-index:2}
+.cti:hover .cti-im .a{transform:translateY(-6px) scale(1.04)}
+.cti-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,rgba(255,236,200,.7));z-index:0}
+/* mega deals */
+.md-in{background:var(--mdbg);border-radius:28px;padding:clamp(16px,2.4vw,28px)}
+.mdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mdc{background:#fff;border-radius:20px;padding:42px 14px 14px;position:relative;display:flex;flex-direction:column;gap:6px;transition:transform .25s;overflow:hidden}
+.mdc:hover{transform:translateY(-3px)}
+.mtag{position:absolute;top:0;inset-inline-end:0;background:var(--tagg);color:#fff;font-weight:800;font-size:13px;padding:6px 14px;border-end-start-radius:14px}
+.mdi{height:170px;display:grid;place-items:center}
+.mdi img{max-height:160px;object-fit:contain}.mdi img.ph{border-radius:14px;max-height:170px}
+.mdn{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pct.big{position:absolute;top:10px;inset-inline-start:12px;background:#fff1ec;color:var(--hot);border-radius:8px;padding:2px 8px}
+/* duo */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dp{position:relative;border-radius:28px;overflow:hidden;min-height:260px;display:flex;align-items:flex-end;isolation:isolate}
+.dp .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.dp::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,40,25,.82),rgba(6,40,25,.2) 60%,transparent)}
+html[dir=rtl] .dp::before{background:linear-gradient(270deg,rgba(6,40,25,.82),rgba(6,40,25,.2) 60%,transparent)}
+.dt{color:#fff;padding:26px;max-width:60%;display:flex;flex-direction:column;gap:4px;align-self:center}
+.dt b{font-size:clamp(22px,2.4vw,30px);line-height:1.1}
+.dt em{font-style:normal;font-weight:700;display:flex;align-items:center;gap:4px;margin-top:8px}
+.dp .fl{position:absolute;inset-inline-end:4%;bottom:6%;height:82%;width:36%;object-fit:contain;transition:transform .5s}
+.dp .f2{inset-inline-end:28%;height:44%;width:22%;bottom:4%}
+.dp:hover .fl{transform:translateY(-8px)}
+/* collection */
+.crumb{display:flex;align-items:center;gap:6px;padding-top:16px;font-size:13.5px;color:var(--mut);flex-wrap:wrap}
+.crumb svg{width:14px;height:14px}
+.crumb a:hover{color:var(--p1)}
+.crumb span{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+section.chero{margin-top:14px;position:relative;min-height:220px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(110deg,var(--g1),var(--g2));border-radius:0;isolation:isolate}
+.chero .shadow{position:absolute;inset-inline-end:-40px;top:-60px;height:150%;opacity:.45;z-index:-1}
+.ch-t{position:relative;z-index:2;padding:30px 0}
+.ch-t h1{font-size:clamp(30px,4.4vw,52px)}
+.ch-t p{margin:6px 0 0;color:var(--mut);font-weight:600}
+.ch-im{position:absolute;inset-inline-end:max(16px,calc((100vw - 1320px)/2));bottom:0;height:100%;width:min(56%,640px);display:flex;align-items:flex-end;justify-content:flex-end;gap:2%}
+.ch-im img{height:70%;width:24%;object-fit:contain;padding-bottom:6%;transition:transform .5s}
+.ch-im .c1{height:92%}.ch-im .c2{height:62%}
+.ctabs{display:flex;gap:12px;overflow-x:auto;padding-top:18px;padding-bottom:6px;scrollbar-width:none}
+.ctabs a{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:108px;font-size:13px;font-weight:600;text-align:center}
+.ctabs span{width:100%;height:86px;border-radius:18px;background:linear-gradient(160deg,var(--g1),var(--g2));display:grid;place-items:center;box-shadow:inset 0 0 0 2px transparent}
+.ctabs img{height:68px;object-fit:contain}
+.ctabs a.on span{box-shadow:inset 0 0 0 2.5px var(--p1)}
+.ctabs a.on b{color:var(--p1)}
+.clay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;margin-top:22px;padding-bottom:10px}
+.filt{display:flex;flex-direction:column;gap:8px;align-self:start;position:sticky;top:140px;background:#fff;border-radius:18px;padding:18px;box-shadow:var(--csh)}
+.filt h4{font-size:15px;margin-top:8px}
+.filt label{display:flex;align-items:center;gap:8px;font-size:14px;min-height:32px;cursor:pointer}
+.filt input[type=checkbox]{width:18px;height:18px;accent-color:var(--p1)}
+.filt input[type=range]{width:100%;accent-color:var(--p1)}
+.rv{font-size:13px;color:var(--mut)}
+.clr{margin-top:6px;font-weight:700;color:var(--p1);text-align:start;min-height:36px}
+.cbar2{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:600;gap:10px}
+.cbar2 select{font:inherit;font-size:15px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;min-height:42px}
+.none{color:var(--mut)}
+/* product page */
+.pdp{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3.6vw,52px);margin-top:18px!important}
+.gal{position:relative;align-self:start;position:sticky;top:130px}
+.gmain{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:26px;scrollbar-width:none}
+.gmain::-webkit-scrollbar{display:none}
+.stage{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(110% 90% at 50% 25%,#fff 0,var(--g1,#f1f5f2) 55%,var(--g2,#e3ece6))}
+.stage img{width:100%;height:100%;object-fit:contain;position:relative;z-index:1}
+.stage img.main.cut{padding:11%}
+.stage img.main.ph,.stage.ph img{object-fit:cover}
+.stage.ph{background:#f3f4f3}
+.stage::after{content:"";position:absolute;left:25%;right:25%;bottom:7%;height:7%;background:radial-gradient(closest-side,rgba(20,50,30,.25),transparent)}
+.stage.ph::after{display:none}
+.thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+.thumbs button{flex:none;width:76px;height:76px;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,var(--g1),var(--g2));box-shadow:inset 0 0 0 2px transparent;padding:0}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button:first-child img{object-fit:contain;padding:8px}
+.thumbs button.on{box-shadow:0 0 0 2.5px var(--p1)}
+.hrt.big{top:16px;inset-inline-end:16px;width:48px;height:48px}
+.pinfo{display:flex;flex-direction:column;gap:12px}
+.pbrand{color:var(--p1);font-weight:700;font-size:14px}
+.pinfo h1{font-size:clamp(24px,2.6vw,34px);line-height:1.18}
+.arn{margin:-4px 0 0;color:var(--mut);font-family:var(--fa);font-size:15px}
+.prate{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.prate b{color:var(--ink)}.prate .stars{font-size:17px}
+.pprice{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;padding:16px 0 0;border-top:1px solid var(--line)}
+.pprice b{font-size:clamp(30px,3.2vw,38px);font-weight:800}
+.pprice small{font-size:16px;color:var(--mut)}
+.pprice s{color:var(--mut);font-size:16px}
+.pprice .pct{font-size:15px;background:#fff0eb;padding:3px 10px;border-radius:8px}
+.psave{color:#138a43;font-weight:700;font-size:14.5px}
+.pstock{display:flex;align-items:center;gap:6px;color:#138a43;font-weight:700;font-size:14px}
+.pstock svg{width:18px;height:18px}
+.pbuy{display:flex;gap:12px;margin-top:4px}
+.pbuy .add{flex:1}
+.qty{display:flex;align-items:center;border-radius:var(--br);box-shadow:inset 0 0 0 1.5px var(--line);background:#fff}
+.qty button{width:44px;height:48px;display:grid;place-items:center}
+.qty svg{width:18px;height:18px}
+.qty input{width:40px;text-align:center;border:0;font:inherit;font-weight:700;font-size:16px;background:none}
+.qty.sm button{width:34px;height:34px}.qty.sm span{min-width:22px;text-align:center;font-weight:700}
+.pinfo .btn.wa{width:100%}
+.perks{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:10px;border-radius:18px;background:var(--perk);padding:16px}
+.perks li{display:flex;gap:12px;align-items:flex-start}
+.perks svg{color:var(--p1);margin-top:2px}
+.perks b{display:block;font-size:14.5px}.perks span{font-size:13.5px;color:var(--mut)}
+.pdesc .dtx{max-width:820px;color:#2c3a31;font-family:var(--fa);font-size:16px;line-height:1.85;background:#fff;border-radius:20px;padding:6px 22px;box-shadow:var(--csh)}
+.pdesc h2,.prev h2{font-size:26px;margin-bottom:14px}
+.rvg{display:grid;grid-template-columns:280px minmax(0,1fr);gap:26px}
+.rsum{background:#fff;border-radius:20px;padding:20px;box-shadow:var(--csh);display:flex;flex-direction:column;gap:6px;align-self:start}
+.rsum>b{font-size:46px;line-height:1}.rsum>.stars{font-size:20px}.rsum>span{color:var(--mut);font-size:13.5px;margin-bottom:8px}
+.rb{display:grid;grid-template-columns:34px 1fr 36px;align-items:center;gap:8px;font-size:13px}
+.rb em{font-style:normal;color:var(--mut)}.rb i{height:8px;border-radius:4px;background:#edf0ee;overflow:hidden}.rb u{display:block;height:100%;background:linear-gradient(90deg,#f5a623,#ffc94d)}
+.rl{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rl article{background:#fff;border-radius:18px;padding:16px;box-shadow:var(--csh)}
+.rh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rh .stars{margin-inline-start:auto}
+.av{width:38px;height:38px;border-radius:50%;background:var(--pg);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.rh b{display:block;font-size:14.5px}.rh small{color:#138a43;font-size:12px;font-weight:600}
+.rl p{margin:0;font-size:14.5px}
+.sbar{display:none}
+/* wishlist / empty */
+.wl h1{font-size:clamp(26px,3.4vw,40px);margin:12px 0 18px}.wl h1 small{font-size:16px;color:var(--mut);font-weight:600}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:50px 20px}
+.empty>span{width:84px;height:84px;border-radius:50%;background:var(--perk);display:grid;place-items:center;color:var(--p1)}
+.empty>span svg{width:36px;height:36px}.empty b{font-size:20px}.empty p{margin:0;color:var(--mut)}
+/* drawer */
+#scrim{position:fixed;inset:0;background:rgba(8,25,15,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.dopen #scrim,.nopen #scrim{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,100%);background:#fff;z-index:61;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+html[dir=rtl] #drawer{transform:translateX(-105%)}
+.dopen #drawer{transform:none!important}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);font-size:19px}
+.dh button{width:44px;height:44px;display:grid;place-items:center}
+.dl{flex:1;overflow:auto;padding:10px 20px;display:flex;flex-direction:column;gap:12px}
+.di{display:flex;gap:12px;align-items:center}
+.dim{width:78px;height:78px;border-radius:14px;background:linear-gradient(160deg,var(--g1),var(--g2));flex:none;display:grid;place-items:center;overflow:hidden}
+.dim img{width:86%;height:86%;object-fit:contain}
+.di>div{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.di a{font-weight:600;line-height:1.3}
+.df{padding:18px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.df .dt{display:flex;justify-content:space-between;font-size:18px;max-width:none;padding:0;color:var(--ink);flex-direction:row}
+#toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,20px);background:#10261a;color:#fff;padding:12px 20px;border-radius:14px;font-weight:600;opacity:0;transition:.3s;z-index:70;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* whatsapp float */
+#waf{position:fixed;bottom:22px;inset-inline-end:22px;z-index:50;display:flex;align-items:center;gap:0;height:62px;border-radius:31px;background:linear-gradient(140deg,#2fe07a,#12a150);box-shadow:0 14px 30px -10px rgba(18,140,74,.75),inset 0 1px 0 rgba(255,255,255,.35);color:#fff;font-weight:800;padding:0 15px;overflow:hidden;transition:gap .3s,padding .3s}
+#waf .wai{width:32px;height:32px}
+#waf span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s}
+#waf:hover{gap:10px;padding:0 22px 0 15px}#waf:hover span{max-width:140px}
+html[dir=rtl] #waf:hover{padding:0 15px 0 22px}
+/* footer */
+footer{margin-top:clamp(40px,6vw,72px)}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-block:22px}
+.trust div{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:16px;box-shadow:var(--csh);font-size:14.5px}
+.trust span{width:46px;height:46px;border-radius:14px;background:var(--perk);color:var(--p1);display:grid;place-items:center;flex:none}
+.fmain{position:relative;background:var(--fbg);color:#e6f3ea;padding-top:70px;overflow:hidden;isolation:isolate}
+.wave{position:absolute;top:-1px;left:0;width:100%;height:60px;fill:var(--bg);transform:scaleY(-1)}
+.fleaf{position:absolute;inset-inline-end:-60px;bottom:-40px;width:min(420px,50vw);opacity:.22;z-index:-1;pointer-events:none}
+html[dir=rtl] .fleaf{transform:scaleX(-1)}
+.fin{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;padding:10px max(16px,calc((100vw - 1320px)/2)) 34px}
+.fbrand .logo{height:46px;width:auto}
+.fbrand p{color:#b9d9c3;max-width:360px}
+.fin h5{font-size:15px;margin-bottom:12px;color:#fff}
+.fin a{display:block;padding:5px 0;color:#c6e2cf;font-size:14.5px}
+.fin a:hover{color:#fff}
+.fin .ph{color:#fff;font-weight:700;margin:8px 0 0;direction:ltr;text-align:start}
+html[dir=rtl] .fin .ph{text-align:end}
+.nl label{display:block;font-weight:800;color:#fff;margin:8px 0}
+.nl div{display:flex;background:rgba(255,255,255,.1);border-radius:14px;padding:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.nl input{flex:1;border:0;background:none;color:#fff;font:inherit;font-size:16px;padding:0 12px;outline:0}
+.nl input::placeholder{color:#a9cdb5}
+.nl button{background:var(--fbtn);color:#0f2a19;font-weight:800;border-radius:10px;padding:0 18px;min-height:42px}
+.nl small{color:#a9cdb5;display:block;margin-top:6px}
+.soc{display:flex;gap:10px}
+.soc a{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.1);display:grid;place-items:center;padding:0}
+.soc a:hover{background:rgba(255,255,255,.2)}
+.pay{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.pay span{display:flex;align-items:center;gap:8px;font-size:13.5px;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px;width:max-content}
+.pay svg{width:18px;height:18px}
+.fbot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(16px,calc((100vw - 1320px)/2));border-top:1px solid rgba(255,255,255,.12);font-size:13.5px;color:#a9cdb5}
+.fbot button{display:flex;align-items:center;gap:6px;color:#fff;font-weight:700;min-height:40px}
+.fbot svg{width:18px;height:18px}
+/* responsive */
+@media(max-width:1100px){.ct{grid-template-columns:repeat(4,minmax(0,1fr))}.mdg{grid-template-columns:repeat(2,minmax(0,1fr))}.fin{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+ .hin{flex-wrap:wrap;gap:10px;padding-top:10px;padding-bottom:10px}
+ .brand .logo{height:30px}
+ .srch{order:3;flex-basis:100%;height:44px}
+ .hact{margin-inline-start:auto}.hb span{display:none}.hb{padding:8px}
+ .cnt{inset-inline-start:22px}
+ .rg{grid-template-columns:1fr 1fr;gap:12px}.rs-im{height:140px}.rs-im img{height:110px!important}
+ .ct{display:flex;overflow-x:auto;scrollbar-width:none;gap:12px}.cti{flex:0 0 112px}
+ .duo{grid-template-columns:1fr}
+ .clay{grid-template-columns:1fr}.filt{position:static;flex-direction:row;flex-wrap:wrap;gap:4px 14px}.filt h4{flex-basis:100%;margin:2px 0 0}.filt input[type=range]{max-width:260px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .pdp{grid-template-columns:1fr}.gal{position:relative;top:0}
+ .rvg,.rl{grid-template-columns:1fr}
+ .sbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:10px;align-items:center;box-shadow:0 -10px 30px -16px rgba(0,0,0,.3)}
+ .sbar>div{display:flex;flex-direction:column;line-height:1.1}.sbar>div b{font-size:17px}.sbar s{color:var(--mut);font-size:12.5px}
+ .sbar .add{flex:1}.sbar .sq{width:48px;padding:0}
+ body[data-page=pdp] #waf{bottom:86px}
+ .trust{grid-template-columns:1fr 1fr}
+ .ch-im{width:58%;opacity:.95}.ch-t{max-width:50%}
+ .mega{display:none!important}
+}
+@media(max-width:520px){.fin{grid-template-columns:1fr}.trust div{flex-direction:column;align-items:flex-start;gap:8px;padding:12px;font-size:13.5px}.pc-b{padding:10px}.pc-p b{font-size:16px}.hrt{width:36px;height:36px}.dt{max-width:62%;padding:18px}.dp{min-height:220px}#waf{height:56px;bottom:16px;inset-inline-end:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:900px){body[data-page=pdp] #waf{display:none}}
+.shade .pc-img::before,.stage.shade::before{inset:-10% -10% 0 auto;width:95%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 45%),linear-gradient(to top,transparent 0,#000 40%);mask-image:linear-gradient(to right,transparent 0,#000 45%);-webkit-mask-composite:source-in;mask-composite:intersect}
+html[dir=rtl] .shade .pc-img::before,html[dir=rtl] .stage.shade::before{transform:scaleX(-1);inset:-10% auto 0 -10%}
+.cti-bg::before{-webkit-mask-image:radial-gradient(120% 100% at 0 0,#000 40%,transparent 85%);mask-image:radial-gradient(120% 100% at 0 0,#000 40%,transparent 85%)}
+.chero .shadow{-webkit-mask-image:linear-gradient(to right,transparent,#000 40%);mask-image:linear-gradient(to right,transparent,#000 40%)}
+/* ===== round 3 ===== */
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{line-height:1.38}
+html[dir=rtl] .pc-n{line-height:1.6}
+/* header */
+.hbar{position:relative;overflow:hidden;isolation:isolate}
+.hleaf{position:absolute;z-index:-1;height:150px;width:auto;top:-46px;inset-inline-end:22%;opacity:var(--hlo,.14);transform:rotate(-12deg);pointer-events:none}
+.hleaf.l2{inset-inline-end:auto;inset-inline-start:-40px;top:-70px;height:130px;transform:rotate(160deg) scaleX(-1)}
+.hin{padding-top:14px;padding-bottom:14px}
+.srch{padding:0 5px 0 0;gap:0;height:50px;overflow:hidden}
+html[dir=rtl] .srch{padding:0 0 0 5px}
+.srch select{border:0;background:var(--sel,#f1f5f2);font:inherit;font-size:14px;font-weight:700;color:#1d2b22;height:100%;padding:0 12px;max-width:150px;cursor:pointer;outline:0;border-inline-end:1px solid #dfe6e1}
+.srch input{padding:0 14px}
+.sgo{width:42px;height:42px;border-radius:calc(var(--sr) - 4px);background:var(--pg);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -8px var(--p1)}
+.sgo svg{width:20px;height:20px}
+.hb{flex-direction:column;gap:3px;font-size:12.5px;padding:4px 8px;min-width:60px}
+.hb i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--hic);transition:transform .2s,background .2s}
+.hb:hover{background:none}.hb:hover i{transform:translateY(-2px);background:var(--hic2)}
+.hb i svg{width:21px;height:21px}
+.cnt{top:0;inset-inline-start:auto;inset-inline-end:6px;box-shadow:0 0 0 2px var(--cntb,#fff)}
+.ci>a,.cin>a{display:flex;align-items:center;gap:8px;padding:9px 12px}
+.ci>a i{width:30px;height:30px;border-radius:50%;background:linear-gradient(150deg,var(--g1),var(--g2));display:grid;place-items:center;flex:none;transition:transform .25s}
+.ci>a i img{width:24px;height:24px;object-fit:contain}
+.ci>a:hover i{transform:scale(1.12) rotate(-6deg)}
+.cin .hot i{width:30px;height:30px;border-radius:50%;background:var(--hotg);display:grid;place-items:center;color:#fff}
+.cin .hot svg{width:16px;height:16px;fill:#fff;stroke:none}
+/* pop clusters: products rising out of a sand mound */
+.pops{position:absolute;left:0;right:0;bottom:0;height:130%;pointer-events:none;z-index:2}
+.mound,.lip{position:absolute;left:9%;right:9%;bottom:5%;height:20%;border-radius:50%;background:radial-gradient(ellipse at 50% 28%,rgba(255,250,235,.85) 0,rgba(244,222,176,.55) 45%,rgba(205,165,100,.35) 100%),url(img/sand1.webp) center/260% auto}
+.mound{box-shadow:0 16px 22px -12px rgba(110,70,20,.5)}
+.lip{z-index:6;clip-path:inset(46% 0 0 0);box-shadow:inset 0 3px 6px rgba(255,255,255,.55)}
+.pp{position:absolute;bottom:12%;display:block;transition:translate .45s cubic-bezier(.2,1.4,.4,1)}
+.pp img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;animation:floaty var(--fd,6s) ease-in-out var(--fdl,0s) infinite}
+.p0{left:5%;width:38%;height:56%;z-index:3;--rot:-7deg}
+.p1{left:28%;width:44%;height:80%;z-index:4}
+.p2{right:5%;width:36%;height:52%;z-index:3;--rot:7deg}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-9px) rotate(calc(var(--rot,0deg)*.55))}}
+@keyframes rise{0%{transform:translateY(55%) scale(.55);opacity:0}70%{opacity:1}100%{transform:none;opacity:1}}
+.jzio .pops .pp{opacity:0}
+.pops.in .pp{opacity:1;animation:rise .95s cubic-bezier(.18,1.35,.4,1) var(--d,0s) both}
+a:hover .pops .p0{translate:-6% -8%}a:hover .pops .p1{translate:0 -10%}a:hover .pops .p2{translate:6% -8%}
+/* reasons tiles */
+.rg{gap:clamp(18px,2.4vw,32px);padding-top:56px}
+.rs{overflow:visible;position:relative}
+.rs-im{height:210px;border-radius:var(--cr) var(--cr) 0 0;overflow:visible}
+.rs-t{border-radius:0 0 var(--cr) var(--cr);position:relative;z-index:7}
+.rs:hover{transform:translateY(-4px)}
+/* category tiles */
+.ct{padding-top:40px;gap:18px}
+.cti-im{overflow:visible;background:none}
+.cti-bg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;isolation:isolate;background:linear-gradient(160deg,var(--g1),var(--g2))}
+.pops.sm{height:132%}.pops.sm .mound,.pops.sm .lip{left:6%;right:6%;height:19%;bottom:7%}
+.cti:active .cti-im{transform:scale(.96)}
+.cti-im{transition:transform .2s}
+/* collection hero */
+.ch-im{width:min(48%,560px);display:block}
+.pops.big{height:100%}.pops.big .mound,.pops.big .lip{bottom:4%;height:18%}
+/* footer leaf: full leaf, inside the footer */
+.fleaf{inset-inline-end:2%;bottom:auto;top:60px;width:min(320px,34vw);opacity:.16}
+@media(max-width:900px){.rg{padding-top:44px;row-gap:56px}.rs-im{height:150px}.hb span{display:none}.hb{min-width:0;padding:2px}.hb i{width:38px;height:38px}.srch select{display:none}.hleaf{display:none}.ct{padding-top:34px}.ch-im{width:56%}}
+@media(prefers-reduced-motion:reduce){.jzio .pops .pp{opacity:1}}
+.pops{height:152%}
+.p0{left:1%;width:40%;height:58%}.p1{left:26%;width:48%;height:82%}.p2{right:1%;width:38%;height:54%}
+.pops.sm{height:158%}.pops.big{height:104%}
+.rg{padding-top:84px}.ct{padding-top:64px}
+@media(max-width:900px){.rg{padding-top:64px;row-gap:78px}.ct{padding-top:56px}}
+.fbot{padding-inline-end:110px!important}
+/* round 3b: no sand mound; products come out of the card / tile / banner */
+.mound,.lip{display:none!important}
+.rs .pp{bottom:-7%}
+.rs .pops .p1{height:84%}
+.rs-t{box-shadow:0 -10px 18px -14px rgba(20,50,30,.35)}
+.cti-im{isolation:isolate}
+.pops.sm{z-index:3}
+.pops.sm .pp{bottom:14%}
+.cti-front{position:absolute;inset:0;border-radius:inherit;z-index:5;background:linear-gradient(180deg,var(--g2) 0%,var(--g1) 100%);clip-path:inset(60% 0 0 0);pointer-events:none}
+.cti-front::before{content:"";position:absolute;left:0;right:0;top:60%;height:14px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
+.cti-front::after{content:"";position:absolute;left:0;right:0;top:calc(60% - 10px);height:10px;background:linear-gradient(0deg,rgba(20,50,30,.18),transparent)}
+.pops.big{height:112%;bottom:-14%}
+.pops.big .pp{bottom:0}
+.rs .pops{height:165%}.rs .pops .p1{width:52%;left:24%;height:88%}.rs .pops .p0{height:60%}.rs .pops .p2{height:56%}
+.pops.sm{height:170%}
+.pops.sm .pp{bottom:10%}
+.pops.sm .p1{width:58%;left:21%;height:74%}.pops.sm .p0{left:-2%;width:46%;height:52%}.pops.sm .p2{right:-2%;width:44%;height:50%}
+.cti-front{clip-path:inset(76% 0 0 0)}
+.cti-front::before{top:76%;height:10px}.cti-front::after{top:calc(76% - 8px);height:8px}
+.ct{padding-top:84px}
+@media(max-width:900px){.ct{padding-top:70px}}
+/* round 3c: soft sand shadow, products always on top, never clipped */
+.cti-front{display:none!important}
+.mound{display:block!important;left:-6%;right:-6%;bottom:5%;height:24%;border-radius:50%;box-shadow:none;opacity:.9;
+ background:radial-gradient(closest-side,rgba(140,92,40,.38),rgba(160,110,55,.12) 60%,rgba(160,110,55,0) 100%),url(img/sand1.webp) center/220% auto;
+ -webkit-mask-image:radial-gradient(closest-side,#000 20%,rgba(0,0,0,.55) 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 20%,rgba(0,0,0,.55) 55%,transparent 100%)}
+.pp::after{content:"";position:absolute;left:18%;right:18%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,15,.38),transparent);z-index:-1}
+.pp{z-index:3}
+.rs .pops{z-index:8;height:158%}
+.rs .pp{bottom:11%}
+.rs .mound{bottom:6%}
+.pops.sm{z-index:6;height:165%}
+.pops.sm .pp{bottom:15%}.pops.sm .mound{bottom:7%;height:22%}
+.pops.big{height:96%;bottom:0}.pops.big .pp{bottom:10%}.pops.big .mound{bottom:4%}
+@keyframes rise{0%{transform:translateY(22%) scale(.6);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@media(max-width:900px){.ct{padding-top:110px;margin-top:-40px}.rg{row-gap:96px}}
+.rs .mound{left:2%;right:2%}
+/* round 3d: no sand. one soft neutral shadow under the whole group, behind every product */
+.pp::after{display:none!important}
+.mound{display:block!important;z-index:0!important;left:14%!important;right:14%!important;height:10%!important;bottom:7%!important;opacity:1!important;background:radial-gradient(closest-side,rgba(15,40,25,.30),rgba(15,40,25,.12) 55%,rgba(15,40,25,0) 100%)!important;-webkit-mask-image:none!important;mask-image:none!important}
+.rs .mound{bottom:8%!important}.pops.sm .mound{bottom:12%!important;left:16%!important;right:16%!important}.pops.big .mound{bottom:8%!important}
+.pp{z-index:auto}.p0,.p2{z-index:2}.p1{z-index:3}
+
+:root{--f:'Figtree',system-ui,sans-serif;--fa:'IBM Plex Sans Arabic','Figtree',sans-serif;--bg:#f1fafa;--ink:#0e2a2c;--mut:#557074;--card:#fff;--line:#d9ecec;
+--p1:#0a97a3;--pg:linear-gradient(135deg,#15c6cc 0%,#0f9fa0 45%,#22a052 100%);--acc:#ff6f52;--hot:#e9452f;--hotg:linear-gradient(135deg,#ff8a5c,#f0455a);
+--hbg:#fff;--hink:#0e2a2c;--hhov:#e8f7f7;--nbg:#fff;--nink:#0e2a2c;--sr:16px;--ssh:inset 0 0 0 1.5px #cfe7e7;
+--br:16px;--cr:24px;--csh:0 1px 2px rgba(8,60,64,.05),0 12px 30px -20px rgba(8,60,64,.3);--csh2:0 22px 42px -22px rgba(8,60,64,.42);
+--rbg:#fff;--mdbg:linear-gradient(135deg,#c9f3f2 0%,#e6f7dd 60%,#fff3d6 100%);--tagg:linear-gradient(135deg,#15c6cc,#22a052);--perk:#e4f6f5;
+--fbg:radial-gradient(130% 120% at 15% 0%,#0f8a8a 0%,#08585c 45%,#053a3e 100%);--fbtn:#7ff0e0}
+.hbar{box-shadow:0 1px 0 var(--line)}
+.srch{background:#f2f9f9!important}
+.cbar{border-bottom:0;box-shadow:0 10px 24px -22px rgba(8,60,64,.6)}
+.cbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#15c6cc,#7cc241,#ffd36e)}
+.heroC{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;margin-top:20px!important;align-items:stretch}
+.hc-l{border-radius:32px;padding:clamp(26px,4vw,56px);background:radial-gradient(120% 120% at 0% 0%,#d7fbf6 0%,#bff0ef 40%,#e9f8e2 100%);display:flex;flex-direction:column;gap:14px;justify-content:center;position:relative;overflow:hidden;isolation:isolate}
+.hc-l::before{content:"";position:absolute;inset:0;background:url(img/shadow1.webp) right -60px top -40px/70% auto no-repeat;opacity:.25;z-index:-1}
+html[dir=rtl] .hc-l::before{background-position:left -60px top -40px;transform:scaleX(-1)}
+.kick{align-self:flex-start;background:#fff;color:#0a8a95;font-weight:800;font-size:13px;padding:6px 12px;border-radius:10px;box-shadow:0 6px 16px -10px rgba(8,60,64,.5)}
+.hc-l h1{font-size:clamp(34px,4.6vw,62px);line-height:1.02;background:linear-gradient(120deg,#063f44,#0a8a7c 60%,#2a9a4a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.hc-l p{margin:0;font-size:clamp(15px,1.3vw,18px);color:#365b5e;max-width:440px}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap}
+.hc-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.hc-stats span{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.75);border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px}
+.hc-stats svg{width:18px;height:18px;color:#0a97a3}
+.hc-r{position:relative;border-radius:32px;overflow:hidden;min-height:clamp(380px,40vw,540px);isolation:isolate}
+.hc-r .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.orb{position:absolute;inset:0}
+.o{position:absolute;width:clamp(96px,11vw,150px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#fff8ea 55%,#f1dfbd 100%);display:grid;place-items:center;box-shadow:0 22px 40px -16px rgba(4,50,55,.55),inset 0 -6px 14px rgba(200,160,100,.25);animation:bob 7s ease-in-out infinite;transition:transform .3s}
+.o img{width:74%;height:74%;object-fit:contain}
+.o:hover{transform:scale(1.08)}
+.o0{top:9%;left:10%}.o1{top:16%;right:9%;animation-delay:-2s}.o2{top:47%;left:36%;width:clamp(120px,14vw,190px);animation-delay:-4s}.o3{bottom:8%;left:7%;animation-delay:-1s}.o4{bottom:10%;right:10%;animation-delay:-5s}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.cti-im{border-radius:50%;aspect-ratio:1}
+.cti-im .a{width:64%;height:56%;left:18%;bottom:20%}.cti-im .b{width:38%;height:36%;bottom:10%;inset-inline-end:6%}
+.cti-bg::after{background:linear-gradient(transparent,rgba(255,232,190,.85));height:26%}
+.r1 .rs-im{background:linear-gradient(150deg,#b9f3ee,#7fd9e6)}.r2 .rs-im{background:linear-gradient(150deg,#fff2bf,#ffd982)}.r3 .rs-im{background:linear-gradient(150deg,#d4f6d6,#9fe0b6)}.r4 .rs-im{background:linear-gradient(150deg,#ffe0d4,#ffb7a7)}
+.mdc{border-radius:24px}
+.dp::before{background:linear-gradient(90deg,rgba(4,60,66,.85),rgba(4,60,66,.15) 60%,transparent)}
+html[dir=rtl] .dp::before{background:linear-gradient(270deg,rgba(4,60,66,.85),rgba(4,60,66,.15) 60%,transparent)}
+section.chero{border-radius:0}
+.av{background:linear-gradient(135deg,#15c6cc,#22a052)}
+.fmain{color:#dff5f2}.fin a{color:#bfe6e1}.fbrand p,.nl small,.fbot{color:#a5d6cf}.nl input::placeholder{color:#a5d6cf}
+@media(max-width:900px){.heroC{grid-template-columns:1fr}.hc-r{min-height:380px}}
+.hc-l::before{-webkit-mask-image:radial-gradient(90% 90% at 100% 0,#000 35%,transparent 80%);mask-image:radial-gradient(90% 90% at 100% 0,#000 35%,transparent 80%)}
+:root{--hic:#e9f7f7;--hic2:#d3f0ef;--sel:#e6f5f5;--hlo:.12}
+.hbar{background:linear-gradient(180deg,#fff,#f4fbfb)}
+html[dir=rtl] .hc-l h1{line-height:1.4;padding-bottom:10px}
+</style></head><body data-d="c"><header id="hdr"></header><main id="view"></main><footer id="ftr"></footer>
+<a id="waf" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" class="wai"><path fill="#fff" d="M16.04 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.9 2 7L3.2 29l6.5-2.1c2 1.1 4.2 1.7 6.4 1.7 7 0 12.7-5.7 12.7-12.7S23.1 3 16.04 3zm0 23.2c-2 0-4-.6-5.7-1.7l-.4-.2-3.9 1.2 1.3-3.8-.3-.4a10.4 10.4 0 0 1-1.6-5.6c0-5.8 4.7-10.5 10.6-10.5 5.8 0 10.5 4.7 10.5 10.5 0 5.8-4.7 10.5-10.5 10.5zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.3 3.4.2.2 2.3 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>WhatsApp</span></a><div id="scrim"></div><aside id="drawer" aria-label="Cart"></aside><div id="toast" role="status"></div>
+<script>window.JZ_DATA=[{"id": 0, "ar": "مانع ناموس للشباك ١٣٠*١٥٠", "en": "Magnetic window mosquito net 130×150", "cat": "home", "price": 412, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["مانع ناموس باللزق للشبابيك 130 × 150 سم", "شبكة مانعة للحشرات ذاتية اللصق للشبابيك", "منع دخول الناموس والذباب والحشرات الطائرة.", "السماح بدخول الهواء الطبيعي دون دخول الحشرات.", "مناسب لغرف النوم والمعيشة والمطبخ."]}, {"id": 1, "ar": "ركنة حمام 4 رف", "en": "4-tier bathroom corner shelf", "cat": "home", "price": 620, "was": 0, "cut": false, "photo": 4, "n": 2, "desc": ["ركنة حمام 4 رفوف متعددة الاستخدامات", "منظم وركنة زاوية للحمام مكونة من 4 رفوف، مصممة لاستغلال المساحات الرأسية والزوايا بشكل عملي، وتساعد على ترتيب مستلزمات الاستحمام والعناية الشخصية في مكان واحد."]}, {"id": 2, "ar": "كبة ومفرمة ARSHIA الألمانية الجبارة – 8 لتر (1500 وات)", "en": "ARSHIA 8L meat grinder & chopper, 1500W", "cat": "kitchen", "price": 1690, "was": 2500, "cut": true, "photo": null, "n": 2, "desc": ["وفري وقتك ومجهودك في المطبخ مع وحش الفرم الألماني؛ كبة ومفرمة ARSHIA العملاقة بسعة 8 لتر، المصممة خصيصاً لتلبية احتياجات العائلات الكبيرة وإنجاز تحضيرات الطعام اليومية والعزومات في أسرع وقت وبأقل مجهود.", "قوة استثنائية تضمن لكِ فرم اللحوم والدواجن، تقطيع الخضروات، وطحن المكسرات في ثوانٍ معدودة وبكفاءة عالية.", "وعاء ضخم يتيح لكِ تجهيز كميات كبيرة من الطعام دفعة واحدة، مما يختصر وقت وقفة المطبخ.", "الهيكل الخارجي، الوعاء، والشفرات الحادة مصنوعة بالكامل من الستانلس ستيل الصحي والمقاوم للصدأ، لضمان متانة فائقة وعمر افتراضي طويل.", "مزودة بخاصية الفصل التلقائي لحماية الموتور من التلف عند التحميل الزائد (Overload)."]}, {"id": 3, "ar": "مسدس ورشاش المياه 4 في 1 (لغسيل السيارات والحدائق)", "en": "4-in-1 water spray gun for car & garden", "cat": "car", "price": 535, "was": 750, "cut": true, "photo": null, "n": 2, "desc": ["وفر وقتك ومجهودك في التنظيف والري مع فوهة مسدس رش المياه عالية الضغط. الحل العملي والأقوى لغسيل السيارات، تنظيف الساحات والأرضيات، وري الحدائق بكفاءة عالية وبدون إهدار للمياه.", "تحكم كامل في شكل وقوة ضخ المياه (من رذاذ لطيف للري إلى تيار قوي مركز لإزالة الأوساخ والطين).", "مصمم لزيادة ضغط المياه الطبيعي لضمان تنظيف أسرع وأكثر فاعلية للسيارات والشبابيك.", "مصنوع من مزيج النحاس عالي الجودة والبلاستيك المتين المقاوم للصدأ والتآكل، ليتحمل الاستخدام الشاق.", "مقبض مريح ومصمم هندسياً بحيث لا يحتاج للضغط المستمر بإيدك طوال فترة التشغيل."]}, {"id": 4, "ar": "عرض قطعتين اباجوره كريستال و فواحه الترند", "en": "2-piece crystal lamp & aroma diffuser offer", "cat": "home", "price": 765, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["عرض قطعتين أباجورة كريستال + فواحة عطر وترطيب", "– إضاءة ديكورية لغرف النوم", "– إضافة لمسة ديكور فاخرة للمنزل", "– مناسبة للمكاتب وغرف المعيشة"]}, {"id": 5, "ar": "وسادة فندقية فاخرة بديل الريش الطبيعي – راحة ونعومة فائقة", "en": "Hotel-grade pillow, down-alternative", "cat": "home", "price": 799, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["جودة نومك هي سر طاقتك وإنتاجيتك اليومية، ومع وسادة بديل الريش الفاخرة ستحصل على المزيج المثالي بين الراحة الفندقية والدعم الصحي لجسمك. تم تصميم الوسادة بحشوة مايكروفايبر معالجة تمنحك نفس انسيابية ونعومة ريش النعام الطبيعي بدون أي روائح أو مسببات للحساسية.", "تتميز بقدرتها الفائقة على التكيف مع وضعية رأسك ورقبتك لتفريغ الضغط عن الفقرات وتخفيف آلام الصباح، بالإضافة إلى غلاف خارجي يسمح بمرور الهواء ليمنع تراكم الحرارة أثناء النوم ويحافظ على برودة وانتعاش الوسادة.", "اطلبها الآن من متجر جزيرة واستفد من ميزة المعاينة والفحص الكامل عند الاستلام للتأكد من الجودة والنعومة بنفسك قبل الدفع."]}, {"id": 6, "ar": "طقم بطانية جاكار دابل فيس 2 في 1 مع 2 كيس خدادية – مقاس كبير 220×230 سم (أوف وايت)", "en": "Double-face jacquard blanket set + 2 pillowcases", "cat": "home", "price": 1330, "was": 1500, "cut": true, "photo": null, "n": 2, "desc": ["حوّل غرفة نومك إلى ملاذ من الدفء والأناقة مع بطانية الفرو الجاكار 2 في 1 ذات الوجهين (Double Face). صُممت هذه البطانية بعناية فائقة لتجمع بين وظيفتين في قطعة واحدة؛ مفرش سرير ديكوري أنيق بنقوش الجاكار العصرية من جهة، وبطانية فرو ناعمة وغنية بالدفء تمنحك إحساساً عميقاً بالاحتضان والراحة طوال ساعات النوم من جهة أخرى.", "يأتي الطقم باللون الأوف وايت الملكي الذي يتناسق بانسيابية مع مختلف ألوان وديكورات غرف النوم، وبمقاس كينج كبير (220×230 سم) لتغطية كاملة ومريحة للسرير، بالإضافة إلى اثنين من أكياس الخداديات بنفس الخامات والنقش ليكتمل مظهر سريرك الفندقي.", "اطلب الطقم الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة وفحص الخامات والملمس بنفسك عند الاستلام قبل الدفع."]}, {"id": 7, "ar": "كفر ظهر سرير كابوتونيه مطاطي مقاس 120 سم – لون كشمير أنيق", "en": "Padded bed headboard cover 120 cm, cashmere", "cat": "home", "price": 890, "was": 1200, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحث عن طريقة سريعة وعملية لتجديد ديكور غرفة النوم دون الحاجة لتغيير الأثاث؟ كفر ظهر السرير هو الحل المثالي لمنح غرفتك لمسة فورية من الفخامة والأناقة. يتميز بقماش مطاطي عالي المرونة والنعومة يلتف بإحكام حول هيد بورد السرير ليعطيه مظهراً كابوتونيه مشدوداً وأنيقاً كأنه تنجيد جديد تماماً.", "يعمل الغطاء كطبقة حماية متينة تحافظ على السرير من الغبار، البقع، والخدوش، كما يغطي أي تقشير أو تلف قديم في السرير الأصلي. لونه الكشميري الدافئ يضيف لمسة هادئة ومريحة تعزز جمال ديكور الغرفة وتتناغم بسلاسة مع مختلف ألوان المفروشات.", "اطلبه الآن من متجر جزيرة واستفد من ميزة المعاينة وفحص الخامة واللون بنفسك عند الاستلام قبل الدفع."]}, {"id": 8, "ar": "كفر ظهر سرير كابوتونيه مطاطي مقاس 160 سم – لون رمادي عصري", "en": "Padded bed headboard cover 160 cm, grey", "cat": "home", "price": 980, "was": 1250, "cut": false, "photo": 1, "n": 2, "desc": ["هل أصبح مظهر ظهر السرير مستهلكاً أو تبحث عن طريقة عملية لتغيير ديكور الغرفة بتكلفة بسيطة؟ كفر ظهر السرير بمقاس 160 سم هو الحل العملي والأكثر أناقة لمنح سريرك إطلالة فندقية جديدة كلياً في دقائق. صُمم الغطاء من قماش ناعم وعالي المرونة ليتمدد ويحيط بظهر السرير بإحكام تام، ما يمنحه مظهراً مشدوداً وأنيقاً كأنه تنجيد أصلي جديد.", "اللون الرمادي المحايد يتماشى بسلاسة مع كافة ألوان المفروشات والدهانات، ويضفي لمسة مودرن هادئة ومريحة للعين. بالإضافة إلى الناحية الجمالية، يوفر الكفر حماية كاملة لظهر السرير من الأتربة، البقع، واحتكاك الجدران، مما يجعله مثالياً للحفاظ على السرير الجديد أو تجديد القديم وإخفاء أي تشققات في التنجيد السابق.", "اطلبه الآن من متجر جزيرة واستفد من ميزة المعاينة والفحص الكامل للخامة واللون عند الاستلام بنفسك قبل الدفع."]}, {"id": 9, "ar": "ماكينة إسبريسو يدوية محمولة من الستانلس ستيل – لتحضير القهوة أثناء السفر والرحلات", "en": "Portable stainless espresso maker", "cat": "kitchen", "price": 1155, "was": 1500, "cut": true, "photo": null, "n": 2, "desc": ["لا داعي للتنازل عن جودة قهوتك المفضلة أثناء وجودك خارج المنزل؛ ماكينة تحضير الإسبريسو اليدوية المحمولة تمنحك تجربة باريستا متكاملة أينما كنت. صُممت خصيصاً لعشاق القهوة والتنقل، حيث تعتمد على نظام ضغط يدوي متطور يستخلص نكهات البن الغنية ويمنحك طبقة كريمة ناعمة ومثالية بدون الحاجة إلى كهرباء أو بطاريات.", "الماكينة مصنعة من الستانلس ستيل عالي الجودة المقاوم للصدأ والصدمات، مما يجعلها متينة للغاية وفي نفس الوقت خفيفة الوزن وسهلة الحمل داخل حقيبتك دون أخذ مساحة. سواء كنت في رحلة تخييم في الطبيعة، أو في يوم عمل طويل بالمكتب، أو حتى في المنزل وتريد تحضير شوت قهوة سريع ومميز، فهذه الأداة هي رفيقك المثالي.", "اطلبها الآن من متجر جزيرة واستفد من ميزة الشحن المباشر مع المعاينة والفحص الكامل للمنتج وخامته عند الاستلام بنفسك قبل الدفع."]}, {"id": 10, "ar": "مفصلة باب هيدروليكية ذكية للإغلاق الصامت والآمن – ستانلس ستيل فائق التحمل (Heavy Duty)", "en": "Hydraulic soft-close door hinge", "cat": "home", "price": 690, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تعاني من صوت خبط الأبواب المفاجئ مع تيارات الهواء أو الإغلاق القوي الذي يسبب الإزعاج ويوقظ الأطفال من نومهم؟ مفصلة الباب الهيدروليكية هي الحل العملي والذكي لراحة بالك وهدوء بيتك. تعمل المفصلة بنظام ضغط هيدروليكي وزئبقي مدمج يتحكم في سرعة وقوة غلق الباب تلقائياً، ليغلق بسلاسة تامة وبدون أي صوت ارتطام.", "تم تصميم المفصلة بهيكل متين وشاق (Heavy Duty) من خامة الستانلس ستيل المقاومة للصدأ والتآكل، وتتحمل الأبواب ذات الأوزان الثقيلة من 45 إلى 60 كجم. تتميز بسهولة التثبيت على الأبواب الخشبية، الحديدية، أو الألوميتال، مما يجعلها مثالية للمنازل، غرف الأطفال، العيادات، المكاتب الإدارية، والمحلات التجارية، بالإضافة لتوفيرها أعلى معايير الأمان لحماية أصابع الأطفال من الارتطام المفاجئ.", "اطلبها الآن من متجر جزيرة واستفد من ميزة المعاينة الكاملة وفحص متانة المنتج وجودة خاماته عند الاستلام قبل الدفع."]}, {"id": 11, "ar": "قطاعه سليزر محموله", "en": "Portable electric slicer", "cat": "kitchen", "price": 994, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["✨ قطاعه سليزر محمولة – أسرع وأسهل طريقة لتقطيع الخضار!", "لو بتزهق من تقطيع الخضار كل يوم…", "ولو نفسك في حاجة تنجز معاك وتخلي الشكل مظبوط زي المحلات…", "يبقى لازم تجرب القطاعه السليزر المحمولة 😍💥"]}, {"id": 12, "ar": "عرض التوفير: جزامة أكريليك 6 دور قابلة للطي والتركيب السريع + حقيبة غسيل وتنظيف الأحذية في الغسالة", "en": "6-tier foldable acrylic shoe cabinet", "cat": "home", "price": 1285, "was": 1650, "cut": true, "photo": null, "n": 2, "desc": ["هل تعانين من تناثر الأحذية وفوضى المداخل وتراكم الأتربة والروائح غير المستحبة، بالإضافة للإرهاق اليومي في فرك الأحذية وتنظيفها يدوياً؟ هذا العرض المزدوج صُمم خصيصاً ليحل لكِ معضلتي التخزين والتنظيف في خطوة واحدة ذكية.", "يمنحك العرض جزامة أكريليك عصرية مكونة من 6 أدوار بتصميم عمودي موفر جداً للمساحة يناسب الممرات، غرف النوم، والمساحات الضيقة. تأتي بأبواب أمامية شفافة تتيح لكِ رؤية واختيار حذائك المفضل فوراً مع حمايته من الأتربة، وتتميز بنظام طي وتركيب سريع في دقائق بدون الحاجة لأي مسامير أو أدوات، فضلاً عن خامتها الفائقة من بلاستيك ABS المتين الذي يتحمل أوزاناً حتى 45 كجم وتدعم التكديس الرأسي لزيادة الأدوار مستقبلاً.", "وليكتمل حل النظافة، يأتي مع الجزامة حقيبة غسيل الأحذية المبتكرة المصنوعة من بوليستر نايلون المقاوم، والمزودة بسحاب أمان محكم وخطاف تعليق؛ ضعي الحذاء داخلها واتركي الغسالة الأوتوماتيكية تقوم بمهمة التنظيف دون الخوف من تشوه الحذاء أو صدور صوت خبط داخل حلة الغسالة، ثم علقيها لتجف بكل سهولة ونظافة.", "اطلب العرض الآن من متجر جزيرة واستفد من ميزة الشحن المباشر مع المعاينة الكاملة وفحص القطع والخامات عند الاستلام بنفسك قبل الدفع."]}, {"id": 13, "ar": "سخان الحنفية السحري", "en": "Instant tap water heater", "cat": "kitchen", "price": 915, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["سخان حنفية كهربائي فوري بشاشة رقمية", "• الأماكن التي لا تحتوي على سخان مركزي."]}, {"id": 14, "ar": "الخلاط المحمول الترند", "en": "Portable trending blender", "cat": "kitchen", "price": 679, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["خديه معاكي الجيم، الشغل أو السفر… في شنطتك بكل سهولة.", "بيشتغل من غير كهربا مباشر… اشحنيه USB واستخدميه في أي مكان.", "بيطحن الفاكهة والتلج بسهولة ويديكي عصير ناعم في ثواني.", "يكفي كوب محترم من العصير أو السموثي في مرة واحدة.", "مش بيشتغل إلا وهو مقفول صح لحمايتك."]}, {"id": 15, "ar": "غلاية مياه كهربائية سريعة الفوران FLANEK – تسخين فائق السرعة وتصميم عصري", "en": "FLANEK fast-boil electric kettle", "cat": "kitchen", "price": 1470, "was": 2000, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحث عن توفير الوقت في الصباح وتريد تحضير مشروبك الساخن المفضل دون الوقوف أمام البوتاجاز والانتظار الطويل؟ كاتيل FLANEK يقدم لك الحل العملي الأمثل ليمنحك مياهاً مغلية في لمح البصر وبأعلى كفاءة في الأداء.", "صُممت الغلاية بتقنية تسخين فورية متطورة توزع الحرارة بسرعة وبشكل متساوٍ، لتغلي كمية المياه في وقت قياسي بمجرد الضغط على زر التشغيل. تتميز بتصميم أنيق ومريح في الحمل والسكب، مع نظام أمان ذكي يفصل الطاقة تلقائياً بمجرد وصول الماء لدرجة الغليان لحمايتك وحماية الغلاية من التشغيل الجاف. مثالية للاستخدام اليومي في المطبخ، مكاتب العمل، أو غرف المعيشة لتجهيز الشاي، القهوة، الأعشاب، والوجبات سريعة التحضير دون أي عناء.", "اطلبها الآن من متجر جزيرة واستفد من ميزة الشحن المباشر مع المعاينة والفحص الكامل للمنتج وجودة تصنيعه عند الاستلام بنفسك قبل الدفع."]}, {"id": 16, "ar": "اباجوره كريستال و فواحه الترند", "en": "Crystal lamp & aroma diffuser", "cat": "home", "price": 770, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["فواحة كريستال LED USB بحجم كبير وألوان متغيرة", "كريستال + بلاستيك عالي الجودة"]}, {"id": 17, "ar": "منظم ودولاب قماشي عمودي 5 أدراج للتخزين مع سطح علوي خشبي – تصميم عصري موفر للمساحة", "en": "5-drawer fabric dresser with wooden top", "cat": "home", "price": 1980, "was": 2500, "cut": true, "photo": null, "n": 2, "desc": ["هل تعانين من تكدس الأغراض وضيق المساحة في غرفة النوم أو المعيشة وتبحثين عن وحدة تخزين عملية وأنيقة بدون تكلفة الدواليب الثقيلة والمعقدة؟ منظم الـ 5 أدراج المتعدد الاستخدامات هو الحل الذكي لمنح بيتك ترتيباً مثالياً ولمسة ديكور مودرن في آن واحد.", "يحتوي المنظم على 5 أدراج عميقة وواسعة مصنوعة من قماش متين عالي الجودة يتحمل الاستخدام اليومي ويحمي الأغراض من الأتربة، وتتيح لك تصنيف وتنظيم الملابس الداخلية، التيشرتات، مستحضرات التجميل والميك أب، ألعاب الأطفال، أو حتى الأوراق والملفات بسهولة وسرعة في الوصول.", "يتميز بسطح علوي صلب وعملي يمكنك استغلاله لوضع العطور، مصباح الإضاءة، أو قطع الديكور المفضلة، بالإضافة لهيكل متين وسهل الفك والتركيب بدون الحاجة لأدوات معقدة، ووزن خفيف يمكنك من نقله بين الغرف بكل مرونة. تصميمه المدمج يجعله مثالياً للغرف ذات المساحات الصغيرة والممرات.", "اطلبيه الآن من متجر جزيرة إكسبريس واستمتعي بميزة الشحن المباشر مع المعاينة الكاملة وفحص جودة الخامات بنفسك عند الاستلام قبل الدفع."]}, {"id": 18, "ar": "ماكينة ومطحنة القهوة المحمولة الذكية 2 في 1 – طحن فوري وتحضير قهوة فريش أثناء التنقل", "en": "Smart portable coffee grinder & maker 2-in-1", "cat": "kitchen", "price": 780, "was": 1200, "cut": true, "photo": null, "n": 2, "desc": ["لكل محبي وعشاق القهوة الذين لا يرضون بغير الطعم الطازج والنكهة الغنية؛ ماكينة القهوة المحمولة الذكية تمنحك تجربة الاستمتاع ببن مطحون ومستخلص في لحظتها في أي مكان تذهب إليه.", "تجمع هذه الأداة المبتكرة بين مطحنة البن السريعة وأداة التحضير المدمجة في تصميم واحد محمول وعصري. بنقرة زر واحدة، يمكنك طحن حبوب القهوة بدرجة النعومة المفضلة لديك في ثوانٍ قليلة، مما يحافظ على الزيوت العطرية والنكهة الأصلية التي تفقدها القهوة المطحونة مسبقاً.", "صُممت الماكينة لتكون خفيفة ومدمجة وتتسع بسهولة داخل حقيبتك اليدوية أو حقيبة السفر، وتعمل بشكل مستقل لترافقك في مكتبك، رحلات السفاري والتخييم، وأثناء التنقل اليومي دون الحاجة لأجهزة ضخمة.", "اطلبها الآن من متجر جزيرة إكسبريس واستفد من ميزة الشحن السريع مع إمكانية المعاينة وفحص جودة الماكينة وخاماتها بنفسك عند الاستلام قبل الدفع."]}, {"id": 19, "ar": "مساحة سهلة العصر", "en": "Easy-wring spin mop", "cat": "home", "price": 550, "was": 0, "cut": false, "photo": 1, "n": 2, "desc": ["مساحة سهلة العصر برأس مايكروفايبر", "• تنظيف الأرضيات والسيراميك", "• إزالة الأتربة والمياه بسهولة", "• الوصول للأماكن الضيقة والزوايا", "• الاستخدام اليومي في المنزل"]}, {"id": 20, "ar": "عرض التوفير 3 قطع: سبراي فوم Cool Clean لتنظيف وتعقيم تكييف السيارة والمنزل والقضاء على الروائح", "en": "Cool Clean AC foam spray, 3-pack", "cat": "home", "price": 650, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تلاحظ ضعفاً في تبريد التكييف أو انبعاث رائحة كمكمة غير مستحبة بمجرد تشغيله في سيارتك أو غرفتك؟ مع الوقت، تتراكم الأتربة والرطوبة والبكتيريا داخل الفلاتر والمجاري الهوائية، مما يقلل كفاءة التبريد ويؤثر على جودة الهواء وصحتك وصحة أسرتك.", "عرض الـ 3 قطع من Cool Clean يقدم لك الحل الاحترافي السريع لتنظيف التكييف في دقائق وبنفسك دون الحاجة لفك معقد أو الاستعانة بفني صيانة مكلف. تعمل رغوة الفوم الكثيفة على التغلغل بعمق داخل فتحات التهوية، سربنتينة التكييف، والفلاتر لتذيب الدهون والشوائب المتراكمة وتطردها مع ماء التصريف، مع تعقيم المسارات الهوائية والتخلص الجذري من مسببات الروائح المزعجة.", "العرض يحتوي على 3 عبوات لتكفي تنظيف تكييف سيارتك وتكييفات المنزل بالكامل، أو للاستخدام الدوري للحفاظ على أداء التبريد في أفضل حالاته طوال الموسم.", "اطلب العرض الآن من متجر جزيرة إكسبريس واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص العبوات عند الاستلام بنفسك قبل الدفع."]}, {"id": 21, "ar": "طقم رول فوط مطبخ قابلة لإعادة الاستخدام والغسيل مقاس 25×25 سم مع حامل واستاند خشبي أنيق", "en": "Reusable washable kitchen towel roll", "cat": "kitchen", "price": 455, "was": 0, "cut": false, "photo": 1, "n": 2, "desc": ["هل تستهلكين كميات هائلة من بكرات المناديل الورقية يومياً وتجدين أنها تذوب وتتمزق مع أول مسحة دون تنظيف فعال؟ طقم رول مناديل المطبخ القماشية القابلة لإعادة الاستخدام هو الحل الاقتصادي والصديق للبيئة الذي يجمع بين التوفير والعملية والأناقة في مطبخك.", "الفوط مصممة من خامة قماشية متطورة ذات قدرة عالية على امتصاص السوائل وامتصاص الزيوت والشحوم دون أن تترك وبرة أو أثراً على الأسطح الزجاجية والجرانيت. يمكنك استخدام القطعة، غسلها بسهولة تحت الماء الجاري أو في الغسالة، وتجفيفها لتعودي لاستخدامها مرات ومرات بنفس الكفاءة.", "يأتي مع الرول استاند وقاعدة خشبية بتصميم مودرن راقٍ يثبت الفوط بشكل منظم، ويسهّل عليكِ سحب القطع بسرعة أثناء الطهي والتحضير، مع إضفاء لمسة ديكور طبيعية وشيك على طاولة أو رخامة المطبخ.", "اطلبيه الآن من متجر جزيرة إكسبريس واستفيدي من ميزة الشحن السريع مع المعاينة الكاملة وفحص جودة الخامة والاستاند بنفسك عند الاستلام قبل الدفع."]}, {"id": 22, "ar": "ستاند ملابس معدني زوجي بعجل (110×145 سم) + شريط إضاءة ليد ديكوري بالطاقة الشمسية", "en": "Double clothes rack on wheels + LED strip", "cat": "home", "price": 850, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحث عن حل عملي لتخزين ملابسك اليومية وتعليقها دون تجاعيد، وتجد أن مساحة الدولاب التقليدي لم تعد تكفي؟ ستاند الملابس المعدني المزدوج يقدم لك مساحة تعليق واسعة بتصميم رأسي يوفر استغلال المساحات بأفضل شكل ممكن.", "يتميز الستاند بهيكل معدني متين ومطلي باللون الأسود الأنيق، ويحتوي على عمودين متوازيين بارتفاع مدروس لتعليق القمصان، الفساتين، العبايات، والبدل، مع أرفف وقواعد سفلية لوضع الأحذية أو صناديق التخزين. تم تزويد القوائم بـ 4 عجلات مرنة تتيح لك تحريك الستاند وتغيير مكانه بسهولة تامة داخل الغرفة أثناء الترتيب والتنظيف، مع إمكانية تثبيت العجلات لمنع الانزلاق.", "وليكتمل العرض، يرافقه شريط إضاءة ليد ديكوري يعمل كلياً بالطاقة الشمسية؛ يشحن تلقائياً نهاراً ويضيء ليلاً بدون استهلاك لأي كهرباء، مما يجعله مثالياً لتزيين شرفات المنازل، التراسات، أو ركن الغرفة الخارجي بأجواء ساحرة وهادئة.", "اطلب العرض الآن من متجر جزيرة إكسبريس واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص متانة الهيكل والخامات بنفسك عند الاستلام قبل الدفع."]}, {"id": 23, "ar": "بكج أدوات المطبخ السريعة (مكبس قطايف + خلاية بذور وزيتون + علبة مكعبات ثلج)", "en": "Quick kitchen tools bundle", "cat": "kitchen", "price": 750, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحث عن أدوات ذكية تنجز معك أثناء وقفة المطبخ وتوفر عليك الساعات الطويلة في حشو الحلويات وتحضير المكونات؟ يجمع لك هذا العرض الثلاثي المبتكر أهم الأدوات العملية التي يحتاجها كل مطبخ عصري لإنجاز الوصفات بأقل مجهود وبشكل احترافي ومتقن.", "يتضمن العرض مكبس القطايف اليدوي المزود بذراع ضغط سلس، والذي يضمن لك حشو وإغلاق أطراف القطايف والمعجنات بإحكام تام وحجم متناسق دون فتحها أثناء القلي أو الخبز. كما يشمل العرض خلاية البلح والزيتون السريعة التي تمكنك بضغطة واحدة من نزع النوى الصلبة من التمر، الزيتون، الكرز، والعناب بدقة متناهية مع الحفاظ على شكل الثمرة كاملاً وجاهزاً للحشو أو الطهي دون الحاجة لتقطيعها بالسكين وإهدار وقتك.", "ولإكمال التجربة، يحتوي البكج على صندوق قوالب الثلج الذكي (Ice Cube Box) المصمم لعمل وتخزين مكعبات الثلج في الفريزر بشكل مرتب يحميها من روائح الأطعمة، ويسهل عليك إخراج المكعبات وتقديمها مباشرة في العصائر والمشروبات الصيفية المنعشة.", "اطلب العرض الآن من متجر جزيرة إكسبريس واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص جودة القطع بنفسك عند الاستلام قبل الدفع."]}, {"id": 24, "ar": "كورس شد ونضارة البشرة: سيروم الببتيد الأزرق (Blue Peptide Serum) + قناع الشد الفوري (Lifting Mask)", "en": "Blue Peptide firming serum course", "cat": "beauty", "price": 665, "was": 0, "cut": false, "photo": 1, "n": 2, "desc": ["هل تبحثين عن حل فعال ومجرب لاستعادة مرونة ونضارة بشرتك وشد الترهلات الخفيفة دون الحاجة لجلسات العيادات المكلفة؟ يجمع لكِ هذا البكج العلاجي بين قوتين متكاملتين للعناية المكثفة بالبشرة ومقاومة علامات التقدم في السن.", "يحتوي العرض على سيروم الببتيد الأزرق (Blue Peptide Serum) المعروف بقدرته الفائقة على تحفيز خلايا الجلد لإنتاج الكولاجين الطبيعي، مما يعمل على ملء الخطوط الدقيقة حول العينين والجبهة وتحسين ملمس البشرة لتصبح ناعمة ومشدودة ومشرقة.", "ويكتمل التأثير مع قناع الشد والرفع (Lifting Mask) المصمم خصيصاً لدعم ونحت خط الفك والخدين، حيث يساعد على تقليل مظهر الترهلات والانتفاخات الصباحية وتحسين مرونة الجلد فورياً. يعمل الثنائي معاً بتناغم عميق ليمنح وجهك مظهراً مرفوعاً، مشدوداً، وممتلئاً بالحيوية والشباب مع الاستخدام المنتظم.", "اطلبي العرض الآن من متجر جزيرة إكسبريس واستفيدي من ميزة الشحن السريع مع المعاينة الكاملة وفحص المنتجات والعبوات بنفسك عند الاستلام قبل الدفع."]}, {"id": 25, "ar": "ماكينة تنعيم VGR 353", "en": "VGR 353 smoothing shaver", "cat": "beauty", "price": 660, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["ماكينة حلاقة كهربائية احترافية VGR V-353 للرجال", "ماكينة تنعيم وتشطيب احترافية للرجال"]}, {"id": 26, "ar": "مدلك السيلوليت وشد الترهلات RPM Mini قابل للشحن", "en": "RPM Mini cellulite massager, rechargeable", "cat": "health", "price": 1150, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحثين عن حل عملي وفعال يساعدك في محاربة مظهر قشرة البرتقال والترهلات العنيدة في البطن، الذراعين، والأفخاذ دون جلسات مساج مكلفة؟ يقدم لكِ جهاز المساج الكهربائي RPM Mini تجربة سبا وتدليك مكثفة داخل منزلك لشد وتنعيم ملمس الجلد وتحسين مظهره بفاعلية.", "يعمل الجهاز بتقنية تدليك دورانية عميقة مصممة لتصل إلى الطبقات السطحية من الدهون والتكتلات المسببة للسيلوليت، مما يحفز التصريف اللمفاوي وينشط الدورة الدموية في المناطق المستهدفة. لا يقتصر دوره على التجميل فحسب، بل يعمل أيضاً كمدلك مهدئ لتخفيف الشد العضلي والإجهاد بعد يوم طويل أو بعد التمارين الرياضية.", "بفضل حجمه الميني والمريح في قبضة اليد وتشغيله ببطارية مدمجة قابلة للشحن، يمنحك الجهاز حرية حركة تامة بدون أسلاك تعيقك، لتتمكني من استخدامه بسهولة أثناء الراحة في المنزل أو أخذه معك أثناء السفر.", "اطلبيه الآن من متجر جزيرة إكسبريس واستفيدي من ميزة الشحن السريع مع المعاينة الكاملة وفحص الجهاز وتجربته بنفسك عند الاستلام قبل الدفع."]}, {"id": 27, "ar": "ماكينة الحلاقة الامنه 2", "en": "Safe 2-in-1 shaver for women", "cat": "beauty", "price": 615, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["ماكينة الحلاقة الآمنة 2 في 1 قابلة للشحن لإزالة شعر الجسم والوجه", "ماكينة حلاقة وإزالة شعر كهربائية قابلة للشحن"]}, {"id": 28, "ar": "معالج ومجدد ألوان الملابس والأقمشة من ريتينتينج – سعة 200 مل | Retinting Color Renewer", "en": "Retinting fabric colour renewer, 200 ml", "cat": "home", "price": 610, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل فقدت ملابسك المفضلة ألوانها الزاهية بعد دورات الغسيل المتكررة وبدأت تبدو باهتة ومستهلكة؟ لا داعي للاستغناء عنها بعد اليوم؛ معالج تجديد ألوان الأقمشة من Retinting صُمم بتقنية متطورة ليعيد إحياء الألياف وحقن الحيوية والعمق في الأنسجة من جديد.", "يعمل هذا المحلول بفاعلية عالية على الملابس القطنية، الأقمشة المتنوعة، وحتى المفروشات المنزلية والستائر ليعيد لها رونقها الأصلي ومظهرها الأنيق بكل سهولة وبدون تعقيد. كل ما تحتاجه هو توزيع المنتج على القماش النظيف وتركه ليجف لتشاهد التحول الفوري في نضارة الألوان."]}, {"id": 29, "ar": "مسك الطهارة بالرمان المركز للجسم", "en": "Pomegranate body musk", "cat": "beauty", "price": 270, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحثين عن لمسة يومية من الانتعاش الراقي تمنحك إحساس النظافة الفائقة وثباتاً استثنائياً؟ يجمع مسك الطهارة بنكهة الرمان بين أسرار العناية الشخصية التراثية ونفحات الفواكه العصرية المنعشة ليقدم لكِ تجربة عطرية لا تُنسى.", "تتميز تركيبته بقوام مخملي مركز ينتشر بلطف على نقاط النبض ومناطق الجسم المختلفة دون أن يسبب جفافاً أو تهيجاً للبشرة، ليحيطك بهالة من الرائحة الجذابة والناعمة التي تزيدك حيوية وإشراقاً بعد كل استحمام. كما أنه مثالي للاستخدام اليومي أو المناسبات الخاصة لتعطير الجسم والشعر والمناطق الحساسة خارجياً برائحة نظيفة تمنع الروائح غير المرغوبة.", "يأتي بحجم عملي وأنيق ليكون رفيقك الدائم في حقيبتك للعناية الفورية بالانتعاش في أي وقت.", "اطلبيه الآن من متجر جزيرة واستفيدي من ميزة الشحن السريع مع المعاينة الكاملة وفحص العبوة بنفسك عند الاستلام قبل الدفع."]}, {"id": 30, "ar": "عرض صانعة القهوة المحمولة مع مطحنة حبوب البن اليدوية", "en": "Portable coffee maker + manual grinder offer", "cat": "kitchen", "price": 1140, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحث عن قهوتك المفضلة بنفس جودة المقاهي ومذاق البن الطازج حتى وأنت خارج المنزل؟ يجمع لك هذا العرض المتكامل كل ما تحتاجه لتحضير شوت إسبريسو غني بالنكهة والكريمة في أي وقت ومكان بدون أي تعقيد أو الحاجة لمصدر كهرباء.", "تبدأ التجربة مع المطحنة اليدوية المدمجة المزودة بتروس طحن دقيقة تحافظ على زيوت القهوة ونكهتها الأصلية بدون تسخين، مع إمكانية ضبط درجات الطحن لتناسب ذوقك. ويكتمل العرض بماكينة القهوة المحمولة سهلة الاستخدام، التي تعتمد على الضغط اليدوي لتمرير الماء الساخن عبر البن المطحون واستخلاص قهوة بقوام مخملي ونكهة عميقة في ثوانٍ معدودة.", "يتميز البكج بحجم خفيف ومناسب لحقائب الظهر ومكاتب العمل والرحلات والسفر، لتبدأ يومك دائماً بمزاج رايق وبن مطحون طازج بدون الاعتماد على القهوة الجاهزة.", "اطلبه الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص المنتجات بنفسك عند الاستلام قبل الدفع."]}, {"id": 31, "ar": "فرشاة أسنان سيليكون كهربائية ذكية 360°", "en": "360° silicone smart electric toothbrush", "cat": "beauty", "price": 805, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تعاني من صعوبة الوصول للضروس الخلفية بالفرشاة العادية، أو تسبب لك الفرشاة التقليدية نزيفاً وحساسية في اللثة؟ تقدم لك فرشاة الأسنان السيليكون الكهربائية الأوتوماتيكية تجربة تنظيف عصرية وشاملة بضغطة زر واحدة.", "تعتمد الفرشاة على رأس مرن بتصميم الحرف U يغطي الأسنان من جميع الجوانب بزاوية 360 درجة، مما يضمن تنظيف السطح الخارجي والداخلي وأطراف المضغ في نفس اللحظة عبر اهتزازات صوتية لطيفة وفعالة تفتت البلاك وتنعش الفم دون الحاجة لمجهود يدوي أو احتكاك قاسٍ.", "صُنعت الرأس من سيليكون غذائي معقم ومضاد للبكتيريا، ناعم جداً على اللثة الحساسة، وتعمل ببطارية طويلة الأمد تدوم لأيام عديدة من الاستخدام المتواصل، لتصبح خيارك العملي والمثالي في روتينك الصباحي وعند السفر.", "اطلبها الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص المنتج بنفسك عند الاستلام قبل الدفع."]}, {"id": 32, "ar": "ركبة برباط ضاغط اخضر", "en": "Green compression knee brace", "cat": "health", "price": 540, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["ركبة برباط ضاغط أخضر – دعامة ركبة قابلة للتعديل", "ركبة برباط ضاغط أخضر لتوفير دعم إضافي للركبة أثناء الحركة والتمارين والأنشطة اليومية. تتميز بتصميم مرن يجمع بين اللون الأسود والخطوط الخضراء، مع أربطة قابلة للشد واللف حول الركبة لتوفير ثبات مناسب وإمكانية تعديل مستوى الضغط حسب الحاجة. تصميم عملي يساعد على دعم الركبة أثناء الحركة، ومناسب للاستخدام في المنزل أو أثناء ممارسة الأنشطة الرياضية."]}, {"id": 33, "ar": "مسدس الحجامة الكهربائي الذكي والتدليك بالشفط لتسكين آلام العضلات وتنشيط الدورة الدموية", "en": "Smart electric cupping & massage gun", "cat": "health", "price": 1017, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تشعر بإرهاق دائم في ظهرك ورقبتك بعد يوم عمل طويل أو تمارين شاقة، وتبحث عن حل سريع ومريح لاستعادة نشاطك دون الحاجة لجلسات مساج خارجية؟ يقدم لك مسدس الحجامة الذكي تجربة استشفاء وتدليك متكاملة في راحة منزلك.", "يعتمد الجهاز على تقنية شفط ذكية ومدروسة تحاكي الحجامة الجافة وتدليك الأنسجة العميقة، مما يساعد على تحفيز تدفق الدم، تفكيك العقد العضلية المتيبسة، وتخفيف آلام الظهر، الأكتاف، والرقبة في دقائق معدودة. تصميمه المبتكر يجعله آمناً تماماً وسهل التحكم دون الحاجة لمساعدة خارجية أو استخدام النار والأدوات المعقدة.", "يأتي الجهاز بحجم مدمج ومريح لقبضة اليد مع بطارية قابلة لإعادة الشحن، لتتمكن من اصطحابه معك واستخدامه في أي وقت لراحة فورية بعد التمارين الرياضية أو خلال السفر.", "اطلبه الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص الجهاز بنفسك عند الاستلام قبل الدفع."]}, {"id": 34, "ar": "جهاز شد ونحت الوجه والرقبة Face Lifting لمكافحة التجاعيد واستعادة نضارة البشرة", "en": "Face & neck lifting device", "cat": "beauty", "price": 902, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل بدأتِ تلاحظين فقدان بشرتك لمرونتها وظهور خطوط دقيقة وترهلات مزعجة في منطقة الرقبة ومحيط الفك، وتبحثين عن حل فعال يوفر عليكِ تكاليف جلسات العيادات المتكررة؟ جهاز Face Lifting هو خيارك المتكامل للحصول على بشرة مشدودة ونضرة في راحة منزلك.", "يعمل الجهاز بتقنيات تدليك واهتزازات ذكية مصممة خصيصاً لتنشيط خلايا الجلد العميقة وتحفيز الدورة الدموية، مما يدعم إنتاج الكولاجين الطبيعي ويساعد على تقليل مظهر التجاعيد والخطوط التعبيرية. كما يأتي برأس انسيابي منحوت ليحتضن تفاصيل الرقبة وزوايا الوجه بدقة، ليساعدك على تقليل مظهر اللغد (الذقن المزدوج) ونحت خط الفك بوضوح مع الاستخدام المنتظم.", "يساعد الجهاز أيضاً على مضاعفة امتصاص السيرومات وكريمات العناية اليومية لتستفيدي من كل قطرة فيها، وبفضل وزنه الخفيف وتشغيله اللاسلكي، يمكنك استخدامه بسهولة في دقائق معدودة ضمن روتينك الصباحي أو المسائي.", "اطلبيه الآن من متجر جزيرة واستفيدي من ميزة الشحن السريع مع المعاينة الكاملة وفحص الجهاز وتجربته بنفسك عند الاستلام قبل الدفع."]}, {"id": 35, "ar": "جهاز تدليك الرقبة والكتفين اليدوي بـ 6 عجلات لفك التشنجات وتسكين آلام الفقرات العنقية", "en": "6-wheel neck & shoulder massager", "cat": "health", "price": 555, "was": 750, "cut": true, "photo": null, "n": 2, "desc": ["هل تعاني من تصلب الرقبة وثقل مزعج في عضلات الكتفين والعمود الفقري العنقي بعد ساعات العمل الطويلة على المكتب أو القيادة واستخدام الموبايل؟ يقدم لك جهاز المساج اليدوي بـ 6 عجلات الحل الأسرع والعملي لتخفيف الإجهاد وفك التشنجات العضلية بنفسك دون الحاجة لمساعدة أحد.", "يتميز الجهاز بـ 6 كرات تدليك من مادة الـ TPR المرنة والمريحة على الجلد، صُممت لتتحرك بانسيابية وتوزع الضغط بدقة على جانبي العمود الفقري والرقبة بدلاً من الضغط المباشر على العظام. تتيح لك المقابض المرنة والقوية التحكم الكامل في قوة وعمق المساج بمجرد الشد أو الفك، مما يمنحك ضغطاً موجهاً ومخصصاً تماماً يزيل التشنجات ويحفز تدفق الدم ليريح عضلاتك المشدودة فوراً.", "لا يقتصر الجهاز على الرقبة فقط، بل يمكنك استخدامه بفاعلية على الأكتاف، الخصر، الفخذين، وعضلات الساقين لتسكين الإجهاد بعد التمارين الرياضية أو يوم عمل شاق، بفضل خفة وزنه وسهولة استخدامه في أي وقت ومكان بدون الحاجة لكهرباء أو شحن.", "اطلبه الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص المنتج بنفسك عند الاستلام قبل الدفع."]}, {"id": 36, "ar": "جهاز استنشاق لعلاج الجيوب الانفيه", "en": "Portable mesh nebulizer", "cat": "health", "price": 789, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["“تنفس براحة وارجع لهدوءك في ثواني! جهاز تنفس البخارهيسهّل عليك التنفس ويوصل الدواء لأعمق نقطة في صدرك… من غير صوت ومن غير هدر!”", "جزيئات ضباب فائقة الصغر (1–5 ميكرومتر) علشان امتصاص أسرع وأعمق للدواء.", "سرعة رذاذ عالية بمعدل انحلال أسرع من 0.2 مل/دقيقة.", "هادي جدًا أثناء التشغيل بصوت أقل من 50dB — مناسب للأطفال والليل.", "توفير في الدواء وهدر قليل جدًا أقل من 0.5 مل."]}, {"id": 37, "ar": "قلم علاج وتقوية الأظافر الضعيفة والمتكسرة SHI-GLAM بالبيوتين والأوميغا-3", "en": "SHI-GLAM nail repair pen with biotin", "cat": "beauty", "price": 499, "was": 790, "cut": true, "photo": null, "n": 2, "desc": ["هل تعانين من تكسر أظافرك باستمرار، بطء نموها، أو مظهرها الباهت والجاف نتيجة استخدام المنظفات أو الإزالة المتكررة للمناكير؟ يمنحك قلم SHI-GLAM العلاجي الحل السريع والفعال لاستعادة قوة وصحة أظافرك في خطوة واحدة وبدون مجهود.", "يعتمد القلم على تركيبة مغذية عميقة مدعمة بالبيوتين وأوميغا-3، وهي عناصر أساسية تخترق طبقات الظفر والجلد المحيط به لترميم التلف، تقليل التقصف والتشقق، وتحفيز نمو أظافر أكثر صلابة ومرونة في غضون أسبوع واحد فقط. بالإضافة إلى ذلك، يضفي القلم طبقة لمعان طبيعية جذابة تغنيك عن جلسات العناية المكلفة في صالونات التجميل.", "يأتي بتصميم قلم دقيق ومريح يوزع السيروم بالتساوي حول وحواف الأظافر بدون فوضى أو تلطيخ، وبحجم مثالي لوضعه في حقيبتك واستخدامه في أي وقت لترطيب فوري وحماية مستمرة.", "اطلبيه الآن من متجر جزيرة واستفيدي من ميزة الشحن السريع مع المعاينة الكاملة وفحص المنتج بنفسك عند الاستلام قبل الدفع."]}, {"id": 38, "ar": "جيلى فيش مضئ", "en": "Glowing jellyfish lamp", "cat": "kids", "price": 1205, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["• “🪼 أباجورة جيلي فيش على شكل قنديل مضيء – نور هادي وأجواء بحرية ساحرة لغرفتك! 🌊✨ ديكور عملي وجميل! 💡🏠”"]}, {"id": 39, "ar": "سجادة ألعاب تفاعلية مبطنة للأطفال والرضع لتنمية المهارات والحركة والاستكشاف", "en": "Interactive baby play mat", "cat": "kids", "price": 781, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحثين عن مكان آمن وممتع يجمع بين تسلية طفلك الرضيع وتطوير مهاراته الحركية والذهنية في نفس الوقت؟ صُممت سجادة الألعاب والأنشطة التفاعلية لتكون رفيق طفلك المثالي في أهم مراحل نموه الأولى، من عمر الشهور الأولى وحتى يبدأ في الجلوس والحبو بمفرده.", "تتميز السجادة ببطانة ناعمة وسميكة تحمي رأس وجسم البيبي من برودة وصلابة الأرضيات، وتتيح له قضاء وقت مريح وممتع أثناء التدرب على رفع الرأس وتقوية عضلات الظهر والأطراف. تأتي بألوان زاهية ورسومات مدروسة تجذب انتباه الطفل وتنشط بصره، إلى جانب عناصر وألعاب معلقة تحفزه على مد يديه، الإمساك بالأشياء، وتحسين التناسق بين العين واليد بكل سلاسة وبدون مجهود.", "خامات السجادة لطيفة تماماً على بشرة الرضع الحساسة وسهلة الفك والطي والتنظيف، لتتمكني من نقلها واستخدامها في أي مكان بالمنزل أو أخذها معك أثناء الزيارات والسفر لتوفير مساحة لعب نظيفة ومألوفة لطفلك في أي وقت.", "اطلبيها الآن من متجر جزيرة واستفيدي من ميزة الشحن السريع مع المعاينة الكاملة وفحص المنتج وخامته بنفسك عند الاستلام قبل الدفع."]}, {"id": 40, "ar": "شنطة عدة بكشاف", "en": "Tool bag with solar work light", "cat": "car", "price": 755, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["شنطة عدة متعددة الاستخدامات مزودة بكشاف LED وشحن بالطاقة الشمسية"]}, {"id": 41, "ar": "بكج الصابون الطبيعي بحليب الماعز والزيوت المغذية (شاي، لافندر، شوفان، قهوة) 4 قطع", "en": "Natural goat-milk soap set", "cat": "beauty", "price": 550, "was": 0, "cut": false, "photo": 4, "n": 2, "desc": ["هل تبحثين عن بديل صحي وآمن لغسولات وصابون الأسواق المليئة بالكيماويات التي تسبب الجفاف والتهيج لبشرتك؟ تقدم لكِ هذه المجموعة تجربة سبا طبيعية متكاملة من 4 صابونات صُنعت يدوياً في مصر من أجود الزيوت النباتية وخلاصة حليب الماعز المغذي.", "تغطي المجموعة كافة احتياجات بشرتك اليومية والأسبوعية في باقة واحدة متكاملة:", "تقشير لطيف وتجديد لخلايا الجلد وتنشيط الدورة الدموية.", "ترطيب مكثف وتهدئة فائقة للبشرة الجافة والحساسة.", "انتعاش واسترخاء عطري مع خصائص مهدئة للالتهابات."]}, {"id": 42, "ar": "جهاز قياس نسبة السكر في الدم المنزلي الذكي AccuTrust مع طقم كامل (قلم وخز + شرائط + إبر)", "en": "AccuTrust home blood-glucose meter kit", "cat": "health", "price": 810, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحث عن جهاز منزلي موثوق يمنحك نتائج دقيقة لمتابعة سكر الدم دون الحاجة للذهاب إلى معامل التحاليل باستمرار؟ يقدم لك جهاز AccuTrust الحل الطبي السريع والدقيق لمراقبة صحتك وصحة كبار السن في العائلة بلمسة زر وبكل سهولة.", "يعتمد الجهاز على تقنية استشعار متطورة تقرأ عينة الدم في ثوانٍ معدودة دون الحاجة لسحب كميات دم كبيرة، مما يجعل التجربة خالية من الألم ومريحة للاستخدام اليومي المتكرر. يأتي الجهاز بشاشة رقمية واضحة وكبيرة لتسهيل قراءة الأرقام والنتائج لكبار السن بكل وضوح وفي مختلف ظروف الإضاءة.", "يصلك الجهاز في طقم متكامل وجاهز للاستخدام المباشر يتضمن قلم وخز قابل لضبط درجات العمق ليناسب مختلف أنواع البشرة، مع شرائط فحص وإبر وخز معقمة، بتصميم خفيف ومدمج يسهل حمله في الجيب أو حقيبة السفر لمتابعة دورية أينما كنت.", "اطلبه الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص الجهاز ومحتوياته بنفسك عند الاستلام قبل الدفع."]}, {"id": 43, "ar": "بكج شد وتجديد شباب البشرة: جهاز الهايفو المنزلي (HIFU) + سيروم الببتيد الأزرق Blue Peptide (30 مل)", "en": "Home HIFU device + peptide serum bundle", "cat": "beauty", "price": 925, "was": 1350, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحثين عن جلسات شد ونضارة تضاهي العيادات المتخصصة دون تحمل تكاليفها الباهظة أو الخضوع لإجراءات جراحية مؤلمة؟ يقدم لكِ هذا البكج الثنائي المتكامل أقوى تركيبة وتقنية لعلاج علامات التقدم في السن في راحة منزلك.", "يعمل جهاز الهايفو المنزلي بتقنيات تحفيز متطورة تستهدف الطبقات العميقة من الجلد لتنشيط الإيلاستين وشد الترهلات حول الفك، الوجنتين، ومنطقة الرقبة. وعند دمجه مع سيروم Blue Peptide المركز (30 مل)، يعمل الجهاز على دفع جزيئات الببتيد النشطة ومضادات الأكسدة إلى أعمق خلايا البشرة، مما يملأ الخطوط الرفيعة والتجاعيد ويعيد للبشرة امتلاءها الطبيعي ونعومتها الحريرية.", "يتميز الجهاز بحجم مدمج وسهل الاستخدام مع شحن USB سريع وتشغيل لاسلكي مريح، مما يجعله خيارك المثالي لروتين عناية أسبوعي متطور يمنحك إشراقة شبابية واضحة وملمساً مشدوداً من الأسابيع الأولى.", "اطلبيه الآن من متجر جزيرة واستفيدي من ميزة الشحن السريع مع المعاينة الكاملة وفحص الجهاز والسيروم بنفسك عند الاستلام قبل الدفع."]}, {"id": 44, "ar": "مسك الطهارة بالفراوله", "en": "Strawberry body musk", "cat": "beauty", "price": 299, "was": 0, "cut": true, "photo": null, "n": 2, "desc": []}, {"id": 45, "ar": "مبرد وملمع الأظافر الكهربائي الذكي USB", "en": "Smart USB nail file & polisher", "cat": "beauty", "price": 440, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحثين عن طريقة سريعة وسهلة للحفاظ على جمال أظافرك وتناسقها دون الحاجة للمبارد اليدوية المرهقة أو تضييع الوقت في صالونات التجميل؟ يقدم لكِ جهاز برد وتلميع الأظافر الكهربائي حلاً عملياً متكاملاً لجلسات المانيكير والباديكير المنزلية بضغطة زر واحدة.", "يعتمد الجهاز على حركة دورانية متوازنة تمنحك تحكماً فائقاً في تحديد شكل الأظافر، إزالة النتوءات والجلد الزائد، وتلميع سطح الظفر ليصبح أملس وصحياً دون التسبب في تكسره أو ترققه. تصميمه الانسيابي خفيف الوزن يجعله مريحاً للغاية في قبضة اليد أثناء الاستخدام لكل من أظافر اليدين والقدمين.", "يعمل الجهاز عبر كابل USB مما يمنحك سهولة شحنه وتوصيله بأي شاحن هاتف أو لابتوب أو باور بانك، ليكون جهازك المفضل للعناية بأظافرك في روتينك المنزلي السريع أو أثناء السفر والمناسبات الطارئة.", "اطلبيه الآن من متجر جزيرة واستفيدي من ميزة الشحن السريع مع المعاينة الكاملة وفحص الجهاز وملحقاته بنفسك عند الاستلام قبل الدفع."]}, {"id": 46, "ar": "بوكس الهدايا الإسلامي الفاخر للمناسبات – هدية قيمة وأجر مستمر", "en": "Premium Islamic gift box", "cat": "kids", "price": 568, "was": 0, "cut": true, "photo": 0, "n": 1, "desc": ["هل تبحث عن هدية استثنائية وغير تقليدية تعبر بها عن مشاعرك وتقديرك لأهلك أو أصحابك في مناسباتهم الخاصة، وتبقى ذكرى طيبة بأجر وثواب عظيم؟ يقدم لك بوكس الهدايا الفاخر الاختيار الأمثل الذي يجمع بين القيمة المعنوية العالية والمظهر الراقي الجذاب.", "صُمم البوكس ليناسب مختلف المناسبات كالأعياد، النجاح، حفلات الخطوبة، أو زيارات الأهل والأصدقاء، حيث يضم محتويات متناسقة بعناية لتبعث الراحة والسكينة في نفس من تحب. يتميز البوكس بتنسيق داخلي منظم وتغليف خارجي فخم يعكس ذوقك العالي ويغنيك تماماً عن عناء التغليف الخارجي أو البحث عن هدايا مكررة.", "تعد هذه الهدية استثماراً حقيقياً في الأجر والمحبة؛ فهي ليست مجرد هدية تنتهي قيمتها مع الوقت، بل أثر طيب وذكرى مباركة ترافق من تهاديه في يومه وتكسبك ثواباً متجدداً في كل استخدام.", "اطلبه الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص محتويات البوكس وجودة تغليفه بنفسك عند الاستلام قبل الدفع."]}, {"id": 47, "ar": "شنطة عدة صيانة منزلية 34 قطعة متكاملة", "en": "34-piece home maintenance tool kit", "cat": "car", "price": 910, "was": 0, "cut": false, "photo": 0, "n": 2, "desc": ["هل بتتعطل كتير بسبب مسمار مفكوك، سباكة بتسرّب، أو جهاز محتاج صيانة سريعة ومبتلاقيش العدة المناسبة في وقتها؟ طقم الصيانة المتكامل 34 قطعة بيجمع لك كل الأدوات الأساسية اللي لا غنى عنها في أي بيت أو عربية عشان تخلّص كل مشاكلك بنفسك من غير ما تحتاج تستنى صنايعي.", "يتميز الطقم بوجود مفتاح فرنساوي عملي قابل للضبط للتعامل مع مختلف مقاسات الصواميل والمواسير، بالإضافة إلى تشكيلة واسعة من رؤوس المفكات (عادة وصليبة) مع ذراع لقم قوي ومجموعة مفاتيح ألانكيه متعددة المقاسات لفك وتركيب العفش، الدراجات، والأجهزة الإلكترونية بدقة عالية وبدون ما تبوّظ سنون المسامير.", "جميع القطع مصنوعة من سبائك فولاذية قوية ومقاومة للصدأ والتآكل لتتحمل الاستخدام الشاق، وتأتي محفوظة داخل حقيبة متينة ومنظمة تثبت كل قطعة في مكانها لتسهيل الوصول إليها وحملها في شنطة العربية أو تخزينها في البيت بدون أي فوضى.", "اطلبه الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص محتويات وخامة العدة بنفسك عند الاستلام قبل الدفع."]}, {"id": 48, "ar": "جهاز مساج العضلات الكهربائي الشامل بتقنية النقر العميق (Percussion Therapy) مع 4 رؤوس تدليك", "en": "Percussion massage gun, 4 heads", "cat": "health", "price": 1100, "was": 1560, "cut": true, "photo": null, "n": 2, "desc": ["هل تشعر بتصلب العضلات وثقل وإجهاد مستمر في الظهر والكتفين بعد الجلوس لساعات طويلة، أو تحتاج لتسريع الاستشفاء وتخفيف الشد العضلي بعد الجيم والتمارين الرياضية؟ يقدم لك جهاز المساج الاحترافي تقنية التدليك بالنقر العميق لفك العقد العضلية واستعادة مرونة جسمك في راحة منزلك.", "يعتمد الجهاز على نبضات ترددية عميقة تخترق الأنسجة العضلية لتحفيز تدفق الدم، تقليل تراكم حمض اللاكتيك، وتسكين التصلب والألم فوراً. يأتي الجهاز مزوداً بـ 4 رؤوس قابلة للتبديل بكل سهولة؛ الرأس الدائرية للمجموعات العضلية الكبيرة كالفخذين والظهر، رأس حرف U المخصصة للرقبة وحول العمود الفقري، الرأس المسطحة لكامل الجسم والمفاصل، والرأس المخروطية لاستهداف نقاط الألم والتشنجات العميقة بدقة.", "يتميز بتصميم مريح وعصري باللون الأسود الأنيق مع قبضة يد مضادة للانزلاق تتيح لك الوصول لجميع زوايا الجسم بمفردك، وهو خفيف الوزن وقابل للشحن لتتمكن من اصطحابه معك في حقيبة الجيم أو أثناء السفر للحصول على جلسة مساج فورية في أي وقت.", "اطلبه الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص الجهاز ورؤوس التدليك بنفسك عند الاستلام قبل الدفع."]}, {"id": 49, "ar": "محول كهرباء للسيارة 150 وات (Inverter) بمخرج فيشة منزلية AC و3 منافذ USB للشحن السريع", "en": "150W car power inverter with AC socket", "cat": "car", "price": 640, "was": 850, "cut": true, "photo": null, "n": 2, "desc": ["هل تسافر لمسافات طويلة أو تقضي ساعات في سيارتك وتحتاج لشحن اللابتوب لتكمل شغلك أو تشغيل أجهزة كهربائية صغيرة لا تعمل بوصلات الشاحن العادية؟ يقدم لك محول كهرباء السيارة 150 واط الحل العملي والذكي لتحويل تيار السيارة إلى كهرباء منزلية مستقرة أينما كنت.", "يتميز الجهاز بوجود مخرج تيار متردد (AC) يمكنك من توصيل الشواحن والأجهزة التي تعتمد على فيشة الحائط العادية حتى 150 واط بكل سهولة، مدعوماً بـ 3 منافذ USB ذكية تدعم الشحن السريع لتغذية هواتفك وهواتف الركاب معاً دون بطء أو تراجع في الأداء.", "صُمم المحول بنظام حماية إلكتروني متقدم يحمي أجهزتك وبطارية السيارة من ارتفاع الحرارة، الجهد الزائد، أو قصر الدائرة (الشورت)، مع مروحة تبريد داخلية مدمجة وهيكل مدمج يوضع بسهولة في حامل الأكواب أو درج السيارة، ليكون رفيقك الضروري في السفر، رحلات التخييم، ولأصحاب الأعمال اليومية على الطريق.", "اطلبه الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص الجهاز وتجربته بنفسك عند الاستلام قبل الدفع."]}, {"id": 50, "ar": "شنطة ظهر للسفر قابلة للتوسيع مع خاصية الضغط وتفريغ الهواء", "en": "Expandable vacuum-compression travel backpack", "cat": "travel", "price": 2965, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["شنطة ظهر قابلة للتوسيع مع مضخة تفريغ الهواء", "شنطة ظهر للسفر قابلة للتوسيع بتقنية تفريغ الهواء"]}, {"id": 51, "ar": "مرجيحة أطفال كهربائية ذكية متعددة الاستخدامات Mastela", "en": "Mastela smart electric baby swing", "cat": "kids", "price": 3104, "was": 4000, "cut": true, "photo": null, "n": 2, "desc": ["هل تعانين من صعوبة تنويم طفلك الرضيع أو إرهاق حمله لساعات طويلة حتى يهدأ، وتبحثين عن مكان آمن ومريح يمنحه الراحة ويسمح لكِ بإنجاز مهامك اليومية دون قلق؟ تقدم لكِ مرجيحة الأطفال الكهربائية من ماركة Mastela الشهيرة الحل الأمثل والمساعد الأكبر لكل أم في رعاية طفلها.", "تتميز المرجيحة بنظام حركة تأرجح هادئ وانسيابي بعدة سرعات قابلة للتعديل ليحاكي حركة ذراعي الأم الطبيعية، مما يساعد على تهدئة الرضيع وتخفيف المغص والبكاء لينام بعمق وسرعة. كما تأتي مزودة بألحان ونغمات مهدئة ومؤقت ذكي لضبط وقت التشغيل، بالإضافة إلى حزام أمان خماسي النقاط يثبت الطفل بإحكام ويضمن سلامته التامة أثناء التأرجح أو الجلوس.", "المرجيحة مبطنة بأقمشة فائقة النعومة ولطيفة على بشرة البيبي الحساسة، وقابلة للفك والغسيل بسهولة، ومزودة بغطاء واقٍ وناموسية لحماية الطفل من الحشرات والإضاءة القوية أثناء النوم، إلى جانب ألعاب تفاعلية لطيفة لتسليته وتنمية حواسه أثناء الاستيقاظ.", "اطلبيها الآن من متجر جزيرة واستفيدي من ميزة الشحن السريع مع المعاينة الكاملة وفحص خامة وتجربة تشغيل المرجيحة بنفسك عند الاستلام قبل الدفع."]}, {"id": 52, "ar": "فواحة عطرية ومرطب جو ديكوري على شكل سفينة بخارية مع إضاءة RGB هادئة للمنزل والمكتب", "en": "Steamship aroma diffuser with RGB light", "cat": "home", "price": 1205, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحث عن قطعة ديكور مبتكرة ومختلفة تجذب الأنظار وتملأ غرفتك برائحة منعشة وجو مهدئ للأعصاب؟ تأتيك فواحة السفينة البخارية بتصميمها الاستثنائي لتجمع بين أناقة الديكور العصري وكفاءة نشر العطور وترطيب الهواء في نفس الوقت.", "صُممت الفواحة بمجسم يحاكي شكل السفن البخارية الكلاسيكية، حيث يتصاعد الرذاذ العطري بسلاسة من المداخن ليعطي مظهراً بصرياً ممتعاً يحاكي حركة السفينة الحقيقية. وبفضل تقنية البخار بالموجات فوق الصوتية، تنشر الفواحة قطرات الزيوت العطرية المفضلة لديك برذاذ دقيق وخفيف يرطب الجو الجاف، يزيل الروائح الكريهة، وينعش المساحات الداخلية في غرف النوم، الصالونات، ومكاتب العمل.", "تتميز الفواحة بنظام إضاءة ليلية RGB متعدد الألوان بتأثيرات ضوئية ناعمة ومريحة للعين، مما يجعلها مثالية لتهيئة بيئة نوم هادئة، جلسات التأمل والاسترخاء، أو كإضاءة محيطية ساحرة على المكتب. بالإضافة إلى ذلك، تعمل بصوت هادئ للغاية وبحجم مدروس وثابت يمنحك تجربة استخدام مريحة وآمنة تدوم طويلاً.", "اطلبها الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص الفواحة وتجربتها بنفسك عند الاستلام قبل الدفع."]}, {"id": 53, "ar": "عجلة البطن الرياضية", "en": "Ab roller with phone holder", "cat": "travel", "price": 881, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["عجلة تمارين البطن الرياضية", "• شد عضلات الجسم الأساسية (Core)", "• تقوية عضلات الذراعين والكتفين والظهر", "• تمارين منزلية دون الحاجة للجيم", "• المساعدة في حرق السعرات الحرارية"]}, {"id": 54, "ar": "شنطة شنيور لاسلكى ببطاريتين مع طقم لقم ووصلة للأماكن الضيقة", "en": "Cordless drill set, 2 batteries", "cat": "car", "price": 1055, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["المنتج: شنطة شنيور لاسلكى ببطاريتين مع طقم لقم ووصلة للأماكن الضيقة", "شنطة شنيور لاسلكى ببطاريتين مع طقم لقم ووصلة للأماكن الضيقة", "شنيور كهربائي لاسلكي مع شنطة تخزين وإكسسوارات"]}, {"id": 55, "ar": "طقم فرش كراسي السيارة المقاوم للماء لحماية المقاعد الأمامية والكنبة الخلفية", "en": "Waterproof car seat covers", "cat": "car", "price": 1155, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تقلق دائماً من بقع القهوة والمشروبات المسكوبة، فوضى وبقايا طعام الأطفال، أو آثار أقدام وأتربة الحيوانات الأليفة على مقاعد سيارتك؟ يقدم لك طقم حماية كراسي السيارة المقاوم للماء الحل العملي المتكامل لحماية صالون سيارتك من التلف والحفاظ على قيمته ونظافته طوال الوقت.", "صُمم الطقم من خامات متينة متعددة الطبقات معززة بطبقة عزل ضد نفاذ السوائل بنسبة 100%، مما يمنع وصول العصائر، المياه، الزيوت، أو الأوساخ إلى قماش أو جلد المقاعد الأصلي. يغطي الطقم المقاعد الأمامية بالإضافة إلى الكنبة الخلفية بالكامل ليضمن لك تغطية شاملة وأماناً تاماً أثناء السفر الطويل، رحلات العائلة، أو بعد العودة من التمارين الرياضية والشاطئ.", "يتميز بنظام تثبيت مرن وقابل للتعديل يمنحه ثباتاً ممتازاً على المقاعد ويمنع انزلاقه أثناء الجلوس والحركة، مع سهولة فائقة في الفك والتركيب خلال دقائق معدودة. كما أنه سهل التنظيف للغاية؛ فكل ما تحتاجه هو مسحه بفوطة مبللة ليعود نظيفاً ولامعاً كما كان.", "اطلبه الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص خامة الفرش ومقاساته بنفسك عند الاستلام قبل الدفع."]}, {"id": 56, "ar": "سماعة بلوتوث مغناطيسية رياضية Celebrat Wireless", "en": "Celebrat magnetic wireless neckband", "cat": "electronics", "price": 845, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحث عن سماعة رياضية عملية تمنحك صوتاً نقياً وقوياً وتتحمل حركتك السريعة دون القلق من سقوطها أو تشابك الأسلاك المزعج؟ تقدم لك سماعة Celebrat Magnetic اللاسلكية التوازن المثالي بين نقاء الصوت العالي وراحة الاستخدام طوال اليوم.", "تتميز السماعة برؤوس أذن مدعمة بمغناطيس ذكي يتيح لك قفل السماعتين معاً حول رقبتك كعقد أنيق عند عدم الاستخدام، مما يمنع انزلاقها أو ضياعها تماماً أثناء الجري أو في أوقات الراحة. كما تعتمد على مكبرات صوت داخلية دقيقة تمنحك صوتاً متوازناً ونقياً وتفاصيل واضحة مع بيس (Bass) عميق يعزز حماسك أثناء التمارين الرياضية أو الاستماع لمقاطعك الصوتية المفضلة.", "صُممت السماعة بخامات مرنة وخفيفة الوزن ومريحة على الجلد مع وسادات أذن من السيليكون الناعم لعزل الضوضاء المحيطة، بالإضافة إلى مايكروفون مدمج عالي الحساسية وأزرار تحكم سلسة تتيح لك الرد على المكالمات، وتعديل مستوى الصوت، والتنقل بين المسارات الصوتية بضغطة زر ودون الحاجة لإخراج هاتفك من جيبك.", "اطلبها الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وتجربة وفحص السماعة وجودة صوتها بنفسك عند الاستلام قبل الدفع."]}, {"id": 57, "ar": "شاحن لاسلكي متعدد الوظائف 5 في 1 شكل عربية", "en": "5-in-1 car-shaped wireless charger", "cat": "electronics", "price": 1735, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تعاني من تشابك الأسلاك وزحام الشواحن المختلفة على مكتبك أو الكومود بجوار سريرك، وتبحث عن حل عملي يجمع أجهزتك الذكية كلها في مكان واحد وبشكل ديكوري مبهر يخطف الأنظار؟ يقدم لك شاحن السيارة الرياضية اللاسلكي 5 في 1 التجربة الأكثر عصرية وتنظيماً على الإطلاق.", "يتميز الشاحن بتصميم انسيابي مستوحى من أحدث السيارات الرياضية الفاخرة، ومجهز بتقنية الشحن اللاسلكي السريع لشحن هاتفك، وساعتك الذكية، وسماعاتك اللاسلكية معاً بكفاءة وأمان كامل، بالإضافة إلى منافذ إضافية وميزات مدمجة توفر لك محطة شحن متكاملة تغنيك عن كل المقابس والشواحن الأخرى.", "صُمم بقواعد مضادة للانزلاق لتأمين أجهزتك أثناء الشحن، مع دوائر حماية ذكية تنظم التيار الكهربائي وتمنع ارتفاع درجات الحرارة أو زيادة الشحن، فضلاً عن إضاءة محيطية أنيقة تجعله قطعة ديكور فنية وقطعة ليلية ساحرة تعكس ذوقك العصري في أي مكان تضعه فيه.", "اطلبه الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وتجربة وفحص الشاحن بنفسك عند الاستلام قبل الدفع."]}, {"id": 58, "ar": "Mini Sticker Printer، طابعة ملصقات صغيرة محمولة", "en": "Mini sticker printer", "cat": "electronics", "price": 922, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["Mini Sticker Printer – طابعة ملصقات صغيرة محمولة", "طابعة ملصقات حرارية محمولة", "• طباعة الملصقات والستيكرات.", "• طباعة الملاحظات السريعة.", "• طباعة العناوين والملصقات الدراسية."]}, {"id": 59, "ar": "سماعة أذن لاسلكية ذكية بنقاء صوت محيطي وتقنية عزل الضوضاء والتشويش", "en": "Smart ANC wireless earbuds", "cat": "electronics", "price": 899, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحث عن تجربة صوتية تنقلك لقلب الاستوديو وتجعلك تسمع أدق تفاصيل آلاتك الموسيقية المفضلة بوضوح ودون أي ضوضاء محيطة تشتت تركيزك؟ هذه السماعة مصممة خصيصاً لتعيد تعريف متعة الاستماع لديك من خلال أداء صوتي متوازن وقوي يحيطك من كل اتجاه.", "تتميز السماعة بمكبرات صوت داخلية دقيقة تمنحك صوتاً محيطياً ثلاثي الأبعاد مع طبقات بيس (Bass) عميقة ونغمات صوتية واضحة، إلى جانب تقنية متطورة لفلترة وتخفيف الضجيج والتشويش الخارجي، لتتمكن من الانعزال التام والاستمتاع بالمزيكا أو البودكاست في المواصلات، الشارع، أو الجيم. كما تأتي بميكروفون نقي يضمن وضوح صوتك في المكالمات اليومية دون الحاجة لرفع صوتك.", "صُممت السماعة بحجم خفيف ومريح يستقر في الأذن بثبات تام دون أن يسبب ألماً مع ساعات الارتداء الطويلة، مع علبة شحن مدمجة توفر لك ساعات عمل ممتدة للاستخدام طوال اليوم، واتصال بلوتوث فائق السرعة والاستقرار مع مختلف أنواع الهواتف الذكية.", "اطلبها الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وتجربة وفحص السماعة ونقاء صوتها بنفسك عند الاستلام قبل الدفع."]}, {"id": 60, "ar": "موبايل K19 المتين للمواقع والرحلات ببطارية 22000 مللي أمبير", "en": "K19 rugged phone, 22,000 mAh", "cat": "electronics", "price": 1523, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تبحث عن هاتف يعتمد عليه في مواقع العمل الإنشائية، الرحلات الجبلية، أو أثناء السفر الطويل دون القلق من انقطاع الشبكة أو نفاد البطارية بعد يوم واحد؟ هاتف K19 للمهام الشاقة صُمم خصيصاً ليتحمل البيئات الصعبة التي تفشل فيها الهواتف الذكية العادية.", "يتميز الجهاز بهيكل عسكري متين ومقاوم للصدمات والسقوط، مزود بإطار قوي يحمي الشاشة والأزرار من الأتربة والضربات القوية. النقطة الفاصلة في K19 هي بطاريته الخرافية بسعة 22000 مللي أمبير، والتي تمنحك أياماً وأسابيع من التشغيل المستمر دون الحاجة لإعادة الشحن، بالإضافة إلى مخرج USB مدمج يحول الهاتف إلى باور بانك متكامل لشحن موبايلك الذكي وأجهزتك الأخرى في أي مكان بدون كهرباء.", "يأتي الهاتف مزوداً بكشاف LED علوي قوي يغنيك عن كشافات الطوارئ المنفصلة بمدى إضاءة واسع، مع دعم شرائح الاتصال المتعددة وكارت ميموري لتشغيل ملفاتك الصوتية والتسجيلات، وصوت جرس وسماعة مكالمات عالي وواضح جداً لضمان سماع المكالمات والتحدث بوضوح حتى وسط ضجيج الماكينات والرياح.", "اطلبه الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وتجربة وفحص الموبايل وملحقاته بنفسك عند الاستلام قبل الدفع."]}, {"id": 61, "ar": "Airpods pro Black", "en": "AirPods Pro style earbuds, black", "cat": "electronics", "price": 624, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["سماعة أذن لاسلكية Bluetooth", "تقريبًا 6 × 5 × 2.5 سم (علبة الشحن)", "• الاستماع للموسيقى والبودكاست", "• إجراء واستقبال المكالمات", "• التمارين الرياضية والجري"]}, {"id": 62, "ar": "Samsung F9 Pro Plus", "en": "F9 Pro Plus wireless earbuds", "cat": "electronics", "price": 471, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["سماعة بلوتوث لاسلكية In-Ear", "• الاستماع للموسيقى بجودة عالية", "• إجراء واستقبال المكالمات", "• الاستخدام اليومي أثناء العمل أو الدراسة", "• الألعاب ومشاهدة الفيديوهات"]}, {"id": 63, "ar": "Nokia 106 Dual SIM", "en": "Nokia 106 Dual SIM", "cat": "electronics", "price": 755, "was": 0, "cut": true, "photo": null, "n": 2, "desc": ["هل تحتاج إلى هاتف عملي مخصص للمكالمات الطويلة والشاقة دون القلق من سرعة نفاد البطارية، أو تبحث عن هاتف احتياطي بسيط وسهل الاستخدام للوالدين بعيداً عن تعقيدات الهواتف الذكية؟ يقدم لك هاتف نوكيا الكلاسيكي التجربة العملية الموثوقة التي لا تخيب ظنك أبداً.", "يتميز الهاتف بهيكل قوي وعملي بوزن خفيف للغاية لا يتجاوز 70 جم، مع أبعاد مدمجة تستقر براحة تامة في راحة يدك أو جيبك الصغير. يتيح لك تشغيل شريحتي اتصال (Dual SIM) في وقت واحد لإدارة أرقام الشغل والعائلة بسهولة، بالإضافة إلى لوحة مفاتيح مريحة وواضحة وسماعة أذن نقية تقدم صوتاً جهورياً ومسموعاً بوضوح أثناء المكالمات حتى في الشوارع المزدحمة.", "يأتي الجهاز مزوداً بكشاف LED مدمج للطوارئ يسهل تشغيله بلمسة واحدة، مع راديو FM للاستماع لأحدث الأخبار والبرامج دون الحاجة إلى توصيل سماعات رأس معقدة في بعض الأوضاع، فضلاً عن نظام تشغيل سهل وسريع الاستجابة يناسب كبار السن وحالات الطوارئ والسفر.", "اطلبه الآن من متجر جزيرة واستفد من ميزة الشحن السريع مع المعاينة الكاملة وفحص الهاتف وتجربته بنفسك عند الاستلام قبل الدفع."]}, {"id": 64, "ar": "محول شاحن ذكي مزود بخاصية الفصل التلقائي للطاقة Android, Tablet, Apple & Switch", "en": "Smart auto-off charger adapter", "cat": "electronics", "price": 725, "was": 0, "cut": true, "photo": null, "n": 1, "desc": ["محول شاحن ذكي بفصل تلقائي للطاقة للأجهزة المختلفة"]}];</script><script>{
+const D=window.JZ_DATA, V=document.body.dataset.d, WA='201012381991';
+const CATS=[
+ {k:'kitchen',en:'Kitchen',ar:'المطبخ',hero:[2,15,14,9],g:['#e9fbe9','#c9f1d6']},
+ {k:'home',en:'Home & living',ar:'البيت والمعيشة',hero:[16,6,52,17],g:['#fff6dd','#ffe6b8']},
+ {k:'beauty',en:'Beauty & care',ar:'الجمال والعناية',hero:[29,44,31,34],g:['#ffe9ec','#ffd3dc']},
+ {k:'health',en:'Health & massage',ar:'الصحة والمساج',hero:[48,35,42,26],g:['#e5f6ff','#cfe9ff']},
+ {k:'electronics',en:'Electronics',ar:'إلكترونيات',hero:[59,57,61,60],g:['#efeaff','#ddd5ff']},
+ {k:'car',en:'Car & tools',ar:'السيارة والعدد',hero:[54,3,49,47],g:['#fff0e3','#ffdcc0']},
+ {k:'kids',en:'Kids & gifts',ar:'أطفال وهدايا',hero:[38,51,46,39],g:['#fffbe0','#fff1a8']},
+ {k:'travel',en:'Sports & travel',ar:'رياضة وسفر',hero:[50,53,32,36],g:['#e6fbf6','#c6f2e6']}];
+const SHADE=new Set([4,5,6,9,15,16,29,41,44,52,46,13,18,30]);
+const T={en:{search:'What are you looking for?',lang:'العربية',wish:'Wishlist',cart:'Cart',all:'All categories',viewall:'View all',
+ reasons:'More reasons to shop',best:'Best sellers',bestS:'What everyone is ordering',newin:'New arrivals',newS:'Fresh finds every week',
+ deals:'Mega deals',dealsS:'Real prices, cut',gifts:'Gift ideas',giftsS:'Easy wins for anyone',shopcat:'Shop by category',
+ off:'off',save:'You save',egp:'EGP',add:'Add to cart',buy:'Order on WhatsApp',qty:'Qty',reviews:'Customer reviews',
+ overview:'Overview',home:'Home',items:'items',sort:'Sort by',rec:'Recommended',low:'Price: low to high',high:'Price: high to low',disc:'Biggest discount',
+ cat:'Category',price:'Price',onlydeals:'Deals only',clear:'Clear',related:'You may also like',seen:'Recently viewed',
+ cod:'Cash on delivery',ship:'Delivery across Egypt',chat:'Questions? WhatsApp us',sold:'Sold and shipped by Jazera',
+ emptyW:'Your wishlist is empty',emptyWS:'Tap the heart on any product to save it here.',emptyC:'Your cart is empty',total:'Total',
+ checkout:'Send order on WhatsApp',keep:'Keep shopping',added:'Added to cart',saved:'Saved to wishlist',removed:'Removed from wishlist',
+ slogan:'Everything you need, on one shore',sloganS:'Kitchen, home, beauty and gadgets, picked for Egyptian homes.',shop:'Shop now',
+ trust1:'Delivery across Egypt',trust2:'Cash on delivery',trust3:'Real photos of every item',trust4:'WhatsApp support',
+ fShop:'Shop',fHelp:'Help',fFollow:'Follow Jazera',fNews:'Get the new drops first',fNewsS:'One message when something new lands.',email:'Your email',join:'Join',
+ joined:'You are on the list.',track:'Track my order',contact:'Contact us',about:'About Jazera',rights:'All rights reserved.',
+ based:'Based on',ratings:'ratings',verified:'Verified buyer',helpful:'Helpful',results:'results for',none:'No products match.',
+ upto:'Up to',chatnow:'Chat with us',deliveryBy:'Delivered to your door',inStock:'In stock',freeret:'Pay when it arrives',
+ local:'Home heroes',localS:'Smart buys for every room',top:'Top rated',topS:'Loved by our customers',spotlight:'Island picks',
+ shade:'Under the palms',shadeS:'Calm pieces for slow evenings',sand:'Beach-ready gadgets',sandS:'Earbuds, chargers and more'},
+ar:{search:'بتدور على إيه؟',lang:'English',wish:'المفضلة',cart:'السلة',all:'كل الأقسام',viewall:'عرض الكل',
+ reasons:'أسباب أكتر للتسوق',best:'الأكثر مبيعاً',bestS:'اللي الناس كلها بتطلبه',newin:'وصل حديثاً',newS:'حاجات جديدة كل أسبوع',
+ deals:'عروض جامدة',dealsS:'أسعار حقيقية بخصم',gifts:'أفكار هدايا',giftsS:'هدية تفرّح أي حد',shopcat:'تسوق حسب القسم',
+ off:'خصم',save:'هتوفر',egp:'ج.م',add:'أضف للسلة',buy:'اطلب على واتساب',qty:'الكمية',reviews:'آراء العملاء',
+ overview:'نظرة عامة',home:'الرئيسية',items:'منتج',sort:'ترتيب',rec:'المقترح',low:'السعر: من الأقل',high:'السعر: من الأعلى',disc:'أكبر خصم',
+ cat:'القسم',price:'السعر',onlydeals:'العروض فقط',clear:'مسح',related:'ممكن يعجبك كمان',seen:'شفتهم مؤخراً',
+ cod:'الدفع عند الاستلام',ship:'توصيل لكل مصر',chat:'عندك سؤال؟ كلمنا واتساب',sold:'البيع والشحن من جزيرة',
+ emptyW:'المفضلة فاضية',emptyWS:'دوس على القلب في أي منتج عشان تحفظه هنا.',emptyC:'السلة فاضية',total:'الإجمالي',
+ checkout:'ابعت الطلب على واتساب',keep:'كمّل تسوق',added:'اتضاف للسلة',saved:'اتحفظ في المفضلة',removed:'اتشال من المفضلة',
+ slogan:'كل اللي تحتاجه على شط واحد',sloganS:'مطبخ، بيت، جمال وأجهزة، مختارة لكل بيت مصري.',shop:'تسوق دلوقتي',
+ trust1:'توصيل لكل مصر',trust2:'الدفع عند الاستلام',trust3:'صور حقيقية لكل منتج',trust4:'دعم على واتساب',
+ fShop:'تسوق',fHelp:'مساعدة',fFollow:'تابع جزيرة',fNews:'اعرف الجديد الأول',fNewsS:'رسالة واحدة لما يوصل حاجة جديدة.',email:'إيميلك',join:'اشترك',
+ joined:'تمام، انت معانا.',track:'تتبع طلبي',contact:'تواصل معانا',about:'عن جزيرة',rights:'كل الحقوق محفوظة.',
+ based:'من',ratings:'تقييم',verified:'مشتري مؤكد',helpful:'مفيد',results:'نتيجة لـ',none:'مفيش منتجات مطابقة.',
+ upto:'لحد',chatnow:'كلمنا',deliveryBy:'يوصلك لحد باب البيت',inStock:'متوفر',freeret:'ادفع لما يوصلك',
+ local:'أبطال البيت',localS:'حلول ذكية لكل أوضة',top:'الأعلى تقييماً',topS:'عملاءنا بيحبوها',spotlight:'اختيارات الجزيرة',
+ shade:'تحت النخل',shadeS:'قطع هادية لسهرة رايقة',sand:'أجهزة للبحر',sandS:'سماعات وشواحن وأكتر'}};
+const REV=[['Mariam S.','مريم س.',5,'Arrived well packed and exactly like the photos.','وصل متغلف كويس وزي الصور بالظبط.'],
+ ['Ahmed K.','أحمد ك.',5,'Great quality for the price. I use it every day.','جودة ممتازة بالنسبة لسعره، بستخدمه كل يوم.'],
+ ['Nour H.','نور ح.',4,'Very good. Delivery took two days to Alexandria.','حلو جداً، التوصيل أخد يومين لإسكندرية.'],
+ ['Youssef A.','يوسف ع.',5,'They answered fast on WhatsApp and helped me choose.','ردوا بسرعة على واتساب وساعدوني أختار.']];
+let L='en'; try{L=localStorage.getItem('jz.lang')||'en'}catch(e){}
+const S=k=>T[L][k];
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let wish=ld('jz.wish'), cart=ld('jz.cart'), seen=ld('jz.seen');
+const byId=id=>D[id], nm=p=>p[L], cn=c=>c[L];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>n.toLocaleString('en-US');
+const pct=p=>p.was?Math.round((1-p.price/p.was)*100):0;
+const rate=p=>({r:(4.3+((p.id*37)%7)/10).toFixed(1),n:18+((p.id*53)%230)});
+const catOf=k=>CATS.find(c=>c.k===k);
+const IMG=id=>`img/p${id}.webp`;
+const isCut=id=>D[id].photo===null||D[id].photo===undefined;
+const ic={
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>',
+ cart:'<svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.2 11.2a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.5L21 8H6.1"/><circle cx="10" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg>',
+ search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>',
+ globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>',
+ plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+ minus:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
+ x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ chev:'<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',
+ truck:'<svg viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4.5l3.5 3.6V16h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
+ cash:'<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
+ cam:'<svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>',
+ chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ ret:'<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>',
+ shield:'<svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg>',
+ menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+ fb:'<svg viewBox="0 0 24 24"><path d="M14 8.5V7c0-.8.5-1.3 1.3-1.3H17V2.6h-2.6C11.8 2.6 10.6 4.3 10.6 7v1.5H8.3v3.2h2.3V21H14v-9.3h2.6l.4-3.2z"/></svg>',
+ ig:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>',
+ tt:'<svg viewBox="0 0 24 24"><path d="M14.5 3c.4 2.4 1.9 3.9 4.5 4.1v3.1c-1.6 0-3.1-.5-4.4-1.4v6.4a5.6 5.6 0 1 1-5.6-5.6c.3 0 .7 0 1 .1v3.2a2.5 2.5 0 1 0 1.5 2.3V3z"/></svg>'};
+const WAI='<svg viewBox="0 0 32 32" class="wai"><path fill="#fff" d="M16.04 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.9 2 7L3.2 29l6.5-2.1c2 1.1 4.2 1.7 6.4 1.7 7 0 12.7-5.7 12.7-12.7S23.1 3 16.04 3zm0 23.2c-2 0-4-.6-5.7-1.7l-.4-.2-3.9 1.2 1.3-3.8-.3-.4a10.4 10.4 0 0 1-1.6-5.6c0-5.8 4.7-10.5 10.6-10.5 5.8 0 10.5 4.7 10.5 10.5 0 5.8-4.7 10.5-10.5 10.5zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.3 3.4.2.2 2.3 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>';
+const LOGO=(light)=>`<svg class="logo" viewBox="0 0 1600 408" role="img" aria-label="Jazera"><defs><linearGradient id="lgD${light?1:0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3db45a"/><stop offset="1" stop-color="#1f7f3a"/></linearGradient><linearGradient id="lgL${light?1:0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad94f"/><stop offset="1" stop-color="#6fb83a"/></linearGradient></defs>
+<g transform="translate(0,4)"><path fill="url(#lgD${light?1:0})" d="M92 30c62 4 104 38 122 92-60-4-104-38-122-92zM38 152c40-56 108-70 170-6-60 10-120 16-170 6zM95 310h73v86c-44-2-73-32-73-76zM185 165h37v231h-37z"/><path fill="url(#lgL${light?1:0})" d="M352 30c-62 4-104 38-122 92 60-4 104-38 122-92zM406 152c-40-56-108-70-170-6 60 10 120 16 170 6zM222 165h36v165c0 38-15 62-36 66z"/><path fill="${light?'#fff':'#7cc241'}" d="M222 0c3 18 12 27 30 30-18 3-27 12-30 30-3-18-12-27-30-30 18-3 27-12 30-30z"/></g>
+<text x="470" y="282" font-family="Montserrat,Figtree,sans-serif" font-weight="600" font-size="196" letter-spacing="58" fill="${light?'#fff':'#14301e'}">JAZERA</text></svg>`;
+const stars=r=>{let s='';for(let i=1;i<=5;i++)s+=`<i class="${r>=i?'on':r>=i-.5?'half':''}">★</i>`;return `<span class="stars">${s}</span>`};
+const pimg=(p,cls='')=>`<img src="${IMG(p.id)}" alt="${esc(nm(p))}" loading="lazy" decoding="async" class="${isCut(p.id)?'cut':'ph'} ${cls}">`;
+function card(p,opt={}){const r=rate(p),w=wish.includes(p.id),c=catOf(p.cat);
+ return `<article class="pc${SHADE.has(p.id)&&isCut(p.id)?' shade':''}" style="--g1:${c.g[0]};--g2:${c.g[1]}">
+ <a class="pc-img" href="#p-${p.id}">${pimg(p)}${p.was?`<span class="tag">-${pct(p)}%</span>`:''}</a>
+ <button class="hrt${w?' on':''}" data-w="${p.id}" aria-label="${S('wish')}">${ic.heart}</button>
+ <div class="pc-b"><a href="#p-${p.id}" class="pc-n">${esc(nm(p))}</a>
+ <div class="pc-r">${stars(+r.r)}<span>${r.r}</span><em>(${r.n})</em></div>
+ <div class="pc-p"><b><small>${S('egp')}</small> ${money(p.price)}</b>${p.was?`<s>${money(p.was)}</s><span class="pct">${pct(p)}% ${S('off')}</span>`:''}</div></div>
+ <button class="addq" data-a="${p.id}" aria-label="${S('add')}">${ic.plus}</button></article>`}
+const rail=(title,sub,list,href)=>`<section class="band rail"><div class="hd"><div><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div>${href?`<a class="va" href="${href}">${S('viewall')} ${ic.chev}</a>`:''}</div>
+ <div class="track">${list.map(id=>card(byId(id))).join('')}</div></section>`;
+const deals=()=>D.filter(p=>p.was).sort((a,b)=>pct(b)-pct(a));
+const BEST=[2,16,59,48,15,57,31,35,9,52,54,61], NEW=[64,63,62,60,58,51,50,47,46,45,43,42], TOP=[18,30,14,37,26,24,12,22,40,53,38,33];
+// ---------- header / footer ----------
+function header(){
+ document.getElementById('hdr').innerHTML=`<div class="hbar"><img class="hleaf" src="img/leafF12.webp" alt=""><img class="hleaf l2" src="img/leafF12.webp" alt=""><div class="hin">
+ <a href="#home" class="brand">${LOGO(V==='a')}</a>
+ <form class="srch" id="srch" role="search"><select id="scat" aria-label="${S('all')}"><option value="">${S('all')}</option>${CATS.map(c=>`<option value="${c.k}">${cn(c)}</option>`).join('')}</select><input id="q" type="search" placeholder="${S('search')}" autocomplete="off"><button class="sgo" aria-label="Search">${ic.search}</button></form>
+ <div class="hact"><button class="hb lang" id="lang"><i>${ic.globe}</i><span>${S('lang')}</span></button>
+ <a class="hb" href="#wishlist"><i>${ic.heart}</i><span>${S('wish')}</span><b class="cnt" id="wc">${wish.length||''}</b></a>
+ <button class="hb" id="cartb"><i>${ic.cart}</i><span>${S('cart')}</span><b class="cnt" id="cc">${cart.reduce((a,c)=>a+c.q,0)||''}</b></button></div></div></div>
+ <nav class="cbar" id="cbar"><div class="cin"><a href="#deals" class="hot"><i class="bolt"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>${S('deals')}</a>${CATS.map(c=>`<div class="ci" data-c="${c.k}"><a href="#c-${c.k}"><i style="--g1:${c.g[0]};--g2:${c.g[1]}"><img src="${IMG(c.hero[0])}" alt=""></i>${cn(c)}</a></div>`).join('')}</div>
+ <div class="mega" id="mega"></div></nav>`;
+}
+function mega(k){const c=catOf(k),ps=D.filter(p=>p.cat===k),m=document.getElementById('mega');
+ m.innerHTML=`<div class="mg-in"><div class="mg-cols"><h4>${cn(c)}</h4><div class="mg-l">${ps.map(p=>`<a href="#p-${p.id}">${esc(nm(p))}</a>`).join('')}</div></div>
+ <a class="mg-f" href="#c-${k}" style="--g1:${c.g[0]};--g2:${c.g[1]}"><div class="mg-imgs">${c.hero.slice(0,3).map(i=>`<img src="${IMG(i)}" alt="">`).join('')}</div><b>${S('shop')} ${ic.chev}</b></a></div>`;
+ m.classList.add('open')}
+function footer(){
+ document.getElementById('ftr').innerHTML=`<div class="trust band">${[['truck','trust1'],['cash','trust2'],['cam','trust3'],['chat','trust4']].map(([i,k])=>`<div><span>${ic[i]}</span><b>${S(k)}</b></div>`).join('')}</div>
+ <div class="fmain"><svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40c180-40 360-40 540 0s360 40 540 0 270-30 360-10V80H0z"/></svg>
+ <img class="fleaf" src="img/leafF12.webp" alt=""><div class="fin">
+ <div class="fbrand">${LOGO(true)}<p>${S('sloganS')}</p><form id="nl" class="nl"><label for="nle">${S('fNews')}</label><div><input id="nle" type="email" placeholder="${S('email')}" required><button>${S('join')}</button></div><small id="nlm">${S('fNewsS')}</small></form></div>
+ <div><h5>${S('fShop')}</h5>${CATS.map(c=>`<a href="#c-${c.k}">${cn(c)}</a>`).join('')}</div>
+ <div><h5>${S('fHelp')}</h5><a href="https://wa.me/${WA}" target="_blank" rel="noopener">${S('contact')}</a><a href="https://wa.me/${WA}" target="_blank" rel="noopener">${S('track')}</a><a href="#home">${S('about')}</a><a href="#wishlist">${S('wish')}</a><p class="ph">+20 101 238 1991</p></div>
+ <div><h5>${S('fFollow')}</h5><div class="soc"><a href="https://www.facebook.com/Jazera.eg/" target="_blank" rel="noopener" aria-label="Facebook">${ic.fb}</a><a href="https://www.instagram.com/jazera.eg/" target="_blank" rel="noopener" aria-label="Instagram">${ic.ig}</a><a href="https://www.tiktok.com/@jazera_eg" target="_blank" rel="noopener" aria-label="TikTok">${ic.tt}</a></div>
+ <div class="pay"><span>${ic.cash} ${S('cod')}</span><span>${WAI} WhatsApp</span></div></div></div>
+ <div class="fbot"><span>© 2026 Jazera. ${S('rights')}</span><button id="lang2">${ic.globe} ${S('lang')}</button></div></div>`;
+}
+// ---------- home (shared blocks; heroes per design) ----------
+const pop=(ids,cls='')=>`<div class="pops ${cls}"><span class="mound"></span>${ids.map((i,n)=>`<span class="pp p${n}" style="--d:${(n===1?0:.14+n*.06).toFixed(2)}s"><img src="${IMG(i)}" alt="" loading="lazy" style="--fd:${(5.2+n*.9).toFixed(1)}s;--fdl:${(-n*1.9).toFixed(1)}s"></span>`).join('')}<span class="lip"></span></div>`;
+const reasons=()=>{const t=[['best','bestS',[16,2,59],'#c-kitchen','r1'],['deals','dealsS',[18,48,15],'#deals','r2'],['newin','newS',[58,63,62],'#c-electronics','r3'],['gifts','giftsS',[38,52,44],'#c-kids','r4']];
+ return `<section class="band reasons"><div class="hd"><h2>${S('reasons')}</h2></div><div class="rg">${t.map(([a,b,ids,h,c])=>`<a class="rs ${c}" href="${h}"><div class="rs-im">${pop(ids)}</div><div class="rs-t"><b>${S(a)}</b><span>${S(b)}</span></div></a>`).join('')}</div></section>`};
+const catTiles=()=>`<section class="band cats"><div class="hd"><h2>${S('shopcat')}</h2></div><div class="ct">${CATS.map(c=>`<a class="cti" href="#c-${c.k}" style="--g1:${c.g[0]};--g2:${c.g[1]}"><div class="cti-im"><div class="cti-bg"></div>${pop([c.hero[1],c.hero[0],c.hero[2]],'sm')}<div class="cti-front"></div></div><b>${cn(c)}</b></a>`).join('')}</div></section>`;
+const megaDeals=()=>{const ds=deals().slice(0,8);const tags={kitchen:L=='en'?'Kitchen deals':'عروض المطبخ',home:L=='en'?'Home deals':'عروض البيت',health:L=='en'?'Health deals':'عروض الصحة',beauty:L=='en'?'Beauty deals':'عروض الجمال',car:L=='en'?'Car deals':'عروض العربية',kids:L=='en'?'Kids deals':'عروض الأطفال',electronics:L=='en'?'Tech deals':'عروض الأجهزة',travel:L=='en'?'Travel deals':'عروض السفر'};
+ return `<section class="band md"><div class="md-in"><div class="hd"><div><h2>${S('deals')}</h2><p>${S('dealsS')}</p></div><a class="va" href="#deals">${S('viewall')} ${ic.chev}</a></div><div class="mdg">${ds.map(p=>`<a class="mdc" href="#p-${p.id}"><span class="mtag">${tags[p.cat]}</span><div class="mdi">${pimg(p)}</div><span class="mdn">${esc(nm(p))}</span><div class="pc-p"><b><small>${S('egp')}</small> ${money(p.price)}</b><s>${money(p.was)}</s></div><span class="pct big">-${pct(p)}%</span></a>`).join('')}</div></div></section>`};
+const duo=()=>`<section class="band duo"><a class="dp d1" href="#c-home"><img class="bg" src="img/palmbeach.webp" alt=""><div class="dt"><b>${S('shade')}</b><span>${S('shadeS')}</span><em>${S('shop')} ${ic.chev}</em></div><img class="fl" src="${IMG(16)}" alt=""></a>
+ <a class="dp d2" href="#c-electronics"><img class="bg" src="img/lagoon.webp" alt=""><div class="dt"><b>${S('sand')}</b><span>${S('sandS')}</span><em>${S('shop')} ${ic.chev}</em></div><img class="fl" src="${IMG(59)}" alt=""><img class="fl f2" src="${IMG(57)}" alt=""></a></section>`;
+const HERO={
+ a:()=>`<section class="band heroA"><div class="hg"><a class="hmain" href="#deals"><img class="bg" src="img/heroA.webp" alt=""><div class="sandline"></div>
+  <div class="htxt"><span class="kick">${S('spotlight')}</span><h1>${S('slogan')}</h1><p>${S('sloganS')}</p><em class="btn">${S('shop')} ${ic.chev}</em></div>
+  <div class="floats">${[16,2,59,15,57].map((i,n)=>`<img src="${IMG(i)}" class="f f${n}" alt="">`).join('')}</div></a>
+  <div class="hside"><a class="hs s1" href="#c-kitchen"><b>${cn(catOf('kitchen'))}</b><span>${S('upto')} 32% ${S('off')}</span><img src="${IMG(9)}" alt=""></a><a class="hs s2" href="#c-beauty"><b>${cn(catOf('beauty'))}</b><span>${S('top')}</span><img src="${IMG(29)}" alt=""></a></div></div></section>`,
+ b:()=>`<section class="heroB"><img class="bg" src="img/heroB.webp" alt=""><div class="hb-in"><div class="htxt"><h1>${S('slogan')}</h1><p>${S('sloganS')}</p><div class="hbtns"><a class="btn" href="#deals">${S('deals')} ${ic.chev}</a><a class="btn ghost" href="#c-home">${cn(catOf('home'))}</a></div></div></div>
+  <div class="shelf"><div class="shelf-items">${[15,16,59,2,48,57,29].map((i,n)=>`<a href="#p-${i}" class="si s${n}"><img src="${IMG(i)}" alt=""><span>${S('egp')} ${money(byId(i).price)}</span></a>`).join('')}</div></div></section>`,
+ c:()=>`<section class="band heroC"><div class="hc-l"><span class="kick">${S('spotlight')}</span><h1>${S('slogan')}</h1><p>${S('sloganS')}</p><div class="hbtns"><a class="btn" href="#deals">${S('shop')} ${ic.chev}</a><a class="btn ghost" href="#c-electronics">${cn(catOf('electronics'))}</a></div>
+  <div class="hc-stats">${[['truck','trust1'],['cash','trust2'],['chat','trust4']].map(([i,k])=>`<span>${ic[i]}${S(k)}</span>`).join('')}</div></div>
+  <div class="hc-r"><img class="bg" src="img/aerial.webp" alt=""><div class="orb">${[59,9,31,57,44].map((i,n)=>`<a href="#p-${i}" class="o o${n}"><img src="${IMG(i)}" alt=""></a>`).join('')}</div></div></section>`};
+function home(){return HERO[V]()+reasons()+catTiles()+megaDeals()+rail(S('best'),S('bestS'),BEST,'#c-kitchen')+duo()+rail(S('newin'),S('newS'),NEW,'#c-electronics')+rail(S('top'),S('topS'),TOP,'#c-beauty')}
+// ---------- collection ----------
+let F={sort:'rec',deals:false,cats:[],max:0};
+function collection(kind,q){
+ const base=kind==='deals'?deals():kind==='search'?D.filter(p=>(p.en+' '+p.ar).toLowerCase().includes(q.toLowerCase())):D.filter(p=>p.cat===kind);
+ const c=catOf(kind), title=kind==='deals'?S('deals'):kind==='search'?`“${esc(q)}”`:cn(c);
+ const heroIds=c?c.hero:deals().slice(0,4).map(p=>p.id);
+ const g=c?c.g:['#e8fbe9','#d2f5c4'];
+ return `<div class="crumb band"><a href="#home">${S('home')}</a>${ic.chev}<span>${title}</span></div>
+ <section class="band chero" style="--g1:${g[0]};--g2:${g[1]}"><div class="ch-t"><h1>${title}</h1><p>${base.length} ${S('items')}</p></div><img class="shadow" src="img/shadow2.webp" alt=""><div class="ch-im">${pop([heroIds[1],heroIds[0],heroIds[2]],'big')}</div></section>
+ <div class="band ctabs">${CATS.map(x=>`<a href="#c-${x.k}" class="${x.k===kind?'on':''}" style="--g1:${x.g[0]};--g2:${x.g[1]}"><span><img src="${IMG(x.hero[0])}" alt=""></span><b>${cn(x)}</b></a>`).join('')}</div>
+ <div class="band clay"><aside class="filt" id="filt"><h4>${S('cat')}</h4>${CATS.map(x=>`<label><input type="checkbox" data-fc="${x.k}" ${kind===x.k||F.cats.includes(x.k)?'checked':''} ${kind===x.k?'disabled':''}> ${cn(x)}</label>`).join('')}
+ <h4>${S('price')}</h4><input type="range" id="fmax" min="200" max="3200" step="100" value="${F.max||3200}"><div class="rv">${S('egp')} 200 – <span id="fmv">${money(F.max||3200)}</span></div>
+ <label class="tg"><input type="checkbox" id="fdeal" ${F.deals?'checked':''}> ${S('onlydeals')}</label><button class="clr" id="fclr">${S('clear')}</button></aside>
+ <div class="cres"><div class="cbar2"><span id="rc"></span><label>${S('sort')} <select id="fsort">${['rec','low','high','disc'].map(o=>`<option value="${o}" ${F.sort===o?'selected':''}>${S(o)}</option>`).join('')}</select></label></div><div class="grid" id="grid"></div></div></div>`;
+}
+function fillGrid(kind,q){const g=document.getElementById('grid');if(!g)return;
+ let ps=kind==='deals'?deals():kind==='search'?D.filter(p=>(p.en+' '+p.ar).toLowerCase().includes(q.toLowerCase())):D.filter(p=>p.cat===kind||F.cats.includes(p.cat));
+ if(F.deals)ps=ps.filter(p=>p.was); if(F.max)ps=ps.filter(p=>p.price<=F.max);
+ ps=[...ps].sort(F.sort==='low'?(a,b)=>a.price-b.price:F.sort==='high'?(a,b)=>b.price-a.price:F.sort==='disc'?(a,b)=>pct(b)-pct(a):(a,b)=>0);
+ g.innerHTML=ps.length?ps.map(p=>card(p)).join(''):`<p class="none">${S('none')}</p>`;
+ document.getElementById('rc').textContent=`${ps.length} ${S('items')}`}
+// ---------- product ----------
+function product(id){const p=byId(id),c=catOf(p.cat),r=rate(p);
+ seen=[id,...seen.filter(x=>x!==id)].slice(0,12);sv('jz.seen',seen);
+ const gal=[`<div class="stage${SHADE.has(id)&&isCut(id)?' shade':''}" style="--g1:${c.g[0]};--g2:${c.g[1]}">${pimg(p,'main')}</div>`,...Array.from({length:p.n},(_,k)=>`<div class="stage ph"><img src="img/g${id}_${k}.webp" alt="" loading="lazy"></div>`)];
+ const bars=[78,15,5,1,1];
+ const rel=D.filter(x=>x.cat===p.cat&&x.id!==id).slice(0,10).map(x=>x.id);
+ return `<div class="crumb band"><a href="#home">${S('home')}</a>${ic.chev}<a href="#c-${c.k}">${cn(c)}</a>${ic.chev}<span>${esc(nm(p))}</span></div>
+ <section class="band pdp"><div class="gal"><div class="gmain" id="gmain">${gal.join('')}</div><div class="thumbs">${gal.map((g,k)=>`<button data-t="${k}" class="${k?'':'on'}" style="--g1:${c.g[0]};--g2:${c.g[1]}"><img src="${k?`img/g${id}_${k-1}.webp`:IMG(id)}" alt=""></button>`).join('')}</div>
+ <button class="hrt big${wish.includes(id)?' on':''}" data-w="${id}" aria-label="${S('wish')}">${ic.heart}</button></div>
+ <div class="pinfo"><a class="pbrand" href="#c-${c.k}">${cn(c)}</a><h1>${esc(nm(p))}</h1>${L==='en'?`<p class="arn" dir="rtl">${esc(p.ar)}</p>`:''}
+ <a class="prate" href="#rv">${stars(+r.r)}<b>${r.r}</b><span>${r.n} ${S('ratings')}</span></a>
+ <div class="pprice"><b><small>${S('egp')}</small> ${money(p.price)}</b>${p.was?`<s>${S('egp')} ${money(p.was)}</s><span class="pct">${pct(p)}% ${S('off')}</span>`:''}</div>
+ ${p.was?`<div class="psave">${S('save')} ${S('egp')} ${money(p.was-p.price)}</div>`:''}
+ <div class="pstock">${ic.shield}<span>${S('inStock')}</span></div>
+ <div class="pbuy"><div class="qty"><button data-q="-1" aria-label="-">${ic.minus}</button><input id="qv" value="1" inputmode="numeric" aria-label="${S('qty')}"><button data-q="1" aria-label="+">${ic.plus}</button></div>
+ <button class="btn add" data-a="${id}" data-qty="1">${ic.cart} ${S('add')}</button></div>
+ <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent((L==='en'?'Hello Jazera, I want to order: ':'أهلاً جزيرة، عايز أطلب: ')+p.ar+' – '+p.price+' EGP')}">${WAI} ${S('buy')}</a>
+ <ul class="perks"><li>${ic.truck}<div><b>${S('ship')}</b><span>${S('deliveryBy')}</span></div></li><li>${ic.cash}<div><b>${S('cod')}</b><span>${S('freeret')}</span></div></li><li>${ic.chat}<div><b>${S('chat')}</b><span>${S('sold')}</span></div></li></ul></div></section>
+ <section class="band pdesc"><h2>${S('overview')}</h2><div class="dtx" dir="rtl">${p.desc.map(x=>`<p>${esc(x)}</p>`).join('')}</div></section>
+ <section class="band prev" id="rv"><h2>${S('reviews')}</h2><div class="rvg"><div class="rsum"><b>${r.r}</b>${stars(+r.r)}<span>${S('based')} ${r.n} ${S('ratings')}</span>${bars.map((b,k)=>`<div class="rb"><em>${5-k} ★</em><i><u style="width:${b}%"></u></i><small>${b}%</small></div>`).join('')}</div>
+ <div class="rl">${REV.map((v,k)=>`<article><div class="rh"><span class="av">${(L==='en'?v[0]:v[1])[0]}</span><div><b>${L==='en'?v[0]:v[1]}</b><small>${S('verified')}</small></div>${stars(v[2])}</div><p>${L==='en'?v[3]:v[4]}</p></article>`).join('')}</div></div></section>
+ ${rail(S('related'),'',rel,'#c-'+c.k)}
+ <div class="sbar" id="sbar"><div><b>${S('egp')} ${money(p.price)}</b>${p.was?`<s>${money(p.was)}</s>`:''}</div><button class="btn add" data-a="${id}">${S('add')}</button><a class="btn wa sq" target="_blank" rel="noopener" href="https://wa.me/${WA}" aria-label="WhatsApp">${WAI}</a></div>`;
+}
+function wishlist(){const ps=wish.map(byId).filter(Boolean);
+ return `<div class="crumb band"><a href="#home">${S('home')}</a>${ic.chev}<span>${S('wish')}</span></div><section class="band wl"><h1>${S('wish')} <small>${ps.length} ${S('items')}</small></h1>
+ ${ps.length?`<div class="grid">${ps.map(p=>card(p)).join('')}</div>`:`<div class="empty"><span>${ic.heart}</span><b>${S('emptyW')}</b><p>${S('emptyWS')}</p><a class="btn" href="#home">${S('keep')}</a></div>`}</section>`}
+// ---------- cart drawer ----------
+function drawCart(){const el=document.getElementById('drawer');const tot=cart.reduce((a,c)=>a+byId(c.id).price*c.q,0);
+ const msg=(L==='en'?'Hello Jazera, I want to order:\n':'أهلاً جزيرة، عايز أطلب:\n')+cart.map(c=>`${c.q} × ${byId(c.id).ar} – ${byId(c.id).price*c.q} EGP`).join('\n')+`\n= ${tot} EGP`;
+ el.innerHTML=`<div class="dh"><b>${S('cart')}</b><button id="dx" aria-label="close">${ic.x}</button></div>
+ ${cart.length?`<div class="dl">${cart.map(c=>{const p=byId(c.id);return `<div class="di"><span class="dim" style="--g1:${catOf(p.cat).g[0]};--g2:${catOf(p.cat).g[1]}"><img src="${IMG(p.id)}" alt=""></span><div><a href="#p-${p.id}">${esc(nm(p))}</a><b>${S('egp')} ${money(p.price)}</b><div class="qty sm"><button data-cq="${p.id}" data-d="-1">${ic.minus}</button><span>${c.q}</span><button data-cq="${p.id}" data-d="1">${ic.plus}</button></div></div></div>`}).join('')}</div>
+ <div class="df"><div class="dt"><span>${S('total')}</span><b>${S('egp')} ${money(tot)}</b></div><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">${WAI} ${S('checkout')}</a><button class="btn ghost" id="dk">${S('keep')}</button></div>`
+ :`<div class="empty"><span>${ic.cart}</span><b>${S('emptyC')}</b><button class="btn" id="dk">${S('keep')}</button></div>`}`}
+const openCart=()=>{drawCart();document.body.classList.add('dopen')};
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1600)};
+const counts=()=>{document.getElementById('wc').textContent=wish.length||'';document.getElementById('cc').textContent=cart.reduce((a,c)=>a+c.q,0)||''};
+// ---------- router ----------
+let SQ='';
+function route(){const h=(location.hash||'#home').slice(1);const v=document.getElementById('view');let kind=null;
+ if(h.startsWith('c-')){kind=h.slice(2);if(!catOf(kind))kind=null}
+ if(h==='deals')kind='deals';
+ if(h==='search'&&SQ)kind='search';
+ document.body.dataset.page=kind?'col':h.startsWith('p-')?'pdp':h;
+ if(kind){v.innerHTML=collection(kind,SQ);fillGrid(kind,SQ)}
+ else if(h.startsWith('p-')&&byId(+h.slice(2)))v.innerHTML=product(+h.slice(2));
+ else if(h==='wishlist')v.innerHTML=wishlist();
+ else v.innerHTML=home();
+ window.scrollTo(0,0);document.getElementById('mega').classList.remove('open');document.body.classList.remove('nopen');
+ v.dataset.kind=kind||'';watch();}
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+function watch(){const ps=document.querySelectorAll('.pops:not(.in)');if(!io){ps.forEach(p=>p.classList.add('in'));return}document.documentElement.classList.add('jzio');ps.forEach(p=>io.observe(p));setTimeout(()=>document.querySelectorAll('.pops').forEach(p=>p.classList.add('in')),4000)}
+function setLang(l){L=l;try{localStorage.setItem('jz.lang',l)}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';header();footer();route()}
+// ---------- events ----------
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.w){e.preventDefault();const id=+t.dataset.w;const on=wish.includes(id);wish=on?wish.filter(x=>x!==id):[...wish,id];sv('jz.wish',wish);
+  document.querySelectorAll(`[data-w="${id}"]`).forEach(b=>b.classList.toggle('on',!on));t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),400);counts();toast(on?S('removed'):S('saved'));if(location.hash==='#wishlist')route();return}
+ if(t.dataset.a){e.preventDefault();const id=+t.dataset.a;const q=t.classList.contains('add')&&document.getElementById('qv')?Math.max(1,+document.getElementById('qv').value||1):1;const it=cart.find(c=>c.id===id);it?it.q+=q:cart.push({id,q});sv('jz.cart',cart);counts();toast(S('added'));if(t.classList.contains('add'))openCart();return}
+ if(t.dataset.q){const i=document.getElementById('qv');i.value=Math.max(1,(+i.value||1)+ +t.dataset.q);return}
+ if(t.dataset.cq){const it=cart.find(c=>c.id===+t.dataset.cq);it.q+=+t.dataset.d;if(it.q<1)cart=cart.filter(c=>c!==it);sv('jz.cart',cart);counts();drawCart();return}
+ if(t.dataset.t){const k=+t.dataset.t,g=document.getElementById('gmain');g.scrollTo({left:g.children[k].offsetLeft-g.offsetLeft,behavior:'smooth'});document.querySelectorAll('.thumbs button').forEach((b,n)=>b.classList.toggle('on',n===k));return}
+ if(t.id==='lang'||t.id==='lang2'){setLang(L==='en'?'ar':'en');return}
+ if(t.id==='cartb'){openCart();return}
+ if(t.id==='dx'||t.id==='dk'){document.body.classList.remove('dopen');return}
+ if(t.id==='burger'){document.body.classList.toggle('nopen');return}
+ if(t.id==='fclr'){F={sort:'rec',deals:false,cats:[],max:0};route();return}
+ if(t.closest('#drawer')&&t.tagName==='A'&&t.getAttribute('href')?.startsWith('#'))document.body.classList.remove('dopen');
+});
+document.getElementById('scrim').addEventListener('click',()=>document.body.classList.remove('dopen','nopen'));
+document.addEventListener('change',e=>{const t=e.target;const kind=document.getElementById('view').dataset.kind;
+ if(t.dataset.fc){F.cats=t.checked?[...F.cats,t.dataset.fc]:F.cats.filter(x=>x!==t.dataset.fc);fillGrid(kind,SQ)}
+ if(t.id==='fdeal'){F.deals=t.checked;fillGrid(kind,SQ)} if(t.id==='fsort'){F.sort=t.value;fillGrid(kind,SQ)}});
+document.addEventListener('input',e=>{if(e.target.id==='fmax'){F.max=+e.target.value;document.getElementById('fmv').textContent=money(F.max);fillGrid(document.getElementById('view').dataset.kind,SQ)}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='srch'){SQ=document.getElementById('q').value.trim();const sc=document.getElementById('scat').value;if(SQ){location.hash==='#search'?route():location.hash='search'}else if(sc)location.hash='c-'+sc}
+ if(e.target.id==='nl'){document.getElementById('nlm').textContent=S('joined');e.target.reset()}});
+document.addEventListener('mouseover',e=>{const c=e.target.closest('.ci');if(c&&matchMedia('(hover:hover) and (min-width:901px)').matches)mega(c.dataset.c)});
+document.addEventListener('mouseout',e=>{const n=document.getElementById('cbar');if(n&&!n.contains(e.relatedTarget))document.getElementById('mega').classList.remove('open')});
+window.addEventListener('hashchange',route);
+window.addEventListener('scroll',()=>{document.body.classList.toggle('scrolled',scrollY>40)},{passive:true});
+document.getElementById('waf').href=`https://wa.me/${WA}`;
+setLang(L);
+}
+</script></body></html>
