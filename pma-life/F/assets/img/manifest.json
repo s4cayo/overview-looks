@@ -1,0 +1,2530 @@
+[
+ {
+  "file": "hero/giza-pyramids-night.webp",
+  "group": "hero",
+  "alt": "Giza pyramids lit up at night",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "pyramids",
+   "egypt",
+   "night",
+   "cinematic"
+  ]
+ },
+ {
+  "file": "hero/summit-sunrise.webp",
+  "group": "hero",
+  "alt": "Lone hiker standing on a mountain summit above the clouds",
+  "w": 1600,
+  "h": 1120,
+  "tags": [
+   "mountain",
+   "summit",
+   "sunrise",
+   "achievement"
+  ]
+ },
+ {
+  "file": "hero/dark-green-forest.webp",
+  "group": "hero",
+  "alt": "Dark misty green forest with a lone tree",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "forest",
+   "green",
+   "moody",
+   "nature"
+  ]
+ },
+ {
+  "file": "hero/city-skyline-night.webp",
+  "group": "hero",
+  "alt": "City skyline at night from above",
+  "w": 941,
+  "h": 1411,
+  "tags": [
+   "city",
+   "skyline",
+   "night",
+   "urban"
+  ]
+ },
+ {
+  "file": "business/office-night-city.webp",
+  "group": "business",
+  "alt": "Man working at a desk at night with city lights",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "office",
+   "night",
+   "laptop",
+   "focus"
+  ]
+ },
+ {
+  "file": "business/handshake-office.webp",
+  "group": "business",
+  "alt": "Two businessmen shaking hands in a modern office",
+  "w": 1195,
+  "h": 1600,
+  "tags": [
+   "handshake",
+   "deal",
+   "office"
+  ]
+ },
+ {
+  "file": "business/handshake-closeup.webp",
+  "group": "business",
+  "alt": "Close-up of a firm business handshake",
+  "w": 901,
+  "h": 1600,
+  "tags": [
+   "handshake",
+   "deal",
+   "closeup"
+  ]
+ },
+ {
+  "file": "business/whiteboard-suit.webp",
+  "group": "business",
+  "alt": "Man in a suit writing strategy on a whiteboard",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "whiteboard",
+   "strategy",
+   "suit"
+  ]
+ },
+ {
+  "file": "business/whiteboard-planning.webp",
+  "group": "business",
+  "alt": "Man planning on a whiteboard in a bright office",
+  "w": 1280,
+  "h": 1600,
+  "tags": [
+   "whiteboard",
+   "planning",
+   "startup"
+  ]
+ },
+ {
+  "file": "business/window-dusk-city.webp",
+  "group": "business",
+  "alt": "Businessman looking over the city at dusk",
+  "w": 1600,
+  "h": 905,
+  "tags": [
+   "cityscape",
+   "vision",
+   "dusk"
+  ]
+ },
+ {
+  "file": "business/office-night-skyline.webp",
+  "group": "business",
+  "alt": "Man in an office overlooking the city skyline at night",
+  "w": 1600,
+  "h": 1067,
+  "tags": [
+   "cityscape",
+   "night",
+   "office"
+  ]
+ },
+ {
+  "file": "business/late-night-work.webp",
+  "group": "business",
+  "alt": "Working late at night with the city below",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "laptop",
+   "night",
+   "hustle"
+  ]
+ },
+ {
+  "file": "confidence/walking-suit.webp",
+  "group": "confidence",
+  "alt": "Confident man in a navy suit walking",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "suit",
+   "walking",
+   "style"
+  ]
+ },
+ {
+  "file": "confidence/crosswalk-walk.webp",
+  "group": "confidence",
+  "alt": "Man in a suit crossing the street with coffee",
+  "w": 1272,
+  "h": 1600,
+  "tags": [
+   "walking",
+   "city",
+   "suit"
+  ]
+ },
+ {
+  "file": "confidence/speaker-stage.webp",
+  "group": "confidence",
+  "alt": "Speaker presenting on a dark stage",
+  "w": 899,
+  "h": 1600,
+  "tags": [
+   "speaking",
+   "stage",
+   "presentation"
+  ]
+ },
+ {
+  "file": "confidence/speaker-mic.webp",
+  "group": "confidence",
+  "alt": "Speaker holding a microphone on stage",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "speaking",
+   "microphone",
+   "stage"
+  ]
+ },
+ {
+  "file": "confidence/stage-crowd.webp",
+  "group": "confidence",
+  "alt": "Speaker in front of a large audience",
+  "w": 1080,
+  "h": 1440,
+  "tags": [
+   "stage",
+   "audience",
+   "crowd"
+  ]
+ },
+ {
+  "file": "confidence/networking-laugh.webp",
+  "group": "confidence",
+  "alt": "Man laughing at a networking event",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "networking",
+   "social",
+   "laughing"
+  ]
+ },
+ {
+  "file": "confidence/social-laugh.webp",
+  "group": "confidence",
+  "alt": "Friends laughing over drinks",
+  "w": 1200,
+  "h": 1599,
+  "tags": [
+   "social",
+   "friends",
+   "laughing"
+  ]
+ },
+ {
+  "file": "confidence/suit-portrait.webp",
+  "group": "confidence",
+  "alt": "Man in a tailored navy suit",
+  "w": 901,
+  "h": 1600,
+  "tags": [
+   "suit",
+   "style",
+   "portrait"
+  ]
+ },
+ {
+  "file": "health/salad-dinner.webp",
+  "group": "health",
+  "alt": "Man eating a fresh salad at dinner",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "salad",
+   "healthy eating"
+  ]
+ },
+ {
+  "file": "health/gym-meal.webp",
+  "group": "health",
+  "alt": "Fit man eating a healthy bowl in the gym",
+  "w": 1122,
+  "h": 1402,
+  "tags": [
+   "meal",
+   "gym",
+   "protein"
+  ]
+ },
+ {
+  "file": "health/salad-bowl.webp",
+  "group": "health",
+  "alt": "Man enjoying a colourful salad bowl",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "salad",
+   "healthy eating"
+  ]
+ },
+ {
+  "file": "health/abs-plate.webp",
+  "group": "health",
+  "alt": "Fit man holding a plate of greens",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "nutrition",
+   "fit",
+   "greens"
+  ]
+ },
+ {
+  "file": "health/abs-salad-topdown.webp",
+  "group": "health",
+  "alt": "Top-down view of a salad bowl over abs",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "salad",
+   "fit",
+   "topdown"
+  ]
+ },
+ {
+  "file": "health/water-outdoor.webp",
+  "group": "health",
+  "alt": "Man drinking water after a workout",
+  "w": 893,
+  "h": 1600,
+  "tags": [
+   "hydration",
+   "water"
+  ]
+ },
+ {
+  "file": "health/water-kitchen.webp",
+  "group": "health",
+  "alt": "Man drinking water in a dark kitchen",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "hydration",
+   "kitchen",
+   "morning"
+  ]
+ },
+ {
+  "file": "health/water-sea.webp",
+  "group": "health",
+  "alt": "Man drinking from a bottle by the sea",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "hydration",
+   "outdoor"
+  ]
+ },
+ {
+  "file": "smoothies/green-kale.webp",
+  "group": "smoothies",
+  "alt": "Green smoothie with kale and spinach",
+  "w": 1000,
+  "h": 1500,
+  "tags": [
+   "green",
+   "smoothie",
+   "kale"
+  ]
+ },
+ {
+  "file": "smoothies/green-glass-minimal.webp",
+  "group": "smoothies",
+  "alt": "Green smoothie in a ribbed glass",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "green",
+   "smoothie",
+   "minimal"
+  ]
+ },
+ {
+  "file": "smoothies/green-sunlit.webp",
+  "group": "smoothies",
+  "alt": "Green smoothie with cucumber and lime in sunlight",
+  "w": 1000,
+  "h": 1500,
+  "tags": [
+   "green",
+   "smoothie",
+   "cucumber"
+  ]
+ },
+ {
+  "file": "smoothies/green-pour.webp",
+  "group": "smoothies",
+  "alt": "Pouring a green smoothie into a glass",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "green",
+   "smoothie",
+   "pour"
+  ]
+ },
+ {
+  "file": "smoothies/berry-cup.webp",
+  "group": "smoothies",
+  "alt": "Berry smoothie topped with fresh berries",
+  "w": 1066,
+  "h": 1600,
+  "tags": [
+   "berry",
+   "smoothie"
+  ]
+ },
+ {
+  "file": "smoothies/blueberry-glass.webp",
+  "group": "smoothies",
+  "alt": "Blueberry smoothie with fresh blueberries",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "berry",
+   "blueberry",
+   "smoothie"
+  ]
+ },
+ {
+  "file": "smoothies/purple-glass.webp",
+  "group": "smoothies",
+  "alt": "Purple berry smoothie in a tall glass",
+  "w": 1600,
+  "h": 1600,
+  "tags": [
+   "berry",
+   "smoothie",
+   "clean"
+  ]
+ },
+ {
+  "file": "smoothies/strawberry-glass.webp",
+  "group": "smoothies",
+  "alt": "Strawberry smoothie on white",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "strawberry",
+   "smoothie",
+   "clean"
+  ]
+ },
+ {
+  "file": "smoothies/bowl-berry.webp",
+  "group": "smoothies",
+  "alt": "Berry smoothie bowl with banana and strawberries",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "bowl",
+   "berry",
+   "topdown"
+  ]
+ },
+ {
+  "file": "smoothies/bowl-breakfast.webp",
+  "group": "smoothies",
+  "alt": "Smoothie bowl breakfast with a green juice",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "bowl",
+   "breakfast",
+   "topdown"
+  ]
+ },
+ {
+  "file": "smoothies/mango-tropical.webp",
+  "group": "smoothies",
+  "alt": "Tropical mango smoothie by the palms",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "mango",
+   "tropical",
+   "smoothie"
+  ]
+ },
+ {
+  "file": "smoothies/mango-glass.webp",
+  "group": "smoothies",
+  "alt": "Mango smoothie with fresh mango cubes",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "mango",
+   "tropical",
+   "smoothie"
+  ]
+ },
+ {
+  "file": "fitness/deadlift.webp",
+  "group": "fitness",
+  "alt": "Strong man setting up a heavy deadlift",
+  "w": 1600,
+  "h": 1600,
+  "tags": [
+   "deadlift",
+   "strength",
+   "gym"
+  ]
+ },
+ {
+  "file": "fitness/deadlift-dark.webp",
+  "group": "fitness",
+  "alt": "Deadlift in a dark moody gym",
+  "w": 1122,
+  "h": 1402,
+  "tags": [
+   "deadlift",
+   "dark",
+   "gym"
+  ]
+ },
+ {
+  "file": "fitness/dark-gym.webp",
+  "group": "fitness",
+  "alt": "Man training in a dark gym",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "gym",
+   "dark",
+   "barbell"
+  ]
+ },
+ {
+  "file": "fitness/kettlebell-swing.webp",
+  "group": "fitness",
+  "alt": "Shirtless man training with a kettlebell",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "kettlebell",
+   "training"
+  ]
+ },
+ {
+  "file": "fitness/kettlebell-overhead.webp",
+  "group": "fitness",
+  "alt": "Overhead kettlebell press",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "kettlebell",
+   "overhead",
+   "strength"
+  ]
+ },
+ {
+  "file": "fitness/kettlebell-pushup.webp",
+  "group": "fitness",
+  "alt": "Push-up on kettlebells",
+  "w": 1069,
+  "h": 1600,
+  "tags": [
+   "kettlebell",
+   "pushup"
+  ]
+ },
+ {
+  "file": "fitness/running-sunset.webp",
+  "group": "fitness",
+  "alt": "Man running on a coastal road at sunset",
+  "w": 1211,
+  "h": 1600,
+  "tags": [
+   "running",
+   "cardio",
+   "sunset"
+  ]
+ },
+ {
+  "file": "fitness/calisthenics-bar.webp",
+  "group": "fitness",
+  "alt": "Calisthenics front lever on a bar at sunset",
+  "w": 1527,
+  "h": 1600,
+  "tags": [
+   "calisthenics",
+   "bodyweight"
+  ]
+ },
+ {
+  "file": "fitness/calisthenics-planche.webp",
+  "group": "fitness",
+  "alt": "Planche on parallettes outdoors",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "calisthenics",
+   "planche"
+  ]
+ },
+ {
+  "file": "fitness/pullup-sky.webp",
+  "group": "fitness",
+  "alt": "Pull-up outdoors against the sky",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "calisthenics",
+   "pullup"
+  ]
+ },
+ {
+  "file": "before_after/pair1-before.webp",
+  "group": "before_after",
+  "alt": "Before: mirror selfie, untrained physique",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "before",
+   "mirror"
+  ]
+ },
+ {
+  "file": "before_after/pair1-after.webp",
+  "group": "before_after",
+  "alt": "After: mirror selfie, lean muscular physique",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "after",
+   "mirror"
+  ]
+ },
+ {
+  "file": "before_after/pair2-before.webp",
+  "group": "before_after",
+  "alt": "Before: heavier man standing in a gym",
+  "w": 1280,
+  "h": 1600,
+  "tags": [
+   "before",
+   "gym"
+  ]
+ },
+ {
+  "file": "before_after/pair2-after.webp",
+  "group": "before_after",
+  "alt": "After: fit man standing in a gym",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "after",
+   "gym"
+  ]
+ },
+ {
+  "file": "before_after/pair3-before.webp",
+  "group": "before_after",
+  "alt": "Before: locker room mirror selfie",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "before",
+   "locker room"
+  ]
+ },
+ {
+  "file": "before_after/pair3-after.webp",
+  "group": "before_after",
+  "alt": "After: lean physique in a locker room mirror",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "after",
+   "locker room"
+  ]
+ },
+ {
+  "file": "trips/cairo/landmark.webp",
+  "group": "trips:cairo",
+  "alt": "Giza pyramids at sunset with camels",
+  "w": 893,
+  "h": 1600,
+  "tags": [
+   "cairo",
+   "pyramids",
+   "landmark"
+  ]
+ },
+ {
+  "file": "trips/cairo/city.webp",
+  "group": "trips:cairo",
+  "alt": "Feluccas on the Nile with the Cairo Tower",
+  "w": 1276,
+  "h": 1600,
+  "tags": [
+   "cairo",
+   "nile",
+   "felucca"
+  ]
+ },
+ {
+  "file": "trips/cairo/market.webp",
+  "group": "trips:cairo",
+  "alt": "Lanterns in Khan el-Khalili bazaar",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "cairo",
+   "khan el-khalili",
+   "market"
+  ]
+ },
+ {
+  "file": "trips/cairo/hotel.webp",
+  "group": "trips:cairo",
+  "alt": "Infinity pool with a view of the pyramids",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "cairo",
+   "hotel",
+   "pool"
+  ]
+ },
+ {
+  "file": "trips/cairo/food.webp",
+  "group": "trips:cairo",
+  "alt": "Egyptian koshari",
+  "w": 1024,
+  "h": 1536,
+  "tags": [
+   "cairo",
+   "food",
+   "koshari"
+  ]
+ },
+ {
+  "file": "trips/malaysia/landmark.webp",
+  "group": "trips:malaysia",
+  "alt": "Petronas Twin Towers at night",
+  "w": 1199,
+  "h": 1600,
+  "tags": [
+   "kuala lumpur",
+   "petronas"
+  ]
+ },
+ {
+  "file": "trips/malaysia/city.webp",
+  "group": "trips:malaysia",
+  "alt": "Kuala Lumpur streets at night",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "kuala lumpur",
+   "city",
+   "night"
+  ]
+ },
+ {
+  "file": "trips/malaysia/beach.webp",
+  "group": "trips:malaysia",
+  "alt": "Langkawi beach",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "langkawi",
+   "beach"
+  ]
+ },
+ {
+  "file": "trips/malaysia/hotel.webp",
+  "group": "trips:malaysia",
+  "alt": "Langkawi resort infinity pool",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "langkawi",
+   "hotel",
+   "pool"
+  ]
+ },
+ {
+  "file": "trips/malaysia/food.webp",
+  "group": "trips:malaysia",
+  "alt": "Nasi lemak",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "malaysia",
+   "food",
+   "nasi lemak"
+  ]
+ },
+ {
+  "file": "trips/bali/landmark.webp",
+  "group": "trips:bali",
+  "alt": "Ulun Danu Beratan temple on the lake",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "bali",
+   "temple"
+  ]
+ },
+ {
+  "file": "trips/bali/city.webp",
+  "group": "trips:bali",
+  "alt": "Bali rice terraces",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "bali",
+   "rice terrace"
+  ]
+ },
+ {
+  "file": "trips/bali/hotel.webp",
+  "group": "trips:bali",
+  "alt": "Jungle infinity pool in Bali",
+  "w": 901,
+  "h": 1600,
+  "tags": [
+   "bali",
+   "hotel",
+   "pool"
+  ]
+ },
+ {
+  "file": "trips/bali/food.webp",
+  "group": "trips:bali",
+  "alt": "Smoothie bowl in a Bali cafe",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "bali",
+   "food",
+   "smoothie bowl"
+  ]
+ },
+ {
+  "file": "trips/dubai/landmark.webp",
+  "group": "trips:dubai",
+  "alt": "Burj Khalifa at dusk",
+  "w": 800,
+  "h": 1600,
+  "tags": [
+   "dubai",
+   "burj khalifa"
+  ]
+ },
+ {
+  "file": "trips/dubai/city.webp",
+  "group": "trips:dubai",
+  "alt": "Dubai Marina at night",
+  "w": 1024,
+  "h": 1536,
+  "tags": [
+   "dubai",
+   "marina",
+   "night"
+  ]
+ },
+ {
+  "file": "trips/dubai/hotel.webp",
+  "group": "trips:dubai",
+  "alt": "Rooftop infinity pool facing the Dubai skyline",
+  "w": 1024,
+  "h": 1536,
+  "tags": [
+   "dubai",
+   "hotel",
+   "pool"
+  ]
+ },
+ {
+  "file": "trips/dubai/food.webp",
+  "group": "trips:dubai",
+  "alt": "Arabic breakfast spread",
+  "w": 1315,
+  "h": 1600,
+  "tags": [
+   "dubai",
+   "food",
+   "arabic"
+  ]
+ },
+ {
+  "file": "trips/maldives/landmark.webp",
+  "group": "trips:maldives",
+  "alt": "Overwater villa in the Maldives",
+  "w": 893,
+  "h": 1600,
+  "tags": [
+   "maldives",
+   "overwater villa"
+  ]
+ },
+ {
+  "file": "trips/maldives/city.webp",
+  "group": "trips:maldives",
+  "alt": "Maldives island beach from above",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "maldives",
+   "beach",
+   "aerial"
+  ]
+ },
+ {
+  "file": "trips/maldives/hotel.webp",
+  "group": "trips:maldives",
+  "alt": "Overwater villa bedroom with a glass floor",
+  "w": 893,
+  "h": 1600,
+  "tags": [
+   "maldives",
+   "hotel",
+   "villa"
+  ]
+ },
+ {
+  "file": "trips/maldives/food.webp",
+  "group": "trips:maldives",
+  "alt": "Seafood dinner at sunset",
+  "w": 1284,
+  "h": 1600,
+  "tags": [
+   "maldives",
+   "food",
+   "seafood"
+  ]
+ },
+ {
+  "file": "trips/morocco/landmark.webp",
+  "group": "trips:morocco",
+  "alt": "Koutoubia Mosque in Marrakech",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "marrakech",
+   "koutoubia"
+  ]
+ },
+ {
+  "file": "trips/morocco/city.webp",
+  "group": "trips:morocco",
+  "alt": "Jemaa el-Fna square at dusk",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "marrakech",
+   "jemaa el-fna"
+  ]
+ },
+ {
+  "file": "trips/morocco/hotel.webp",
+  "group": "trips:morocco",
+  "alt": "Riad courtyard pool in Marrakech",
+  "w": 1024,
+  "h": 1536,
+  "tags": [
+   "marrakech",
+   "riad",
+   "pool"
+  ]
+ },
+ {
+  "file": "trips/morocco/food.webp",
+  "group": "trips:morocco",
+  "alt": "Moroccan tagine",
+  "w": 1024,
+  "h": 1536,
+  "tags": [
+   "morocco",
+   "food",
+   "tagine"
+  ]
+ },
+ {
+  "file": "trips/thailand/landmark.webp",
+  "group": "trips:thailand",
+  "alt": "Phi Phi Islands bay",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "phuket",
+   "phi phi"
+  ]
+ },
+ {
+  "file": "trips/thailand/city.webp",
+  "group": "trips:thailand",
+  "alt": "Phuket Old Town street",
+  "w": 1238,
+  "h": 1600,
+  "tags": [
+   "phuket",
+   "old town"
+  ]
+ },
+ {
+  "file": "trips/thailand/hotel.webp",
+  "group": "trips:thailand",
+  "alt": "Resort pool in Phuket",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "phuket",
+   "hotel",
+   "pool"
+  ]
+ },
+ {
+  "file": "trips/thailand/food.webp",
+  "group": "trips:thailand",
+  "alt": "Pad thai",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "thailand",
+   "food",
+   "pad thai"
+  ]
+ },
+ {
+  "file": "trips/japan/landmark.webp",
+  "group": "trips:japan",
+  "alt": "Yasaka Pagoda in Kyoto at dusk",
+  "w": 1066,
+  "h": 1600,
+  "tags": [
+   "kyoto",
+   "pagoda"
+  ]
+ },
+ {
+  "file": "trips/japan/city.webp",
+  "group": "trips:japan",
+  "alt": "Arashiyama bamboo forest",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "kyoto",
+   "bamboo"
+  ]
+ },
+ {
+  "file": "trips/japan/hotel.webp",
+  "group": "trips:japan",
+  "alt": "Ryokan room with a mountain view",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "kyoto",
+   "ryokan",
+   "hotel"
+  ]
+ },
+ {
+  "file": "trips/japan/food.webp",
+  "group": "trips:japan",
+  "alt": "Ramen and sushi",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "japan",
+   "food",
+   "ramen"
+  ]
+ },
+ {
+  "file": "trips/italy/landmark.webp",
+  "group": "trips:italy",
+  "alt": "Positano on the Amalfi Coast",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "amalfi",
+   "positano"
+  ]
+ },
+ {
+  "file": "trips/italy/city.webp",
+  "group": "trips:italy",
+  "alt": "Amalfi lemon street",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "amalfi",
+   "street",
+   "lemons"
+  ]
+ },
+ {
+  "file": "trips/italy/ravello.webp",
+  "group": "trips:italy",
+  "alt": "Terrace of Infinity in Ravello",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "amalfi",
+   "ravello"
+  ]
+ },
+ {
+  "file": "trips/italy/hotel.webp",
+  "group": "trips:italy",
+  "alt": "Cliffside hotel infinity pool on the Amalfi Coast",
+  "w": 1195,
+  "h": 1600,
+  "tags": [
+   "amalfi",
+   "hotel",
+   "pool"
+  ]
+ },
+ {
+  "file": "trips/italy/food.webp",
+  "group": "trips:italy",
+  "alt": "Spaghetti alle vongole by the sea",
+  "w": 1003,
+  "h": 1215,
+  "tags": [
+   "italy",
+   "food",
+   "pasta"
+  ]
+ },
+ {
+  "file": "trips/turkey/landmark.webp",
+  "group": "trips:turkey",
+  "alt": "Hot air balloons over Cappadocia",
+  "w": 1132,
+  "h": 1600,
+  "tags": [
+   "cappadocia",
+   "balloons"
+  ]
+ },
+ {
+  "file": "trips/turkey/city.webp",
+  "group": "trips:turkey",
+  "alt": "Goreme town at sunrise with balloons",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "cappadocia",
+   "goreme"
+  ]
+ },
+ {
+  "file": "trips/turkey/hotel.webp",
+  "group": "trips:turkey",
+  "alt": "Cave hotel pool in Cappadocia",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "cappadocia",
+   "hotel",
+   "pool"
+  ]
+ },
+ {
+  "file": "trips/turkey/food.webp",
+  "group": "trips:turkey",
+  "alt": "Turkish breakfast with a Cappadocia view",
+  "w": 1080,
+  "h": 1350,
+  "tags": [
+   "turkey",
+   "food",
+   "breakfast"
+  ]
+ },
+ {
+  "file": "trip_features/hotel-room.webp",
+  "group": "trip_features",
+  "alt": "Luxury hotel suite",
+  "w": 935,
+  "h": 1600,
+  "tags": [
+   "hotel",
+   "room",
+   "luxury"
+  ]
+ },
+ {
+  "file": "trip_features/breakfast.webp",
+  "group": "trip_features",
+  "alt": "Room-service breakfast tray",
+  "w": 1200,
+  "h": 1600,
+  "tags": [
+   "breakfast",
+   "room service"
+  ]
+ },
+ {
+  "file": "trip_features/tour-guide.webp",
+  "group": "trip_features",
+  "alt": "Tour guide leading a group",
+  "w": 1067,
+  "h": 1600,
+  "tags": [
+   "tour",
+   "guide",
+   "group"
+  ]
+ },
+ {
+  "file": "trip_features/airport-transfer.webp",
+  "group": "trip_features",
+  "alt": "Chauffeur and black sedan at the airport",
+  "w": 1600,
+  "h": 1067,
+  "tags": [
+   "transfer",
+   "airport",
+   "chauffeur"
+  ]
+ },
+ {
+  "file": "trip_features/desert-safari.webp",
+  "group": "trip_features",
+  "alt": "4x4 desert safari at sunset",
+  "w": 1600,
+  "h": 900,
+  "tags": [
+   "desert",
+   "safari",
+   "4x4"
+  ]
+ },
+ {
+  "file": "trip_features/yacht.webp",
+  "group": "trip_features",
+  "alt": "Private yacht deck at sunset",
+  "w": 900,
+  "h": 1600,
+  "tags": [
+   "yacht",
+   "sea",
+   "luxury"
+  ]
+ },
+ {
+  "file": "ingredients/banana.webp",
+  "group": "ingredients",
+  "alt": "Banana bunch",
+  "w": 1000,
+  "h": 787,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/banana.png",
+  "group": "ingredients",
+  "alt": "Banana bunch",
+  "w": 800,
+  "h": 630,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/strawberry.webp",
+  "group": "ingredients",
+  "alt": "Strawberry",
+  "w": 671,
+  "h": 952,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/strawberry.png",
+  "group": "ingredients",
+  "alt": "Strawberry",
+  "w": 564,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/blueberries.webp",
+  "group": "ingredients",
+  "alt": "Blueberries",
+  "w": 865,
+  "h": 747,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/blueberries.png",
+  "group": "ingredients",
+  "alt": "Blueberries",
+  "w": 800,
+  "h": 691,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/spinach.webp",
+  "group": "ingredients",
+  "alt": "Spinach leaves",
+  "w": 692,
+  "h": 947,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/spinach.png",
+  "group": "ingredients",
+  "alt": "Spinach leaves",
+  "w": 585,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/kale.webp",
+  "group": "ingredients",
+  "alt": "Kale leaf",
+  "w": 616,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/kale.png",
+  "group": "ingredients",
+  "alt": "Kale leaf",
+  "w": 493,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/mango.webp",
+  "group": "ingredients",
+  "alt": "Mango",
+  "w": 705,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/mango.png",
+  "group": "ingredients",
+  "alt": "Mango",
+  "w": 564,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/avocado.webp",
+  "group": "ingredients",
+  "alt": "Avocado half",
+  "w": 675,
+  "h": 691,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/avocado.png",
+  "group": "ingredients",
+  "alt": "Avocado half",
+  "w": 675,
+  "h": 691,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/pineapple.webp",
+  "group": "ingredients",
+  "alt": "Pineapple",
+  "w": 467,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/pineapple.png",
+  "group": "ingredients",
+  "alt": "Pineapple",
+  "w": 374,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/oats.webp",
+  "group": "ingredients",
+  "alt": "Bowl of oats",
+  "w": 887,
+  "h": 907,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/oats.png",
+  "group": "ingredients",
+  "alt": "Bowl of oats",
+  "w": 782,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/peanut-butter.webp",
+  "group": "ingredients",
+  "alt": "Spoon of peanut butter",
+  "w": 474,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/peanut-butter.png",
+  "group": "ingredients",
+  "alt": "Spoon of peanut butter",
+  "w": 379,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/protein-scoop.webp",
+  "group": "ingredients",
+  "alt": "Scoop of protein powder",
+  "w": 1000,
+  "h": 683,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/protein-scoop.png",
+  "group": "ingredients",
+  "alt": "Scoop of protein powder",
+  "w": 800,
+  "h": 546,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/almond-milk.webp",
+  "group": "ingredients",
+  "alt": "Bottle of almond milk",
+  "w": 287,
+  "h": 839,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/almond-milk.png",
+  "group": "ingredients",
+  "alt": "Bottle of almond milk",
+  "w": 274,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/chia-seeds.webp",
+  "group": "ingredients",
+  "alt": "Bowl of chia seeds",
+  "w": 962,
+  "h": 954,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/chia-seeds.png",
+  "group": "ingredients",
+  "alt": "Bowl of chia seeds",
+  "w": 800,
+  "h": 793,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/honey.webp",
+  "group": "ingredients",
+  "alt": "Honey jar with dipper",
+  "w": 430,
+  "h": 571,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "ingredients/honey.png",
+  "group": "ingredients",
+  "alt": "Honey jar with dipper",
+  "w": 430,
+  "h": 571,
+  "tags": [
+   "cutout",
+   "transparent",
+   "ingredients"
+  ]
+ },
+ {
+  "file": "shop/shaker.webp",
+  "group": "shop",
+  "alt": "Shaker bottle",
+  "w": 440,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/shaker.png",
+  "group": "shop",
+  "alt": "Shaker bottle",
+  "w": 352,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/protein-tub.webp",
+  "group": "shop",
+  "alt": "Protein tub",
+  "w": 593,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/protein-tub.png",
+  "group": "shop",
+  "alt": "Protein tub",
+  "w": 474,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/pre-workout.webp",
+  "group": "shop",
+  "alt": "Pre-workout tub",
+  "w": 490,
+  "h": 548,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/pre-workout.png",
+  "group": "shop",
+  "alt": "Pre-workout tub",
+  "w": 490,
+  "h": 548,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/creatine.webp",
+  "group": "shop",
+  "alt": "Creatine jar",
+  "w": 657,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/creatine.png",
+  "group": "shop",
+  "alt": "Creatine jar",
+  "w": 526,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/resistance-bands.webp",
+  "group": "shop",
+  "alt": "Resistance bands set",
+  "w": 970,
+  "h": 432,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/resistance-bands.png",
+  "group": "shop",
+  "alt": "Resistance bands set",
+  "w": 800,
+  "h": 356,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/kettlebell.webp",
+  "group": "shop",
+  "alt": "Kettlebell",
+  "w": 478,
+  "h": 635,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/kettlebell.png",
+  "group": "shop",
+  "alt": "Kettlebell",
+  "w": 478,
+  "h": 635,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/dumbbells.webp",
+  "group": "shop",
+  "alt": "Pair of dumbbells",
+  "w": 914,
+  "h": 707,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/dumbbells.png",
+  "group": "shop",
+  "alt": "Pair of dumbbells",
+  "w": 800,
+  "h": 619,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/yoga-mat.webp",
+  "group": "shop",
+  "alt": "Rolled yoga mat",
+  "w": 1000,
+  "h": 773,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/yoga-mat.png",
+  "group": "shop",
+  "alt": "Rolled yoga mat",
+  "w": 800,
+  "h": 618,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/foam-roller.webp",
+  "group": "shop",
+  "alt": "Foam roller",
+  "w": 923,
+  "h": 564,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/foam-roller.png",
+  "group": "shop",
+  "alt": "Foam roller",
+  "w": 800,
+  "h": 489,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/jump-rope.webp",
+  "group": "shop",
+  "alt": "Jump rope",
+  "w": 789,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/jump-rope.png",
+  "group": "shop",
+  "alt": "Jump rope",
+  "w": 631,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/gym-bag.webp",
+  "group": "shop",
+  "alt": "Gym bag",
+  "w": 718,
+  "h": 502,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/gym-bag.png",
+  "group": "shop",
+  "alt": "Gym bag",
+  "w": 718,
+  "h": 502,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/water-bottle.webp",
+  "group": "shop",
+  "alt": "Steel water bottle",
+  "w": 313,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/water-bottle.png",
+  "group": "shop",
+  "alt": "Steel water bottle",
+  "w": 250,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/smart-watch.webp",
+  "group": "shop",
+  "alt": "Smart watch",
+  "w": 492,
+  "h": 575,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/smart-watch.png",
+  "group": "shop",
+  "alt": "Smart watch",
+  "w": 492,
+  "h": 575,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/earbuds.webp",
+  "group": "shop",
+  "alt": "Wireless earbuds",
+  "w": 942,
+  "h": 742,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/earbuds.png",
+  "group": "shop",
+  "alt": "Wireless earbuds",
+  "w": 800,
+  "h": 630,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/hoodie.webp",
+  "group": "shop",
+  "alt": "Black hoodie",
+  "w": 762,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/hoodie.png",
+  "group": "shop",
+  "alt": "Black hoodie",
+  "w": 610,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/t-shirt.webp",
+  "group": "shop",
+  "alt": "White t-shirt",
+  "w": 879,
+  "h": 934,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/t-shirt.png",
+  "group": "shop",
+  "alt": "White t-shirt",
+  "w": 753,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/joggers.webp",
+  "group": "shop",
+  "alt": "Grey joggers",
+  "w": 454,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/joggers.png",
+  "group": "shop",
+  "alt": "Grey joggers",
+  "w": 363,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/cap.webp",
+  "group": "shop",
+  "alt": "Black cap",
+  "w": 1000,
+  "h": 676,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/cap.png",
+  "group": "shop",
+  "alt": "Black cap",
+  "w": 800,
+  "h": 541,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/journal.webp",
+  "group": "shop",
+  "alt": "Leather journal",
+  "w": 626,
+  "h": 856,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/journal.png",
+  "group": "shop",
+  "alt": "Leather journal",
+  "w": 585,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/planner.webp",
+  "group": "shop",
+  "alt": "Planner",
+  "w": 537,
+  "h": 851,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/planner.png",
+  "group": "shop",
+  "alt": "Planner",
+  "w": 505,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/books.webp",
+  "group": "shop",
+  "alt": "Stack of books",
+  "w": 551,
+  "h": 484,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/books.png",
+  "group": "shop",
+  "alt": "Stack of books",
+  "w": 551,
+  "h": 484,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/blender.webp",
+  "group": "shop",
+  "alt": "Personal blender",
+  "w": 372,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/blender.png",
+  "group": "shop",
+  "alt": "Personal blender",
+  "w": 298,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/smoothie-cup.webp",
+  "group": "shop",
+  "alt": "Smoothie cup with straw",
+  "w": 470,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/smoothie-cup.png",
+  "group": "shop",
+  "alt": "Smoothie cup with straw",
+  "w": 376,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/vitamins.webp",
+  "group": "shop",
+  "alt": "Vitamins bottle",
+  "w": 524,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/vitamins.png",
+  "group": "shop",
+  "alt": "Vitamins bottle",
+  "w": 419,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/omega-3.webp",
+  "group": "shop",
+  "alt": "Omega-3 bottles",
+  "w": 201,
+  "h": 393,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/omega-3.png",
+  "group": "shop",
+  "alt": "Omega-3 bottles",
+  "w": 201,
+  "h": 393,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/greens-powder.webp",
+  "group": "shop",
+  "alt": "Bowl of greens superfood powder",
+  "w": 997,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/greens-powder.png",
+  "group": "shop",
+  "alt": "Bowl of greens superfood powder",
+  "w": 798,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/collagen.webp",
+  "group": "shop",
+  "alt": "Collagen pouch",
+  "w": 597,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/collagen.png",
+  "group": "shop",
+  "alt": "Collagen pouch",
+  "w": 478,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/massage-gun.webp",
+  "group": "shop",
+  "alt": "Massage gun",
+  "w": 525,
+  "h": 599,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/massage-gun.png",
+  "group": "shop",
+  "alt": "Massage gun",
+  "w": 525,
+  "h": 599,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/posture-corrector.webp",
+  "group": "shop",
+  "alt": "Posture corrector",
+  "w": 940,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/posture-corrector.png",
+  "group": "shop",
+  "alt": "Posture corrector",
+  "w": 752,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/ab-roller.webp",
+  "group": "shop",
+  "alt": "Ab roller",
+  "w": 865,
+  "h": 794,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/ab-roller.png",
+  "group": "shop",
+  "alt": "Ab roller",
+  "w": 800,
+  "h": 734,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/pull-up-bar.webp",
+  "group": "shop",
+  "alt": "Pull-up bar",
+  "w": 988,
+  "h": 410,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/pull-up-bar.png",
+  "group": "shop",
+  "alt": "Pull-up bar",
+  "w": 800,
+  "h": 332,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/gym-gloves.webp",
+  "group": "shop",
+  "alt": "Gym gloves",
+  "w": 500,
+  "h": 686,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/gym-gloves.png",
+  "group": "shop",
+  "alt": "Gym gloves",
+  "w": 500,
+  "h": 686,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/sunglasses.webp",
+  "group": "shop",
+  "alt": "Sunglasses",
+  "w": 816,
+  "h": 286,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/sunglasses.png",
+  "group": "shop",
+  "alt": "Sunglasses",
+  "w": 800,
+  "h": 280,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/backpack.webp",
+  "group": "shop",
+  "alt": "Backpack",
+  "w": 766,
+  "h": 1000,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/backpack.png",
+  "group": "shop",
+  "alt": "Backpack",
+  "w": 613,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/travel-pillow.webp",
+  "group": "shop",
+  "alt": "Travel pillow",
+  "w": 1000,
+  "h": 964,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/travel-pillow.png",
+  "group": "shop",
+  "alt": "Travel pillow",
+  "w": 800,
+  "h": 771,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/suitcase.webp",
+  "group": "shop",
+  "alt": "Suitcase",
+  "w": 336,
+  "h": 691,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/suitcase.png",
+  "group": "shop",
+  "alt": "Suitcase",
+  "w": 336,
+  "h": 691,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/meditation-cushion.webp",
+  "group": "shop",
+  "alt": "Meditation cushion",
+  "w": 965,
+  "h": 981,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/meditation-cushion.png",
+  "group": "shop",
+  "alt": "Meditation cushion",
+  "w": 787,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/candle.webp",
+  "group": "shop",
+  "alt": "Candle",
+  "w": 623,
+  "h": 847,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/candle.png",
+  "group": "shop",
+  "alt": "Candle",
+  "w": 588,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/tea-tin.webp",
+  "group": "shop",
+  "alt": "Tea tin",
+  "w": 450,
+  "h": 514,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/tea-tin.png",
+  "group": "shop",
+  "alt": "Tea tin",
+  "w": 450,
+  "h": 514,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/coffee-bag.webp",
+  "group": "shop",
+  "alt": "Coffee bag",
+  "w": 543,
+  "h": 864,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ },
+ {
+  "file": "shop/coffee-bag.png",
+  "group": "shop",
+  "alt": "Coffee bag",
+  "w": 503,
+  "h": 800,
+  "tags": [
+   "cutout",
+   "transparent",
+   "shop"
+  ]
+ }
+]

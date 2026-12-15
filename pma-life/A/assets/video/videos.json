@@ -1,0 +1,314 @@
+[
+ {
+  "file": "video/01-time-vs-priority.mp4",
+  "poster": "video/01-time-vs-priority.jpg",
+  "title": "Time is your life",
+  "pillar": "mindset",
+  "id": "01-time-vs-priority"
+ },
+ {
+  "file": "video/02-i-nearly-died.mp4",
+  "poster": "video/02-i-nearly-died.jpg",
+  "title": "What nearly dying taught me",
+  "pillar": "mindset",
+  "id": "02-i-nearly-died"
+ },
+ {
+  "file": "video/04-potential-dangerous.mp4",
+  "poster": "video/04-potential-dangerous.jpg",
+  "title": "Your potential is dangerous",
+  "pillar": "mindset",
+  "id": "04-potential-dangerous"
+ },
+ {
+  "file": "video/05-not-a-bad-person.mp4",
+  "poster": "video/05-not-a-bad-person.jpg",
+  "title": "Not everyone who hurts you is bad",
+  "pillar": "mindset",
+  "id": "05-not-a-bad-person"
+ },
+ {
+  "file": "video/06-you-cant-save-everyone.mp4",
+  "poster": "video/06-you-cant-save-everyone.jpg",
+  "title": "You can't save everyone",
+  "pillar": "mindset",
+  "id": "06-you-cant-save-everyone"
+ },
+ {
+  "file": "video/07-success-worse-person.mp4",
+  "poster": "video/07-success-worse-person.jpg",
+  "title": "Success made me a worse person",
+  "pillar": "business",
+  "id": "07-success-worse-person"
+ },
+ {
+  "file": "video/08-no-closure.mp4",
+  "poster": "video/08-no-closure.jpg",
+  "title": "You may never get closure",
+  "pillar": "mindset",
+  "id": "08-no-closure"
+ },
+ {
+  "file": "video/09-busy-is-not-a-flex.mp4",
+  "poster": "video/09-busy-is-not-a-flex.jpg",
+  "title": "Busy is not a flex",
+  "pillar": "business",
+  "id": "09-busy-is-not-a-flex"
+ },
+ {
+  "file": "video/10-restore-your-life.mp4",
+  "poster": "video/10-restore-your-life.jpg",
+  "title": "Rebuild the life you have",
+  "pillar": "mindset",
+  "id": "10-restore-your-life"
+ },
+ {
+  "file": "video/11-later.mp4",
+  "poster": "video/11-later.jpg",
+  "title": "Stop leaving it for later",
+  "pillar": "mindset",
+  "id": "11-later"
+ },
+ {
+  "file": "video/11b-sold-then.mp4",
+  "poster": "video/11b-sold-then.jpg",
+  "title": "He sold, then ran out of time",
+  "pillar": "mindset",
+  "id": "11b-sold-then"
+ },
+ {
+  "file": "video/13-children-learn-behaviour.mp4",
+  "poster": "video/13-children-learn-behaviour.jpg",
+  "title": "Children copy what you do",
+  "pillar": "mindset",
+  "id": "13-children-learn-behaviour"
+ },
+ {
+  "file": "video/14-confidence-after-action.mp4",
+  "poster": "video/14-confidence-after-action.jpg",
+  "title": "Confidence comes after action",
+  "pillar": "confidence",
+  "id": "14-confidence-after-action"
+ },
+ {
+  "file": "video/15-whose-life.mp4",
+  "poster": "video/15-whose-life.jpg",
+  "title": "Whose life are you living?",
+  "pillar": "mindset",
+  "id": "15-whose-life"
+ },
+ {
+  "file": "video/16-running-out-of-time.mp4",
+  "poster": "video/16-running-out-of-time.jpg",
+  "title": "Running out of time",
+  "pillar": "mindset",
+  "id": "16-running-out-of-time"
+ },
+ {
+  "file": "video/17-no-user-manual.mp4",
+  "poster": "video/17-no-user-manual.jpg",
+  "title": "Life has no user manual",
+  "pillar": "mindset",
+  "id": "17-no-user-manual"
+ },
+ {
+  "file": "video/18-winning-business-losing-life.mp4",
+  "poster": "video/18-winning-business-losing-life.jpg",
+  "title": "Winning in business, losing at life",
+  "pillar": "business",
+  "id": "18-winning-business-losing-life"
+ },
+ {
+  "file": "video/19-just-work-harder.mp4",
+  "poster": "video/19-just-work-harder.jpg",
+  "title": "\"Just work harder\"",
+  "pillar": "business",
+  "id": "19-just-work-harder"
+ },
+ {
+  "file": "video/21-sharpen-the-saw.mp4",
+  "poster": "video/21-sharpen-the-saw.jpg",
+  "title": "Work smarter: sharpen the saw",
+  "pillar": "business",
+  "id": "21-sharpen-the-saw"
+ },
+ {
+  "file": "video/22-write-your-eulogy.mp4",
+  "poster": "video/22-write-your-eulogy.jpg",
+  "title": "Write your eulogy",
+  "pillar": "mindset",
+  "id": "22-write-your-eulogy"
+ },
+ {
+  "file": "video/03-the-day-i-nearly-died.mp4",
+  "poster": "video/03-the-day-i-nearly-died.jpg",
+  "title": "The day I nearly died",
+  "pillar": "health",
+  "id": "03-the-day-i-nearly-died"
+ },
+ {
+  "file": "video/matt-business-1.mp4",
+  "poster": "video/matt-business-1.jpg",
+  "title": "Matt by the water in a navy blazer",
+  "pillar": "business",
+  "id": "matt-business-1",
+  "kind": "broll",
+  "source": "IMG_2286.MOV@0.8s",
+  "audio": true,
+  "orientation": "vertical"
+ },
+ {
+  "file": "video/matt-business-2.mp4",
+  "poster": "video/matt-business-2.jpg",
+  "title": "The thinker: Matt in a blue blazer",
+  "pillar": "business",
+  "id": "matt-business-2",
+  "kind": "broll",
+  "source": "IMG_2288.MOV@1.0s",
+  "audio": true,
+  "orientation": "vertical"
+ },
+ {
+  "file": "video/matt-business-3.mp4",
+  "poster": "video/matt-business-3.jpg",
+  "title": "Matt in a blue blazer outside the office",
+  "pillar": "business",
+  "id": "matt-business-3",
+  "kind": "broll",
+  "source": "IMG_2287.MOV@4.0s",
+  "audio": true,
+  "orientation": "vertical"
+ },
+ {
+  "file": "video/matt-business-4.mp4",
+  "poster": "video/matt-business-4.jpg",
+  "title": "Matt at his desk planning the year",
+  "pillar": "business",
+  "id": "matt-business-4",
+  "kind": "broll",
+  "source": "IMG_1801.MOV@15.0s",
+  "audio": true,
+  "orientation": "vertical"
+ },
+ {
+  "file": "video/matt-confidence-1.mp4",
+  "poster": "video/matt-confidence-1.jpg",
+  "title": "Matt in a white shirt, dark luxury interior",
+  "pillar": "confidence",
+  "id": "matt-confidence-1",
+  "kind": "broll",
+  "source": "IMG_2278.MOV@1.0s",
+  "audio": true,
+  "orientation": "vertical"
+ },
+ {
+  "file": "video/matt-confidence-2.mp4",
+  "poster": "video/matt-confidence-2.jpg",
+  "title": "Matt in the walk-in wardrobe",
+  "pillar": "confidence",
+  "id": "matt-confidence-2",
+  "kind": "broll",
+  "source": "IMG_2279.MOV@3.0s",
+  "audio": true,
+  "orientation": "vertical"
+ },
+ {
+  "file": "video/matt-health-1.mp4",
+  "poster": "video/matt-health-1.jpg",
+  "title": "Pouring a berry smoothie",
+  "pillar": "health",
+  "id": "matt-health-1",
+  "kind": "broll",
+  "source": "IMG_2236.MOV@0.5s",
+  "audio": true,
+  "orientation": "vertical"
+ },
+ {
+  "file": "video/matt-health-2.mp4",
+  "poster": "video/matt-health-2.jpg",
+  "title": "Building a smoothie at the blender",
+  "pillar": "health",
+  "id": "matt-health-2",
+  "kind": "broll",
+  "source": "IMG_2234.MOV@70.0s",
+  "audio": true,
+  "orientation": "vertical"
+ },
+ {
+  "file": "video/matt-health-3.mp4",
+  "poster": "video/matt-health-3.jpg",
+  "title": "Matt walks into his kitchen",
+  "pillar": "health",
+  "id": "matt-health-3",
+  "kind": "broll",
+  "source": "IMG_2232.MOV@0.3s",
+  "audio": true,
+  "orientation": "vertical"
+ },
+ {
+  "file": "video/matt-travel-1.mp4",
+  "poster": "video/matt-travel-1.jpg",
+  "title": "Smiling in Westminster, London",
+  "pillar": "travel",
+  "id": "matt-travel-1",
+  "kind": "broll",
+  "source": "IMG_2079.MOV@0.3s",
+  "audio": true,
+  "orientation": "vertical"
+ },
+ {
+  "file": "video/matt-travel-2.mp4",
+  "poster": "video/matt-travel-2.jpg",
+  "title": "Matt by the Palace of Westminster",
+  "pillar": "travel",
+  "id": "matt-travel-2",
+  "kind": "broll",
+  "source": "IMG_2081.MOV@2.0s",
+  "audio": true,
+  "orientation": "vertical"
+ },
+ {
+  "file": "video/matt-mindset-1.mp4",
+  "poster": "video/matt-mindset-1.jpg",
+  "title": "Morning thoughts from the car",
+  "pillar": "mindset",
+  "id": "matt-mindset-1",
+  "kind": "broll",
+  "source": "IMG_2146.MOV@3.0s",
+  "audio": true,
+  "orientation": "vertical"
+ },
+ {
+  "file": "video/matt-mindset-2.mp4",
+  "poster": "video/matt-mindset-2.jpg",
+  "title": "Quiet talk at home",
+  "pillar": "mindset",
+  "id": "matt-mindset-2",
+  "kind": "broll",
+  "source": "IMG_2301.MOV@1.0s",
+  "audio": true,
+  "orientation": "vertical"
+ },
+ {
+  "file": "video/matt-fitness-1.mp4",
+  "poster": "video/matt-fitness-1.jpg",
+  "title": "Kicks on a studio shoot",
+  "pillar": "fitness",
+  "id": "matt-fitness-1",
+  "kind": "broll",
+  "source": "v09044050000c0op8ir00sl7jiv12cgg.mp4@2.0s",
+  "audio": false,
+  "orientation": "landscape"
+ },
+ {
+  "file": "video/matt-fitness-2.mp4",
+  "poster": "video/matt-fitness-2.jpg",
+  "title": "Matt in the gym",
+  "pillar": "fitness",
+  "id": "matt-fitness-2",
+  "kind": "broll",
+  "source": "IMG_1866.MOV@3.0s",
+  "audio": true,
+  "orientation": "vertical"
+ }
+]

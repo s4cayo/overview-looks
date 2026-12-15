@@ -1,0 +1,120 @@
+/* PMA Life · Variation E "Bento" - inner pages.
+   Loaded last. Turns every top-level block of the topic, trips, shop and community pages into a tile on the stone
+   canvas (same corners, gaps and shadows as the home grid), splits heroes into side-by-side tiles and pairs small
+   blocks two-up on desktop. The section scripts are untouched; this file only re-dresses them. */
+
+/* ---------- page canvas ---------- */
+.ve .view:not(.r-home){padding:8px var(--pad) 0;max-width:calc(var(--max) + 2 * var(--pad));margin:0 auto;
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+.ve .view:not(.r-home)>*{grid-column:1/-1}
+.ve .view:not(.r-home) .wrap{max-width:none}
+.ve .view .c-root{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+.ve .view .c-root>*{grid-column:1/-1}
+
+/* ---------- every content block is a tile ---------- */
+.ve .p-band,.ve .t-featured,.ve .t-all,.ve .t-how,.ve .t-cta,.ve .t-gal,.ve .t-itin,.ve .t-incx,.ve .t-dates,.ve .t-more,
+.ve .s-sec,.ve .c-root>.band,.ve .s-blk,.ve .s-cartpg,.ve .s-cwrap,.ve .t-eq,.ve .t-ty{
+  background:#fff;border-radius:var(--r)!important;box-shadow:var(--sh);margin:0 0 var(--gap)!important;
+  padding:clamp(28px,4vw,52px) clamp(20px,3.6vw,48px)!important;overflow:hidden;position:relative}
+.ve .p-band .wrap,.ve .t-featured>.wrap,.ve .t-all>.wrap,.ve .s-sec .wrap{padding-left:0!important;padding-right:0!important}
+/* tile tints for rhythm (stone canvas, white, sand, mint) */
+.ve .p-revband,.ve .t-how,.ve .s-matt{background:var(--sand)}
+.ve .p-joinband,.ve .t-cta,.ve .c-root>.band.c-plans{background:var(--mint)}
+.ve .s-allband{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.ve .s-allband h2{color:#fff}.ve .s-allband p{color:rgba(255,255,255,.7)}.ve .s-allband .btn{background:var(--lime);color:var(--ink)}
+/* two-up pairs on desktop */
+@media(min-width:1000px){
+  .ve .view .p-revband{grid-column:1/span 5}.ve .view .p-joinband{grid-column:6/-1}
+  .ve .view .t-how{grid-column:1/span 7}.ve .view .t-cta{grid-column:8/-1;display:flex;align-items:center}
+  .ve .view .s-matt{grid-column:1/span 8}.ve .view .s-allband{grid-column:9/-1;align-self:stretch;margin-bottom:var(--gap)!important}
+  .ve .view .p-revband,.ve .view .p-joinband,.ve .view .t-how,.ve .view .t-cta{align-self:stretch}
+  .ve .view .t-cta .t-ctabox{flex-direction:column!important;align-items:flex-start!important;text-align:left}
+}
+.ve .t-cta .t-ctabox{background:transparent!important;box-shadow:none!important;padding:0!important;border:0!important}
+
+/* ---------- heroes: split into tiles ---------- */
+/* topic pages: text tile (ink) + photo tile */
+.ve .p-hero{padding:0!important;margin:0 0 var(--gap);min-height:0!important;background:none!important;overflow:visible}
+.ve .p-hero .p-hbg,.ve .p-hero .p-hshade,.ve .p-hero .p-hglow{display:none}
+.ve .p-hin{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;gap:var(--gap)!important;align-items:stretch!important;max-width:none!important}
+.ve .p-htext{background:var(--ink);color:#fff;border-radius:var(--r);padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--sh);min-height:clamp(380px,44vw,560px)}
+.ve .p-htext h1,.ve .p-htitle{color:#fff!important}.ve .p-htext .p-lead{color:rgba(255,255,255,.72)!important}
+.ve .p-htext .acc,.ve .p-htitle .acc,.ve .p-htitle em{color:var(--lime)!important}
+.ve .p-hero .btn:not(.ghost){background:var(--lime)!important;color:var(--ink)!important}
+.ve .p-hero .p-link{color:#fff!important}
+.ve .p-hero .p-hcta{margin-bottom:0!important}
+.ve .p-hpic{margin:0;border-radius:var(--r)!important;overflow:hidden;box-shadow:var(--sh);height:auto!important;aspect-ratio:auto!important}
+.ve .p-hpic img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.ve .p-kick,.ve .kicker{border-radius:6px!important;box-shadow:none!important}
+.ve .p-htext .p-kick{background:var(--lime)!important;color:var(--ink)!important}
+/* sub-navigation: a slim tile bar */
+.ve .p-subnav{top:76px;margin:0 0 var(--gap);background:#fff!important;border:0!important;border-radius:14px;box-shadow:var(--sh);backdrop-filter:none!important}
+.ve .p-subin{padding:0 18px!important;max-width:none}
+
+/* trips: copy tile + pop-out tile */
+.ve .t-hero-main{margin:0 0 var(--gap)!important;border-radius:var(--r)!important;background:var(--sand)!important;min-height:0!important;padding:clamp(20px,3vw,32px)!important;box-shadow:var(--sh)}
+.ve .t-hero-main .t-hover{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--gap);align-items:stretch;padding:0!important;min-height:0!important}
+.ve .t-hero-main .t-hcopy{order:-1;background:#fff;border-radius:16px;padding:clamp(24px,3.6vw,48px);display:flex;flex-direction:column;justify-content:flex-end;max-width:none!important}
+.ve .t-hero-main .t-hpo{justify-self:center;align-self:end;margin:40px 0 0!important}
+/* trip detail hero stays a big photo tile */
+.ve .t-dhero{margin:0 0 var(--gap)!important;border-radius:var(--r)!important;box-shadow:var(--sh)}
+.ve .t-facts{padding:0!important;margin:calc(-1 * var(--gap)) 0 var(--gap)!important;position:relative;z-index:2}
+.ve .t-factrow{gap:var(--gap)!important}.ve .t-factrow>div{border-radius:14px!important;box-shadow:var(--sh)!important}
+
+/* shop: copy tile + product stage tile */
+.ve .s-sbar{top:76px;margin:0 0 var(--gap);border-radius:14px;background:#fff!important;border:0!important;box-shadow:var(--sh);backdrop-filter:none!important;padding-left:16px!important;padding-right:16px!important}
+.ve .s-hero{margin:0 0 var(--gap)!important;max-width:none!important;gap:var(--gap)!important;padding:0!important;min-height:0!important;background:none!important;overflow:visible;align-items:stretch!important}
+.ve .s-hero .s-htx{background:#fff;border-radius:var(--r);padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;box-shadow:var(--sh)}
+.ve .s-hero .s-h3d{background:var(--mint);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;min-height:clamp(320px,40vw,560px)}
+.ve .s-chero{background:var(--mint);border-radius:var(--r);margin:0 0 var(--gap)!important;box-shadow:var(--sh);overflow:hidden}
+.ve .s-pwrap{padding:0!important;max-width:none!important;width:auto!important;margin:0!important}
+.ve .s-ptop,.ve .s-pgrid{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:clamp(20px,3vw,36px)!important;margin:0 0 var(--gap)!important}
+.ve .s-cwrap{padding:clamp(20px,3vw,32px)!important}
+
+/* community: copy tile on a mint tile */
+.ve .c-hero{border-radius:var(--r);margin:0 0 var(--gap);background:var(--mint)!important;padding:clamp(20px,3vw,32px)!important;box-shadow:var(--sh)}
+.ve .c-hero .c-hbg{display:none}
+.ve .c-hin{gap:var(--gap)!important;align-items:stretch!important;max-width:none!important}
+.ve .c-hcopy{background:#fff;border-radius:16px;padding:clamp(24px,3.6vw,48px);display:flex;flex-direction:column;justify-content:center}
+.ve .c-prhero{border-radius:var(--r);margin:0 0 var(--gap);background:var(--ink)!important;color:#fff;box-shadow:var(--sh);overflow:hidden}
+.ve .c-prhero h1,.ve .c-prhero h2{color:#fff}.ve .c-prhero p{color:rgba(255,255,255,.72)}
+/* the community app view: keep its own layout, just sit it in a tile */
+.ve .c-app{border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin-bottom:var(--gap)}
+
+/* ---------- shapes Sam asked for ---------- */
+.ve .chip,.ve [class*="-chip"],.ve [class*="-tag"]:not(.b-tag){border-radius:6px}
+.ve .btn{border-radius:12px}
+.ve .rail{touch-action:pan-x pan-y}
+
+/* ---------- phone ---------- */
+@media(max-width:1080px){.ve .p-subnav,.ve .s-sbar{top:70px}}
+@media(max-width:720px){
+  .ve .view:not(.r-home){padding:4px 12px 0}
+  .ve .p-band,.ve .t-featured,.ve .t-all,.ve .t-how,.ve .t-cta,.ve .t-gal,.ve .t-itin,.ve .t-incx,.ve .t-dates,.ve .t-more,
+  .ve .s-sec,.ve .c-root>.band,.ve .s-blk,.ve .s-cartpg,.ve .t-eq,.ve .t-ty{padding:28px 18px!important}
+  .ve .s-cwrap{padding:14px!important}
+  .ve .p-hin{grid-template-columns:1fr!important}
+  .ve .p-htext{min-height:0;padding:26px 22px}
+  .ve .p-hpic{aspect-ratio:4/5!important;order:-1}
+  .ve .t-hero-main .t-hover{grid-template-columns:1fr}
+  .ve .t-hero-main .t-hpo{margin-top:56px!important;order:-2}
+  .ve .s-hero{grid-template-columns:1fr!important}
+  .ve .s-hero .s-h3d{min-height:300px}
+  .ve .c-hin{grid-template-columns:1fr!important}
+  .ve .t-facts{margin-top:0!important}
+}
+.ve .s-heroB::before,.ve .s-heroB::after{display:none!important}
+
+/* ===== Round 5 (Sam, 2026-12-15): Noon-style store home inside the Bento canvas ===== */
+.ve{--vpad:var(--pad)}
+@media(max-width:720px){.ve{--vpad:12px}}
+/* full-width rows (auto margins would shrink them to fit inside the canvas grid) */
+.ve .view .s-strip{width:auto;max-width:none;margin:0 0 var(--gap)}
+.ve .view .s-bnr,.ve .view .s-ncats{width:auto;max-width:none;margin:0 calc(-1 * var(--vpad)) var(--gap);padding:0}
+.ve .view .s-btrack{scroll-padding-inline:var(--vpad);padding:2px var(--vpad) 20px}
+.ve .view .s-ncats .s-sh{padding:0 var(--vpad)}
+.ve .view .s-ncrail{margin:0;padding:6px var(--vpad) 12px;scroll-padding-inline:var(--vpad)}
+.ve .view .s-cx{width:auto;max-width:none;margin:0 0 var(--gap);padding:0}
+.ve .s-sbhome{padding-left:12px!important;padding-right:8px!important}
+.ve .s-chero{overflow:visible}
+.ve .view .s-chero{width:auto;max-width:none;margin-left:0;margin-right:0}
