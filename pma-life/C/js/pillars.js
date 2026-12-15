@@ -123,7 +123,7 @@ function railProgress(root, offs) {
 
 /* ---------- A: three.js particle field behind the hero ---------- */
 function heroThree(host, color, offs) {
-  if (V() !== 'A' || P.reduced || typeof THREE === 'undefined') return;
+  if (!host || V() !== 'A' || P.reduced || typeof THREE === 'undefined') return;
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' }); } catch { return; }
   renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
@@ -209,6 +209,7 @@ function pillarPage(key) {
     ${joinHTML(pd)}
     ${othersHTML(pd)}`;
 
+    if (key === 'business' && window.PMA_BIZ) window.PMA_BIZ(el, pd, offs); /* Business: the 'Break the chain' hero (js/biz.js) */
     /* hero */
     const hero = el.querySelector('.p-hero');
     if (false) {
