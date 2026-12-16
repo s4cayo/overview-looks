@@ -18,7 +18,7 @@ body[data-route="business"]{
 body[data-route="business"] .p-hero.bz-hero{position:relative;display:block;width:auto;height:calc(100svh - var(--bzoff,64px));min-height:540px;max-height:1080px;
   margin:0;padding:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;background:#070605;color:#fff;isolation:isolate;--mx:0;--my:0}
 .bz-hero .bz-stage{position:absolute;inset:0;z-index:0;overflow:hidden}
-.bz-hero .bz-glow{position:absolute;inset:0;background:radial-gradient(45% 70% at 50% 38%,rgba(140,52,8,.40),transparent 70%),radial-gradient(26% 40% at 78% 66%,rgba(255,120,30,.24),transparent 72%)}
+.bz-hero .bz-glow{position:absolute;inset:0;background:radial-gradient(45% 70% at 50% 38%,rgba(140,52,8,.40),transparent 70%),radial-gradient(22% 48% at 79% 36%,rgba(255,118,28,.34),transparent 72%)}
 .bz-hero .bz-l{position:absolute;transition:transform 1s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .bz-hero .bz-l>img,.bz-hero .bz-manimg{display:block;width:100%;height:100%;object-fit:contain;max-width:none}
 .bz-hero .bz-mani img{max-width:none}
@@ -26,7 +26,7 @@ body[data-route="business"] .p-hero.bz-hero{position:relative;display:block;widt
 .bz-hero .bz-lion{left:50%;top:-14%;height:130%;aspect-ratio:920/1380;translate:-50% 0;transform:translate3d(calc(var(--mx)*-14px),calc(var(--my)*-9px),0)}
 .bz-hero .bz-smk1{left:-8%;top:-28%;height:150%;aspect-ratio:1080/1920;opacity:.5;transform:translate3d(calc(var(--mx)*-6px),calc(var(--my)*-4px),0)}
 .bz-hero .bz-smk2{right:-4%;top:-30%;height:150%;aspect-ratio:760/1350;opacity:.42;transform:translate3d(calc(var(--mx)*-10px),calc(var(--my)*-6px),0)}
-.bz-hero .bz-man{left:46%;bottom:-3%;height:94%;aspect-ratio:1757/1500;transform:translate3d(calc(var(--mx)*22px),calc(var(--my)*10px),0)}
+.bz-hero .bz-man{left:65.9%;bottom:-8%;height:96%;aspect-ratio:720/1500;transform:translate3d(calc(var(--mx)*22px),calc(var(--my)*10px),0)}
 .bz-hero .bz-mani{position:absolute;inset:0}
 .bz-hero .bz-fog{left:-25%;bottom:-12%;width:150%;height:36%;display:flex;transform:translate3d(calc(var(--mx)*30px),0,0)}
 .bz-hero .bz-fog img{width:50%;flex:none;object-fit:fill;opacity:.95}
@@ -37,11 +37,18 @@ body[data-route="business"] .p-hero.bz-hero{position:relative;display:block;widt
 .bz-hero .bz-grain{position:absolute;inset:-60px;z-index:3;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 .bz-hero .bz-white{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;mix-blend-mode:screen;
-  background:radial-gradient(circle at 78% 63%,rgba(255,236,190,.95),rgba(255,150,50,.35) 30%,rgba(255,110,20,0) 62%)}
-/* the chain: the taut chain (patch) and the broken ends are full-size overlays of the man layer; the snap is in his fists (51.2% / 56.9%) */
-.bz-hero .bz-patch,.bz-hero .bz-ends{position:absolute;left:0;top:0;width:100%;height:100%}
-.bz-hero .bz-ends{opacity:0;transform-origin:51.2% 56.9%}
-.bz-hero .bz-brk{position:absolute;left:51.2%;top:56.9%;width:40%;aspect-ratio:1;translate:-50% -50%;pointer-events:none}
+  background:radial-gradient(circle at 79% 33%,rgba(255,236,190,.95),rgba(255,150,50,.35) 30%,rgba(255,110,20,0) 62%)}
+/* the chain: the taut chain (patch) and the broken ends are full-size overlays of the man layer; the snap is in his fist (39.1% / 47.8%) */
+.bz-hero .bz-patch,.bz-hero .bz-end{position:absolute;left:0;top:0;width:100%;height:100%}
+.bz-hero .bz-end{opacity:0}
+.bz-hero .bz-endl{transform-origin:7.18% 21.82%}
+.bz-hero .bz-endr{transform-origin:93.01% 21.64%}
+.bz-hero .bz-brk{position:absolute;left:50.1%;top:21.73%;width:46%;aspect-ratio:1;translate:-50% -50%;pointer-events:none}
+.bz-hero .bz-crack{width:36%;aspect-ratio:1;border-radius:50%;opacity:0;transform:scale(.3);
+  background:radial-gradient(circle,rgba(255,252,235,1) 0%,rgba(255,200,110,.9) 22%,rgba(255,120,30,.45) 48%,rgba(255,100,20,0) 70%)}
+.bz-hero .bz-frags{width:0;height:0}
+.bz-hero .bz-frags i{position:absolute;left:0;top:0;width:var(--w);height:5px;border-radius:2px;transform-origin:0 50%;rotate:var(--a);opacity:0;
+  background:linear-gradient(90deg,rgba(255,170,60,0),rgba(150,100,40,.9) 55%,#ffd27a 80%,#5a3a12);box-shadow:0 0 6px rgba(255,150,40,.7)}
 .bz-hero .bz-brk>*{position:absolute;left:50%;top:50%;translate:-50% -50%}
 .bz-hero .bz-burst{width:100%;height:auto;opacity:0;transform:scale(.2)}
 .bz-hero .bz-streak{width:150%;height:auto;opacity:0;mix-blend-mode:screen;transform:scale(.4) rotate(-12deg)}
@@ -81,20 +88,23 @@ body[data-route="business"] .bz-hero .bz-title{margin:0;font:400 clamp(64px,8.6v
 .bz-hero.go .bz-fog img:first-child{animation:bzFade 1.4s ease both,bzFogA 30s ease-in-out infinite alternate}
 .bz-hero.go .bz-fog img+img{animation:bzFade 1.4s ease both,bzFogB 30s ease-in-out infinite alternate}
 .bz-hero.go .bz-man{animation:bzFade .9s ease .35s both}
-.bz-hero.go .bz-mani{animation:bzStrain .5s linear .85s,bzRecoil .6s cubic-bezier(.2,1.6,.4,1) 1.35s forwards}
-.bz-hero.go .bz-patch{animation:bzGone .01s linear 1.35s both}
-.bz-hero.go .bz-ends{animation:bzEnds 1.4s cubic-bezier(.3,.7,.3,1) 1.35s both}
-.bz-hero.go .bz-flash{animation:bzFlash .55s ease-out 1.33s both}
-.bz-hero.go .bz-burst{animation:bzBurst 1.3s cubic-bezier(.1,.9,.2,1) 1.33s both}
-.bz-hero.go .bz-streak{animation:bzStreak .8s cubic-bezier(.1,.9,.2,1) 1.33s both}
-.bz-hero.go .bz-sparks i{animation:bzSpark var(--t) cubic-bezier(.1,.8,.3,1) 1.35s both}
-.bz-hero.go .bz-white{animation:bzWhite .5s ease-out 1.33s both}
-.bz-hero.go .bz-stage{animation:bzShake .42s linear 1.36s both}
-.bz-hero.go .bz-kick{animation:bzWipe .6s cubic-bezier(.7,0,.2,1) 1.1s both}
+.bz-hero.go .bz-mani{animation:bzStrain .8s linear .95s,bzRecoil .6s cubic-bezier(.2,1.6,.4,1) 1.75s forwards}
+.bz-hero.go .bz-patch{animation:bzTaut .8s linear .95s,bzGone .01s linear 1.75s forwards}
+.bz-hero.go .bz-endl{animation:bzWhipL 1.4s cubic-bezier(.3,.6,.35,1) 1.75s both}
+.bz-hero.go .bz-endr{animation:bzWhipR 1.4s cubic-bezier(.3,.6,.35,1) 1.75s both}
+.bz-hero.go .bz-crack{animation:bzCrack .58s ease-in 1.2s backwards}
+.bz-hero.go .bz-frags i{animation:bzFrag var(--t) cubic-bezier(.1,.8,.3,1) 1.75s both}
+.bz-hero.go .bz-flash{animation:bzFlash .6s ease-out 1.73s both}
+.bz-hero.go .bz-burst{animation:bzBurst 1.3s cubic-bezier(.1,.9,.2,1) 1.73s both}
+.bz-hero.go .bz-streak{animation:bzStreak .8s cubic-bezier(.1,.9,.2,1) 1.73s both}
+.bz-hero.go .bz-sparks i{animation:bzSpark var(--t) cubic-bezier(.1,.8,.3,1) 1.75s both}
+.bz-hero.go .bz-white{animation:bzWhite .5s ease-out 1.73s both}
+.bz-hero.go .bz-stage{animation:bzShake .42s linear 1.76s both}
+.bz-hero.go .bz-kick{animation:bzWipe .6s cubic-bezier(.7,0,.2,1) 1.5s both}
 .bz-hero.go .bz-title{opacity:1}
-.bz-hero.go .bz-w{animation:bzSlam .55s cubic-bezier(.2,1.5,.35,1) calc(1.42s + var(--i) * .13s) both}
-.bz-hero.go .bz-lead{animation:bzUp .7s cubic-bezier(.2,.8,.2,1) 2.05s both}
-.bz-hero.go .bz-cta{animation:bzUp .7s cubic-bezier(.2,.8,.2,1) 2.2s both}
+.bz-hero.go .bz-w{animation:bzSlam .55s cubic-bezier(.2,1.5,.35,1) calc(1.84s + var(--i) * .13s) both}
+.bz-hero.go .bz-lead{animation:bzUp .7s cubic-bezier(.2,.8,.2,1) 2.45s both}
+.bz-hero.go .bz-cta{animation:bzUp .7s cubic-bezier(.2,.8,.2,1) 2.6s both}
 .bz-hero.off *,.bz-hero.off{animation-play-state:paused!important}
 
 @keyframes bzLionIn{from{opacity:0;scale:1.12}to{opacity:1;scale:1}}
@@ -104,14 +114,18 @@ body[data-route="business"] .bz-hero .bz-title{margin:0;font:400 clamp(64px,8.6v
 @keyframes bzSmokeB{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(-8%,-4%,0) scale(1.16) rotate(-3deg)}}
 @keyframes bzFogA{from{transform:translate3d(0,0,0)}to{transform:translate3d(-14%,2%,0)}}
 @keyframes bzFogB{from{transform:scaleX(-1) translate3d(0,0,0)}to{transform:scaleX(-1) translate3d(-10%,-2%,0)}}
-@keyframes bzStrain{0%,100%{transform:none}20%{transform:translate(-1px,1px)}40%{transform:translate(2px,0)}60%{transform:translate(-2px,1px)}80%{transform:translate(1px,-1px)}}
+@keyframes bzStrain{0%,100%{transform:none}10%{transform:translate(-1px,0)}20%{transform:translate(1px,1px)}30%{transform:translate(-1px,-1px)}40%{transform:translate(2px,0)}50%{transform:translate(-2px,1px)}60%{transform:translate(2px,-1px)}70%{transform:translate(-2px,1px)}80%{transform:translate(3px,0)}90%{transform:translate(-3px,1px)}}
+@keyframes bzTaut{0%,100%{transform:none}12%{transform:translateY(-.15%)}25%{transform:translateY(.15%)}37%{transform:translateY(-.2%)}50%{transform:translateY(.2%) scaleX(1.004)}62%{transform:translateY(-.25%)}75%{transform:translateY(.25%) scaleX(1.006)}87%{transform:translateY(-.3%) scaleX(1.008)}}
+@keyframes bzCrack{0%{opacity:0;transform:scale(.3)}40%{opacity:.55;transform:scale(.6)}75%{opacity:.85;transform:scale(.8)}88%{opacity:.5;transform:scale(.7)}100%{opacity:1;transform:scale(1.2)}}
+@keyframes bzWhipL{0%{opacity:1;transform:rotate(-90deg)}30%{transform:rotate(16deg)}55%{transform:rotate(-8deg)}78%{transform:rotate(3deg)}100%{opacity:1;transform:none}}
+@keyframes bzWhipR{0%{opacity:1;transform:rotate(90deg)}30%{transform:rotate(-16deg)}55%{transform:rotate(8deg)}78%{transform:rotate(-3deg)}100%{opacity:1;transform:none}}
+@keyframes bzFrag{0%{opacity:0;transform:translateX(0) scaleX(2.6)}3%{opacity:1}60%{opacity:1}100%{opacity:0;transform:translateX(var(--r)) translateY(60px) scaleX(.8) rotate(200deg)}}
 @keyframes bzRecoil{0%{transform:translateY(0)}30%{transform:translateY(7px) scale(1.012)}100%{transform:none}}
 @keyframes bzGone{to{opacity:0;visibility:hidden}}
-@keyframes bzEnds{0%{opacity:0;transform:translateY(-1.5%) rotate(-7deg)}8%{opacity:1}35%{transform:translateY(.4%) rotate(4deg)}65%{transform:rotate(-1.6deg)}100%{opacity:1;transform:none}}
 @keyframes bzFlash{0%{opacity:0;transform:scale(.2)}18%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
 @keyframes bzBurst{0%{opacity:0;transform:scale(.15) rotate(-20deg)}14%{opacity:1;transform:scale(1.18) rotate(0)}100%{opacity:0;transform:scale(1.3) rotate(6deg)}}
 @keyframes bzStreak{0%{opacity:0;transform:scale(.3) rotate(-12deg)}20%{opacity:.95}100%{opacity:0;transform:scale(1.5) rotate(-12deg)}}
-@keyframes bzSpark{0%{opacity:1;transform:translateX(0) scaleX(.3)}70%{opacity:.9}100%{opacity:0;transform:translateX(var(--r)) translateY(26px) scaleX(1)}}
+@keyframes bzSpark{0%{opacity:0;transform:translateX(0) scaleX(.3)}3%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translateX(var(--r)) translateY(26px) scaleX(1)}}
 @keyframes bzWhite{0%{opacity:0}16%{opacity:.85}100%{opacity:0}}
 @keyframes bzShake{0%,100%{transform:none}15%{transform:translate3d(-7px,4px,0)}30%{transform:translate3d(6px,-5px,0)}45%{transform:translate3d(-4px,3px,0)}60%{transform:translate3d(3px,-2px,0)}80%{transform:translate3d(-1px,1px,0)}}
 @keyframes bzWipe{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
@@ -123,13 +137,13 @@ body[data-route="business"] .bz-hero .bz-title{margin:0;font:400 clamp(64px,8.6v
 @media (max-width:699px){
   body[data-route="business"] .p-hero.bz-hero{min-height:560px}
   .bz-hero .bz-lion{left:40%;top:-4%;height:66%}
-  .bz-hero .bz-man{left:20%;top:23%;bottom:auto;height:46%}
+  .bz-hero .bz-man{left:46%;top:24%;bottom:auto;height:56%}
   .bz-hero .bz-smk1{left:-45%;top:-12%;height:95%}
   .bz-hero .bz-smk2{right:-40%;top:-4%;height:95%}
   .bz-hero .bz-fog{left:-60%;width:260%;bottom:-8%;height:60%}
   .bz-hero .bz-shade{background:linear-gradient(0deg,rgba(6,5,4,.97) 0%,rgba(6,5,4,.88) 30%,rgba(6,5,4,.2) 52%,rgba(6,5,4,0) 62%),radial-gradient(120% 80% at 50% 30%,transparent 55%,rgba(0,0,0,.5) 100%)}
-  .bz-hero .bz-glow{background:radial-gradient(70% 45% at 40% 28%,rgba(140,52,8,.45),transparent 70%),radial-gradient(40% 26% at 68% 50%,rgba(255,120,30,.26),transparent 72%)}
-  .bz-hero .bz-white{background:radial-gradient(circle at 70% 49%,rgba(255,236,190,.95),rgba(255,150,50,.35) 30%,rgba(255,110,20,0) 62%)}
+  .bz-hero .bz-glow{background:radial-gradient(70% 45% at 40% 28%,rgba(140,52,8,.45),transparent 70%),radial-gradient(34% 28% at 70% 42%,rgba(255,118,28,.36),transparent 72%)}
+  .bz-hero .bz-white{background:radial-gradient(circle at 70% 36%,rgba(255,236,190,.95),rgba(255,150,50,.35) 30%,rgba(255,110,20,0) 62%)}
   .bz-hero .bz-copy{left:20px;right:20px;bottom:24px;max-width:none}
   .bz-hero .bz-kick{margin-bottom:12px;font-size:11px}
   body[data-route="business"] .bz-hero .bz-title{font-size:clamp(60px,19vw,84px)}

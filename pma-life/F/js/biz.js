@@ -15,6 +15,8 @@ window.PMA_BIZ = (el, pd, offs) => {
     `<i style="--x:${r(2, 98).toFixed(1)}%;--t:${r(5, 10).toFixed(2)}s;--d:-${r(0, 10).toFixed(2)}s;--dx:${r(-60, 60).toFixed(0)}px;--s:${r(.5, 1.25).toFixed(2)}"></i>`).join('');
   const sparks = Array.from({ length: 18 }, (_, i) =>
     `<i style="--a:${(i * 20 + r(-8, 8)).toFixed(0)}deg;--r:${r(60, 190).toFixed(0)}px;--t:${r(.45, .9).toFixed(2)}s;--w:${r(10, 26).toFixed(0)}px"></i>`).join('');
+  const frags = Array.from({ length: 10 }, (_, i) =>
+    `<i style="--a:${(i * 36 + r(-12, 12)).toFixed(0)}deg;--r:${r(70, 170).toFixed(0)}px;--t:${r(.55, .95).toFixed(2)}s;--w:${r(9, 16).toFixed(0)}px"></i>`).join('');
   const lead = pd ? `${pd.title} ${pd.titleAcc}.` : 'Build a business that buys back your life.';
   const stage = reduced ? '<div class="bz-stage bz-still" aria-hidden="true"><div class="bz-shade"></div><div class="bz-grain"></div></div>' : `
     <div class="bz-stage" aria-hidden="true">
@@ -24,8 +26,8 @@ window.PMA_BIZ = (el, pd, offs) => {
       <div class="bz-l bz-smk bz-smk2"><img src="${A}biz-smoke-2.webp" alt="" decoding="async"></div>
       <div class="bz-l bz-man"><div class="bz-mani">
         <img class="bz-manimg" src="${A}biz-man.webp" alt="" decoding="async">
-        <img class="bz-patch" src="${A}biz-chain-patch.webp" alt=""><img class="bz-ends" src="${A}biz-chain-ends.webp" alt="">
-        <span class="bz-brk"><img class="bz-burst" src="${A}biz-burst.webp" alt=""><img class="bz-streak" src="${A}biz-streaks.webp" alt=""><b class="bz-flash"></b><span class="bz-sparks">${sparks}</span></span>
+        <img class="bz-end bz-endl" src="${A}biz-chain-end-l.webp" alt=""><img class="bz-end bz-endr" src="${A}biz-chain-end-r.webp" alt=""><img class="bz-patch" src="${A}biz-chain-patch.webp" alt="">
+        <span class="bz-brk"><img class="bz-burst" src="${A}biz-burst.webp" alt=""><img class="bz-streak" src="${A}biz-streaks.webp" alt=""><b class="bz-crack"></b><b class="bz-flash"></b><span class="bz-sparks">${sparks}</span><span class="bz-frags">${frags}</span></span>
       </div></div>
       <div class="bz-embers">${embers}</div>
       <div class="bz-l bz-fog"><img src="${A}biz-fog.webp" alt="" decoding="async"><img src="${A}biz-fog.webp" alt="" decoding="async"></div>
