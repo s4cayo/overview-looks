@@ -205,6 +205,7 @@ function pillarPage(key) {
     </div></nav>
     ${pathHTML(pd)}
     ${collHTML(pd)}
+    ${key === 'business' ? '<section class="p-band p-toolband" id="p-tool"></section>' : ''}
     ${reviewsHTML(pd)}
     ${joinHTML(pd)}
     ${othersHTML(pd)}`;
@@ -239,6 +240,7 @@ function pillarPage(key) {
 
     wirePath(el, pd);
     wireColl(el, pd, offs);
+    if (key === 'business') toolBusiness(el, pd, offs);
     railProgress(el, offs);
     requestAnimationFrame(() => P.reveal(el));
     return () => offs.forEach(f => { try { f(); } catch {} });
@@ -470,61 +472,12 @@ const head = (kick, h, acc, p) => `<div class="p-head rv"><span class="kicker">$
 /* =====================================================================================
    TOOLS
    ===================================================================================== */
-/* ---- Business: time audit + offer builder ---- */
-function toolBusiness(el, pd) {
-  const T = pd.tool, box = el.querySelector('#p-tool');
-  const st = sget('biz', { audit: T.audit.map(a => a[1]), ...T.offer });
-  box.innerHTML = `<div class="wrap">${head('Custom-built tools', 'Run the numbers on', 'your week', 'Two tools Matt uses with every new client.')}
-    <div class="p-tabs rv" role="tablist"><button class="on" data-t="audit" role="tab">Time audit</button><button data-t="offer" role="tab">Offer builder</button></div>
-    <div class="p-tpane p-audit rv" data-p="audit">
-      <div class="p-sliders">${T.audit.map(([n, , c], i) => `<label class="p-sl" style="--c:${c}"><span><i></i>${esc(n)}<b data-v="${i}">0 h</b></span><input type="range" min="0" max="40" step="1" value="${st.audit[i]}" data-i="${i}" aria-label="${esc(n)} hours per week"></label>`).join('')}</div>
-      <div class="p-donutbox"><div class="p-dwrap"><svg class="p-donut" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" class="p-dtrack"/>${T.audit.map((a, i) => `<circle cx="100" cy="100" r="72" class="p-dseg" data-s="${i}" style="stroke:${a[2]}"/>`).join('')}</svg>
-        <div class="p-dmid"><b class="p-dtot">0</b><small>hours a week</small></div></div>
-        <div class="p-insight"></div></div>
-    </div>
-    <div class="p-tpane p-offer" data-p="offer" hidden>
-      <div class="p-sliders">
-        <label class="p-sl2"><span>Price per client <b class="p-ov" data-o="price"></b></span><input type="range" min="500" max="50000" step="500" data-k="price" value="${st.price}"></label>
-        <label class="p-sl2"><span>Clients per month <b class="p-ov" data-o="clients"></b></span><input type="range" min="1" max="60" step="1" data-k="clients" value="${st.clients}"></label>
-        <label class="p-sl2"><span>Costs (% of revenue) <b class="p-ov" data-o="cost"></b></span><input type="range" min="0" max="80" step="1" data-k="cost" value="${st.cost}"></label>
-        <label class="p-sl2"><span>Monthly profit goal <b class="p-ov" data-o="target"></b></span><input type="range" min="10000" max="500000" step="5000" data-k="target" value="${st.target}"></label>
-      </div>
-      <div class="p-ores">
-        <div class="p-obig"><small>Monthly revenue</small><b class="p-orev"></b></div>
-        <div class="p-orow"><div><small>Profit / month</small><b class="p-oprof"></b></div><div><small>Profit / year</small><b class="p-oyear"></b></div></div>
-        <div class="p-goal"><div class="p-goalbar"><i></i></div><small class="p-goaltxt"></small></div>
-        <div class="p-tiers"><small>Matt's Good / Better / Best ladder</small><div>${['Good', 'Better', 'Best'].map((t, i) => `<span><em>${t}</em><b data-tier="${i}"></b></span>`).join('')}</div></div>
-      </div>
-    </div></div>`;
-  const tabs = box.querySelectorAll('.p-tabs button');
-  tabs.forEach(b => b.addEventListener('click', () => { tabs.forEach(x => x.classList.toggle('on', x === b)); box.querySelectorAll('.p-tpane').forEach(p => { p.hidden = p.dataset.p !== b.dataset.t; if (!p.hidden) { p.classList.add('in'); p.classList.remove('p-pop'); void p.offsetWidth; p.classList.add('p-pop'); } }); }));
-  const C = 2 * Math.PI * 72;
-  const paintAudit = () => {
-    const v = [...box.querySelectorAll('.p-audit input')].map(i => +i.value), tot = v.reduce((a, b) => a + b, 0) || 1;
-    let off = 0;
-    v.forEach((h, i) => { const s = box.querySelector(`.p-dseg[data-s="${i}"]`), len = h / tot * C; s.style.strokeDasharray = `${Math.max(0, len - 2)} ${C}`; s.style.strokeDashoffset = -off; off += len; box.querySelector(`[data-v="${i}"]`).textContent = h + ' h'; });
-    box.querySelector('.p-dtot').textContent = v.reduce((a, b) => a + b, 0);
-    const scroll = v[5], deep = v[0], sales = v[3];
-    box.querySelector('.p-insight').innerHTML = `<p><b>${scroll} h</b> of scrolling a week is <b>${Math.round(scroll * 52 / 24)} full days</b> a year.</p>
-      <p>${deep >= 10 ? 'Good deep-work habit. Protect it.' : 'Aim for 10+ hours of deep work.'} ${sales < 8 ? 'Book more client time.' : 'Client time looks right.'}</p>
-      <a class="p-link" href="#watch-b13">Watch: Focus blocks, the 90-minute rule ${ICON.arrowR}</a>`;
-    st.audit = v; sset('biz', st);
-  };
-  const paintOffer = () => {
-    box.querySelectorAll('.p-offer input').forEach(i => st[i.dataset.k] = +i.value);
-    const rev = st.price * st.clients, prof = rev * (1 - st.cost / 100), need = Math.ceil(st.target / (st.price * (1 - st.cost / 100) || 1));
-    const o = k => box.querySelector(`[data-o="${k}"]`);
-    o('price').textContent = P.money(st.price); o('clients').textContent = st.clients; o('cost').textContent = st.cost + '%'; o('target').textContent = P.money(st.target);
-    box.querySelector('.p-orev').textContent = P.money(rev); box.querySelector('.p-oprof').textContent = P.money(prof); box.querySelector('.p-oyear').textContent = P.money(prof * 12);
-    const pct = Math.min(100, prof / st.target * 100);
-    box.querySelector('.p-goalbar i').style.width = pct + '%'; box.querySelector('.p-goal').classList.toggle('hit', pct >= 100);
-    box.querySelector('.p-goaltxt').innerHTML = pct >= 100 ? `Goal hit. ${ICON.check} Raise prices or take time back.` : `<b>${need} clients</b> at this price, or <b>${P.money(st.target / (1 - st.cost / 100 || 1) / st.clients)}</b> with ${st.clients}.`;
-    [1, 2.2, 4].forEach((m, i) => box.querySelector(`[data-tier="${i}"]`).textContent = P.money(Math.round(st.price * m / 100) * 100));
-    sset('biz', st);
-  };
-  box.querySelectorAll('.p-audit input').forEach(i => i.addEventListener('input', paintAudit));
-  box.querySelectorAll('.p-offer input').forEach(i => i.addEventListener('input', paintOffer));
-  paintAudit(); paintOffer();
+/* ---- Business: the 90-Day Blueprint PDF builder + profit & pricing calculator (js/biztools.js, css/biz/biztools.css) ---- */
+function toolBusiness(el, pd, offs) {
+  const box = el.querySelector('#p-tool');
+  if (!box) return;
+  box.innerHTML = `<div class="wrap">${head('Free business tools', 'Tools that', 'pay you back', 'Built by Matt. Free, no sign-up.')}<div class="bt-root"></div></div>`;
+  if (window.PMA_BIZTOOLS) window.PMA_BIZTOOLS(box.querySelector('.bt-root'), offs || []);
 }
 
 /* ---- Confidence: 6-question check + 30-day challenge ---- */

@@ -24,7 +24,7 @@ window.PMA_BIZ = (el, pd, offs) => {
       <div class="bz-l bz-smk bz-smk2"><img src="${A}biz-smoke-2.webp" alt="" decoding="async"></div>
       <div class="bz-l bz-man"><div class="bz-mani">
         <img class="bz-manimg" src="${A}biz-man.webp" alt="" decoding="async">
-        <img class="bz-patch" src="${A}biz-chain-patch.webp" alt="">
+        <img class="bz-patch" src="${A}biz-chain-patch.webp" alt=""><img class="bz-ends" src="${A}biz-chain-ends.webp" alt="">
         <span class="bz-brk"><img class="bz-burst" src="${A}biz-burst.webp" alt=""><img class="bz-streak" src="${A}biz-streaks.webp" alt=""><b class="bz-flash"></b><span class="bz-sparks">${sparks}</span></span>
       </div></div>
       <div class="bz-embers">${embers}</div>
